@@ -19,7 +19,7 @@ import path from "path";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-import { createClient } from "@sanity/client";
+import { execFileSync } from "child_process";
 
 type Row = {
   name: string;
@@ -42,16 +42,9 @@ const data = JSON.parse(fs.readFileSync(dataFile, "utf-8")) as { storeroom: stri
 
 const prisma = new PrismaClient({ adapter: new PrismaPg(new Pool({ connectionString: process.env.DATABASE_URL })) });
 
-const sanity =
-  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID && process.env.NEXT_PUBLIC_SANITY_DATASET && process.env.SANITY_API_TOKEN
-    ? createClient({
-        projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-        dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
-        apiVersion: "2025-01-01",
-        useCdn: false,
-        token: process.env.SANITY_API_TOKEN,
-      })
-    : null;
+/** Photos go to the R2 media bucket (see src/lib/storage/media.ts) via wrangler. */
+const MEDIA_BUCKET = "flc-fms-media";
+const PHOTO_TYPES: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
 
 /** "Pieces" → "piece", "Boxes" → "box". */
 function unitName(unit: string | null) {
@@ -65,13 +58,19 @@ async function uploadPhoto(row: Row): Promise<string[]> {
   if (!row.image || !imagesDir) return [];
   const file = path.join(imagesDir, row.image);
   if (!fs.existsSync(file)) { console.warn(`  ! missing photo ${file}`); return []; }
-  if (!sanity) { console.warn("  ! Sanity env not set — skipping photo"); return []; }
-  const asset = await sanity.assets.upload("image", fs.readFileSync(file), {
-    filename: `${row.name}${path.extname(file)}`,
-    label: row.kind === "EQUIPMENT" ? "item" : "inventory",
-    source: { name: "flc-fms", id: `storeroom-import-${row.name}` },
-  });
-  return [asset.url];
+  const ext = path.extname(file).toLowerCase();
+  const contentType = PHOTO_TYPES[ext];
+  if (!contentType) { console.warn(`  ! unsupported photo type ${file}`); return []; }
+
+  const now = new Date();
+  const folder = row.kind === "EQUIPMENT" ? "item" : "inventory";
+  const key = `${folder}/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, "0")}/${crypto.randomUUID()}.${ext === ".jpeg" ? "jpg" : ext.slice(1)}`;
+  execFileSync(
+    process.platform === "win32" ? "npx.cmd" : "npx",
+    ["wrangler", "r2", "object", "put", `${MEDIA_BUCKET}/${key}`, "--file", file, "--content-type", contentType, "--remote"],
+    { stdio: "pipe", shell: process.platform === "win32" },
+  );
+  return [`/api/media/${key}`];
 }
 
 async function main() {

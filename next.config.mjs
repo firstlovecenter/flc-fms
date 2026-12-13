@@ -21,7 +21,7 @@ const productionSecurityHeaders = [
       "script-src 'self' 'unsafe-inline' *.paystack.co",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' blob: data: *.cloudfront.net cdn.sanity.io",
+      "img-src 'self' blob: data: *.cloudfront.net",
       "connect-src 'self' *.paystack.co api.paystack.co bms.codeslaw.dev",
       "frame-src *.paystack.co",
     ].join("; "),

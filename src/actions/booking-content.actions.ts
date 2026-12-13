@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { requirePerm } from "@/lib/auth/guards";
-import { saveBookingContent } from "@/lib/sanity/booking-content";
+import { saveBookingContent } from "@/lib/booking-content";
 
 const TermSchema = z.object({
   title: z.string().min(1, "Term title is required"),
@@ -28,7 +28,7 @@ const BookingContentSchema = z.object({
 });
 
 export async function updateBookingContent(input: unknown) {
-  const session = await requirePerm("bookings:manage_content");
+  await requirePerm("bookings:manage_content");
 
   const parsed = BookingContentSchema.safeParse(input);
   if (!parsed.success) {
@@ -49,7 +49,7 @@ export async function updateBookingContent(input: unknown) {
     itemTerms: parsed.data.itemTerms.map((term) => term.trim()).filter(Boolean),
   };
 
-  const result = await saveBookingContent(payload, session.sub);
+  const result = await saveBookingContent(payload);
   if (!result.success) {
     return { error: result.error ?? "Failed to save booking content." };
   }

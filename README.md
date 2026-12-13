@@ -83,23 +83,17 @@ src/
 
 ---
 
-## Optional: Sanity For Facility Content
+## File Storage (Cloudflare R2)
 
-If you want non-technical content management for facilities, use Sanity as an optional source:
+Uploads (facility/item/inventory images, profile pictures, receipts, storeroom
+handover photos) are stored in the private R2 bucket `flc-fms-media`, bound to
+the Worker as `MEDIA` in `wrangler.jsonc`, and served through
+`/api/media/<key>` (`src/lib/storage/media.ts`). Files under `receipts/` and
+`handover/` are only served to signed-in staff. Under `next dev` there is no
+binding, so files are written to `.data/media/` instead.
 
-1. Set env vars:
-
-```bash
-NEXT_PUBLIC_SANITY_PROJECT_ID=<project-id>
-NEXT_PUBLIC_SANITY_DATASET=<dataset>
-```
-
-2. Use the provided integration files:
-- `src/lib/sanity/client.ts`
-- `src/lib/sanity/facility.ts`
-- `src/app/api/facilities/sanity/route.ts`
-
-3. Create a `facility` document type in your Sanity Studio with fields used by the query (`name`, `description`, `pricePerHour`, `capacity`, `mainImage`).
+Booking FAQs and terms are edited at `/bookings/content` and stored in the
+`site_settings` table under the `bookingContent` key.
 
 ---
 

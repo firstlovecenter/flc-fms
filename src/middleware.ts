@@ -31,7 +31,6 @@ const PUBLIC_PATHS = [
   "/api/public",
   "/api/media", // checks a staff session itself for private folders
   "/api/offline",
-  "/api/facilities/sanity",
   "/api/push/public-key",
   "/api/webhooks",
   "/api/cron",

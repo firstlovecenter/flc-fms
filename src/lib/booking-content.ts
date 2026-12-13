@@ -6,21 +6,13 @@ import {
   type BookingFaqItem,
   type BookingTermItem,
 } from "@/lib/booking-content-defaults";
-import { sanityClient, isSanityEnabled } from "@/lib/sanity/client";
-import { getSanityWriteClient, isSanityWriteEnabled } from "@/lib/sanity/server-client";
+import { prisma } from "@/lib/db/prisma";
 
-const BOOKING_CONTENT_ID = "booking-content";
-
-const BOOKING_CONTENT_QUERY = `*[_type == "bookingContent" && _id == $id][0]{
-  bookingTermsTitle,
-  bookingTermsIntro,
-  bookingTerms,
-  bookingFaqTitle,
-  bookingFaq,
-  itemTermsTitle,
-  itemTermsIntro,
-  itemTerms
-}`;
+/**
+ * Booking FAQs and terms are one JSON document, stored in site_settings under
+ * this key and edited at /bookings/content. With no row, the defaults apply.
+ */
+const SETTING_KEY = "bookingContent";
 
 function sanitizeFaq(items: unknown): BookingFaqItem[] {
   if (!Array.isArray(items)) return [];
@@ -84,49 +76,30 @@ function withDefaults(payload: BookingContentPayload): BookingContentPayload {
 }
 
 export async function getBookingContent(): Promise<BookingContentPayload> {
-  if (!isSanityEnabled() || !sanityClient) {
-    return DEFAULT_BOOKING_CONTENT;
-  }
-
   try {
-    const raw = await sanityClient.fetch<Partial<BookingContentPayload> | null>(BOOKING_CONTENT_QUERY, {
-      id: BOOKING_CONTENT_ID,
-    });
-
-    return withDefaults(normalizePayload(raw));
+    const row = await prisma.siteSetting.findUnique({ where: { key: SETTING_KEY } });
+    if (!row) return DEFAULT_BOOKING_CONTENT;
+    return withDefaults(normalizePayload(JSON.parse(row.value)));
   } catch (error) {
-    console.error("Error fetching booking content from Sanity:", error);
+    console.error("Error loading booking content:", error);
     return DEFAULT_BOOKING_CONTENT;
   }
 }
 
 export async function saveBookingContent(
-  payload: BookingContentPayload,
-  updatedBy?: string
+  payload: BookingContentPayload
 ): Promise<{ success: boolean; error?: string }> {
-  if (!isSanityWriteEnabled()) {
-    return { success: false, error: "Sanity write is not configured." };
-  }
-
-  const client = getSanityWriteClient();
-  if (!client) {
-    return { success: false, error: "Sanity client unavailable." };
-  }
-
-  const sanitized = withDefaults(normalizePayload(payload));
+  const value = JSON.stringify(withDefaults(normalizePayload(payload)));
 
   try {
-    await client.createOrReplace({
-      _id: BOOKING_CONTENT_ID,
-      _type: "bookingContent",
-      ...sanitized,
-      updatedAt: new Date().toISOString(),
-      ...(updatedBy ? { updatedBy } : {}),
+    await prisma.siteSetting.upsert({
+      where: { key: SETTING_KEY },
+      create: { key: SETTING_KEY, value },
+      update: { value },
     });
-
     return { success: true };
   } catch (error) {
-    console.error("Error saving booking content to Sanity:", error);
-    return { success: false, error: "Failed to save booking content to Sanity." };
+    console.error("Error saving booking content:", error);
+    return { success: false, error: "Failed to save booking content." };
   }
 }

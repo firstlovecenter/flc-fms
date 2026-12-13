@@ -1,5 +1,5 @@
 import { requirePerm } from "@/lib/auth/guards";
-import { getBookingContent } from "@/lib/sanity/booking-content";
+import { getBookingContent } from "@/lib/booking-content";
 import BookingContentEditor from "@/components/bookings/BookingContentEditor";
 
 export default async function BookingContentPage() {
@@ -11,7 +11,7 @@ export default async function BookingContentPage() {
       <div>
         <h1 className="text-2xl font-medium text-[var(--navy)]">Booking Content Manager</h1>
         <p className="text-sm text-[var(--muted)]">
-          Edit Booking FAQs, venue booking terms, and item/package booking terms in Sanity.
+          Edit Booking FAQs, venue booking terms, and item/package booking terms.
         </p>
       </div>
 
