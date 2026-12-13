@@ -47,6 +47,16 @@ export function resolvePermissions(
     merged["feedback:manage"] = true;
   }
 
+  // Same for storerooms: Booking/Facility Manager–style accounts saved before
+  // storerooms shipped get storeroom management unless explicitly set.
+  if (
+    merged["bookings:approve"] &&
+    merged["facilities:manage"] &&
+    typeof normalized["storerooms:manage"] !== "boolean"
+  ) {
+    merged["storerooms:manage"] = true;
+  }
+
   return merged;
 }
 

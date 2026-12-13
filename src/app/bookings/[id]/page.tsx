@@ -16,6 +16,7 @@ import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import StatCard from "@/components/ui/StatCard";
 import PageHeader from "@/components/layout/PageHeader";
+import BookingStoreroomCard from "@/components/storerooms/BookingStoreroomCard";
 
 function normalizeTel(phone: string) {
   return phone.replace(/[^\d+]/g, "");
@@ -156,6 +157,8 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
               </div>
             )}
           </Card>
+
+          <BookingStoreroomCard bookingId={booking.id} canManage={canManage} />
 
           {cd && (
             <Card className="gap-0 p-5 sm:p-6">

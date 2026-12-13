@@ -1,12 +1,13 @@
 "use server";
 
 import { z } from "zod";
+import type { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { requirePerm } from "@/lib/auth/guards";
 import { auditLog } from "@/lib/audit";
 import { sendBookingConfirmationEmail } from "@/lib/notifications/email";
-import { notifyBookingConfirmation, notifyFMBookingPending } from "@/lib/notifications/sms";
+import { notifyBookingConfirmation, notifyFMBookingPending, notifyStaffItemBooking } from "@/lib/notifications/sms";
 import { sendPushToPatron, sendPushToAllStaff } from "@/lib/notifications/push";
 import { staffPhonesWithPermission } from "@/lib/notifications/recipients";
 
@@ -17,6 +18,7 @@ type ItemData = {
   name: string;
   pricePerUnit: { toString(): string };
   isActive: boolean;
+  isPublic: boolean;
   requiresBookingTerms: boolean;
   requiresItemBookingTerms: boolean;
 };
@@ -39,6 +41,24 @@ async function acquireItemLock(tx: Tx, itemId: string) {
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(${hashId(itemId)})`;
 }
 
+/**
+ * Bookings holding units in [startTime, endTime): live bookings that overlap,
+ * plus any booking whose items were collected from a storeroom and are still
+ * out (an overdue return keeps its units unavailable).
+ */
+function unitsHeldBy(startTime: Date, endTime: Date): Prisma.BookingWhereInput {
+  return {
+    deletedAt: null,
+    OR: [
+      {
+        status: { in: ["PENDING", "APPROVED"] },
+        AND: [{ startTime: { lt: endTime } }, { endTime: { gt: startTime } }],
+      },
+      { itemStatus: "PICKED_UP" },
+    ],
+  };
+}
+
 async function countBookedItemQuantity(
   tx: Tx,
   itemId: string,
@@ -50,11 +70,7 @@ async function countBookedItemQuantity(
     _sum: { quantity: true },
     where: {
       itemId,
-      booking: {
-        status: { in: ["PENDING", "APPROVED"] },
-        deletedAt: null,
-        AND: [{ startTime: { lt: endTime } }, { endTime: { gt: startTime } }],
-      },
+      booking: unitsHeldBy(startTime, endTime),
     },
   });
 
@@ -71,11 +87,7 @@ async function countBookedItemQuantity(
       by: ["bundleId"],
       where: {
         bundleId: { in: bundleIds },
-        booking: {
-          status: { in: ["PENDING", "APPROVED"] },
-          deletedAt: null,
-          AND: [{ startTime: { lt: endTime } }, { endTime: { gt: startTime } }],
-        },
+        booking: unitsHeldBy(startTime, endTime),
       },
       _sum: { quantity: true },
     });
@@ -106,7 +118,9 @@ const ItemSchema = z.object({
   tags:         z.array(z.string()).default([]),
   images:       z.array(z.string()).default([]),
   isActive:     z.boolean().default(true),
+  isPublic:     z.boolean().default(true),
   sortOrder:    z.coerce.number().int().default(0),
+  storeroomId:  z.string().min(1).nullable().optional(),
 });
 
 const BundleComponentSchema = z.object({
@@ -157,7 +171,7 @@ const GuestItemBookingSchema = z.object({
 export async function getBookableCatalog() {
   const [items, bundles] = await Promise.all([
     prisma.bookableItem.findMany({
-      where: { isActive: true },
+      where: { isActive: true, isPublic: true },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     }),
     prisma.bookableBundle.findMany({
@@ -207,7 +221,7 @@ export async function createGuestItemBooking(raw: unknown) {
     prisma.bookableItem.findMany({
       where: { id: { in: lineItemIds } },
       select: {
-        id: true, name: true, pricePerUnit: true, isActive: true,
+        id: true, name: true, pricePerUnit: true, isActive: true, isPublic: true,
         requiresBookingTerms: true, requiresItemBookingTerms: true,
       },
     }),
@@ -249,7 +263,7 @@ export async function createGuestItemBooking(raw: unknown) {
   for (const line of data.lines) {
     if (line.itemId) {
       const item = itemMap.get(line.itemId);
-      if (!item || !item.isActive) return { error: "Item not found or unavailable" };
+      if (!item || !item.isActive || !item.isPublic) return { error: "Item not found or unavailable" };
       const unitPrice = Number(item.pricePerUnit);
       const subtotal = unitPrice * line.quantity;
       total += subtotal;
@@ -570,4 +584,123 @@ export async function getBookableBundles() {
       item: { ...c.item, pricePerUnit: c.item.pricePerUnit.toString() },
     })),
   }));
+}
+
+// ─── Staff: book items for a department ───────────────────────────────────────
+
+const StaffItemBookingSchema = z.object({
+  title:        z.string().trim().min(2, "Enter what the items are for").max(200),
+  department:   z.string().trim().max(120).optional(),
+  contactName:  z.string().trim().min(2, "Enter the name of the person collecting"),
+  contactPhone: z.string().trim().min(9, "Enter the collector's phone number").max(20),
+  startTime:    z.coerce.date(),
+  endTime:      z.coerce.date(),
+  notes:        z.string().trim().max(2000).optional(),
+  lines: z.array(z.object({
+    itemId:   z.string().min(1),
+    quantity: z.coerce.number().int().min(1),
+  })).min(1, "Add at least one item"),
+}).refine((d) => d.endTime > d.startTime, { message: "End time must be after start time", path: ["endTime"] });
+
+/**
+ * Staff book items (public or staff-only) for a church department. The
+ * collector's phone goes on the booking so they can use the storeroom QR flow.
+ */
+export async function createStaffItemBooking(raw: z.input<typeof StaffItemBookingSchema>) {
+  const session = await requirePerm("bookings:create");
+  const parsed = StaffItemBookingSchema.safeParse(raw);
+  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  const data = parsed.data;
+
+  const contactDigits = data.contactPhone.replace(/\D/g, "");
+  if (contactDigits.length < 9) return { error: "Enter the collector's full phone number." };
+  if (data.endTime.getTime() < Date.now()) return { error: "The booking has already ended." };
+
+  // Merge duplicate lines for the same item.
+  const qtyByItem = new Map<string, number>();
+  for (const l of data.lines) qtyByItem.set(l.itemId, (qtyByItem.get(l.itemId) ?? 0) + l.quantity);
+  const itemIds = [...qtyByItem.keys()].sort();
+
+  const items = await prisma.bookableItem.findMany({
+    where: { id: { in: itemIds }, isActive: true },
+    select: { id: true, name: true, pricePerUnit: true },
+  });
+  if (items.length !== itemIds.length) return { error: "An item is no longer available. Please refresh and try again." };
+  const itemById = new Map(items.map((i) => [i.id, i]));
+
+  const autoApproved =
+    session.role === "SUPER_ADMIN" || session.role === "FACILITY_MANAGER" ||
+    (session.authContext?.permissions["bookings:auto_approve"] ?? false);
+
+  const lines = itemIds.map((id) => {
+    const unitPrice = Number(itemById.get(id)!.pricePerUnit);
+    const quantity = qtyByItem.get(id)!;
+    return { itemId: id, quantity, unitPrice, subtotal: unitPrice * quantity };
+  });
+  const total = lines.reduce((s, l) => s + l.subtotal, 0);
+  const itemSummary = lines.map((l) => `${l.quantity} × ${itemById.get(l.itemId)!.name}`).join(", ");
+
+  type TxResult = { bookingId: string } | { error: string };
+  const result: TxResult = await prisma.$transaction(async (tx): Promise<TxResult> => {
+    for (const id of itemIds) await acquireItemLock(tx, id);
+    for (const l of lines) {
+      const item = await tx.bookableItem.findUnique({ where: { id: l.itemId }, select: { name: true, quantity: true } });
+      if (!item) return { error: "Item not found" };
+      const available = item.quantity - await countBookedItemQuantity(tx, l.itemId, data.startTime, data.endTime);
+      if (l.quantity > available) {
+        return {
+          error: available <= 0
+            ? `"${item.name}" is fully booked for the selected time`
+            : `Only ${available} of "${item.name}" available for the selected time`,
+        };
+      }
+    }
+
+    const booking = await tx.booking.create({
+      data: {
+        userId:       session.sub,
+        title:        data.title,
+        description:  data.department || null,
+        category:     "OTHER",
+        startTime:    data.startTime,
+        endTime:      data.endTime,
+        totalAmount:  total,
+        status:       autoApproved ? "APPROVED" : "PENDING",
+        ...(autoApproved ? { approvedById: session.sub, approvedAt: new Date() } : {}),
+        contactPhone: contactDigits,
+        notes: [
+          data.department ? `Department: ${data.department}` : null,
+          `Collected by: ${data.contactName} (${data.contactPhone})`,
+          data.notes || null,
+        ].filter(Boolean).join("\n"),
+        lineItems: { create: lines },
+      },
+    });
+    return { bookingId: booking.id };
+  });
+
+  if ("error" in result) return result;
+
+  auditLog({ userId: session.sub, action: "CREATE_STAFF_ITEM_BOOKING", entity: "Booking", entityId: result.bookingId, after: { itemSummary, autoApproved } });
+
+  await notifyStaffItemBooking({
+    phone: data.contactPhone,
+    contactName: data.contactName,
+    bookingTitle: data.title,
+    itemSummary,
+    startTime: data.startTime,
+    approved: autoApproved,
+  }).catch((e) => console.error("[createStaffItemBooking] SMS failed:", e));
+
+  if (!autoApproved) {
+    sendPushToAllStaff({
+      title: "New Item Booking Pending",
+      body:  `${session.name} booked items for "${data.title}". Pending approval.`,
+      url:   `/bookings/${result.bookingId}`,
+      tag:   `item-booking-pending-${result.bookingId}`,
+    });
+  }
+
+  revalidatePath("/bookings");
+  return result;
 }

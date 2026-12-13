@@ -1,0 +1,446 @@
+{
+  "source": "Tower Storeroom Inventory.pdf (updated 7 December 2026)",
+  "storeroom": "Tower Storeroom",
+  "items": [
+    {
+      "name": "Adhesive Glue",
+      "description": "Bonding adhesive used for fixing and sticking building and fitting materials.",
+      "category": "Building Materials",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "01.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Kitchen Tap",
+      "description": "Tap fitting for the kitchen sink that controls the flow of water.",
+      "category": "Plumbing",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "02.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Basin Tap",
+      "description": "Tap fitting for wash-hand basins that controls the flow of water.",
+      "category": "Plumbing",
+      "unit": "Pieces",
+      "quantity": 3,
+      "location": "Tower Storeroom",
+      "image": "03.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Flexible Tube",
+      "description": "Flexible connection hose that joins taps and fittings to the water supply.",
+      "category": "Plumbing",
+      "unit": "Pieces",
+      "quantity": 9,
+      "location": "Tower Storeroom",
+      "image": "04.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Drain Hose",
+      "description": "Hose that carries waste water away from basins, sinks and appliances.",
+      "category": "Plumbing",
+      "unit": "Pieces",
+      "quantity": 5,
+      "location": "Tower Storeroom",
+      "image": "05.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "LED Panel",
+      "description": "Flat LED light panel used for ceiling and wall lighting.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 8,
+      "location": "Tower Storeroom",
+      "image": "06.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "LED Screen Power Supply",
+      "description": "Power supply unit that drives LED screens and LED display modules.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 5,
+      "location": "Tower Storeroom",
+      "image": "07.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Switch",
+      "description": "Electrical switch used to turn lights and appliances on and off.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 4,
+      "location": "Tower Storeroom",
+      "image": "08.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "LED Cable",
+      "description": "Cable used to connect and power LED lighting and LED screen modules.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "09.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Paint (Ash)",
+      "description": "Ash-coloured paint for walls and surfaces.",
+      "category": "Paint and Finishing",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "10.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Paint (White)",
+      "description": "White paint for walls and surfaces.",
+      "category": "Paint and Finishing",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "11.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Paint (Red)",
+      "description": "Red paint for walls and surfaces.",
+      "category": "Paint and Finishing",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "12.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "LED Lights",
+      "description": "LED light fittings used for general and decorative lighting.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 9,
+      "location": "Tower Storeroom",
+      "image": "13.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Small Bulbs",
+      "description": "Small bulbs for compact light fittings.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 6,
+      "location": "Tower Storeroom",
+      "image": "14.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Globe Bulb",
+      "description": "Round globe-shaped bulbs for decorative and general lighting.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "15.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Wall Bulb",
+      "description": "Bulb for wall-mounted light fittings.",
+      "category": "Electrical and Lighting",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "16.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Cable",
+      "description": "Red twin-core cable on a roll for wiring and connections.",
+      "category": "Electrical and Lighting",
+      "unit": "Roll",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "17.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Breakers",
+      "description": "Circuit breakers that protect electrical circuits from overload and short circuits.",
+      "category": "Electrical and Lighting",
+      "unit": "Pieces",
+      "quantity": 80,
+      "location": "Tower Storeroom",
+      "image": "18.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Mower",
+      "description": "Lawn mower for cutting grass and keeping the grounds tidy.",
+      "category": "Equipment",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "19.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Vacuum Cleaner",
+      "description": "Cleaning machine for removing dust and dirt from floors and carpets.",
+      "category": "Equipment",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "20.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Electric Hammer",
+      "description": "Electric hammer drill for drilling and breaking masonry and concrete.",
+      "category": "Tools",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "21.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Electric Pump",
+      "description": "Electric pump for moving water.",
+      "category": "Equipment",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "22.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Hacksaw Blade",
+      "description": "Replacement blade for cutting metal and pipes with a hacksaw.",
+      "category": "Tools",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "23.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Power Tool Storage",
+      "description": "Case for storing and carrying power tools.",
+      "category": "Tools",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "24.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Chisel",
+      "description": "Hand tool for cutting and shaping wood, stone and masonry.",
+      "category": "Tools",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "25.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Spray Paint",
+      "description": "Aerosol paint for quick touch-ups and marking.",
+      "category": "Paint and Finishing",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "26.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Bosch Cutting Disc",
+      "description": "Bosch cutting disc for use with an angle grinder on metal and masonry.",
+      "category": "Tools",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "27.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Wood Chem",
+      "description": "Wood treatment chemical for protecting and preserving timber.",
+      "category": "Paint and Finishing",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "28.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Pipes",
+      "description": "Pipes for water supply and drainage installations.",
+      "category": "Plumbing",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "29.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Tiles",
+      "description": "Tiles for floors and walls.",
+      "category": "Building Materials",
+      "unit": "Pieces",
+      "quantity": 23,
+      "location": "Tower Storeroom",
+      "image": "30.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "P.O.P Cement",
+      "description": "Plaster of Paris (P.O.P) cement used for ceilings, moulding and wall finishing.",
+      "category": "Building Materials",
+      "unit": "Pieces",
+      "quantity": 3,
+      "location": "Tower Storeroom",
+      "image": "31.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Rectangular Wood",
+      "description": "Rectangular timber pieces used for framing, fixing and carpentry.",
+      "category": "Building Materials",
+      "unit": "Pieces",
+      "quantity": 16,
+      "location": "Tower Storeroom",
+      "image": "32.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Carpets (Boxes)",
+      "description": "Boxed carpet for floor covering.",
+      "category": "Flooring",
+      "unit": "Boxes",
+      "quantity": 5,
+      "location": "Tower Storeroom",
+      "image": "33.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Plywood",
+      "description": "Plywood board for partitions, cabinets and carpentry.",
+      "category": "Building Materials",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "34.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Plaster Boards",
+      "description": "Plaster (gypsum) boards for ceilings and partition walls.",
+      "category": "Building Materials",
+      "unit": "Pieces",
+      "quantity": 6,
+      "location": "Tower Storeroom",
+      "image": "35.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Ethernet Cable",
+      "description": "Network cable used to connect computers and network devices.",
+      "category": "Networking",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "36.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Speaker Cable",
+      "description": "Cable used to connect amplifiers to speakers.",
+      "category": "Audio",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "37.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Multi Core Flexible Cable",
+      "description": "Flexible cable with several insulated cores for power and control wiring.",
+      "category": "Electrical and Lighting",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "38.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Aluminium Profiles (Metal Extrusions)",
+      "description": "Aluminium profiles (metal extrusions) used for framing, trims and fittings. Aluminium Profiles (Metal",
+      "category": "Building Materials",
+      "unit": "Pieces",
+      "quantity": 5,
+      "location": "Tower Storeroom",
+      "image": "39.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Plastic Cable Clips (Cable Holders)",
+      "description": "Plastic clips that hold and route cables neatly along walls and surfaces. Plastic Cable Clips (Cable",
+      "category": "Electrical and Lighting",
+      "unit": "Pack",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "40.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Edge Trim Profiles (PVC or Aluminium)",
+      "description": "Trim strips that finish and protect the edges of tiles, boards and panels. Edge Trim Profiles (PVC or",
+      "category": "Building Materials",
+      "unit": "Pieces",
+      "quantity": 6,
+      "location": "Tower Storeroom",
+      "image": "41.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Portable Bluetooth Speaker",
+      "description": "Compact wireless speaker that plays audio over Bluetooth.",
+      "category": "Audio",
+      "unit": "Pieces",
+      "quantity": 2,
+      "location": "Tower Storeroom",
+      "image": "42.jpeg",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "name": "Drywall Nails",
+      "description": "Fasteners for fixing plaster (drywall) boards to frames.",
+      "category": "Building Materials",
+      "unit": "Pack",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "43.jpeg",
+      "kind": "MATERIAL"
+    },
+    {
+      "name": "Extension Cable",
+      "description": "Extension cable with multi-socket outlets for powering equipment.",
+      "category": "Electrical and Lighting",
+      "unit": "Piece",
+      "quantity": 1,
+      "location": "Tower Storeroom",
+      "image": "44.jpeg",
+      "kind": "EQUIPMENT"
+    }
+  ]
+}

@@ -49,6 +49,7 @@ export const STAFF_NAV_GROUPS: NavGroupDef[] = [
     items: [
       { href: "/facilities", label: "Facilities", accent: "facilities", permission: "facilities:view" },
       { href: "/items", label: "Items & Packages", accent: "inventory", permission: "items:view" },
+      { href: "/storerooms", label: "Storerooms", accent: "inventory", permission: ["storerooms:manage", "checkin:perform"] },
       { href: "/inventory", label: "Inventory", accent: "inventory", permission: "inventory:view" },
       { href: "/maintenance", label: "Maintenance", accent: "maintenance", permission: "maintenance:view" },
     ],
@@ -81,6 +82,7 @@ export const STAFF_BOTTOM_NAV: NavItemDef[] = [
 /** Command palette action shortcuts. */
 export const STAFF_ACTION_ITEMS: NavItemDef[] = [
   { href: "/bookings/new", label: "New Booking", permission: "bookings:create" },
+  { href: "/bookings/new-items", label: "Book Items", permission: "bookings:create" },
   { href: "/duty/new", label: "Create Duty", permission: "duty:manage" },
   { href: "/transactions/new-expense", label: "New Expense", permission: "finance:submit_expense" },
   { href: "/transactions/new-income", label: "New Income", permission: "finance:record_income" },
@@ -125,6 +127,8 @@ export const ROUTE_PERMISSIONS: { pattern: string; permission: Permission | Perm
   { pattern: "/ceremony-codes", permission: "ceremony:manage" },
   { pattern: "/settings", permission: "settings:manage" },
   { pattern: "/checkin", permission: "checkin:perform" },
+  { pattern: "/storerooms/", permission: "storerooms:manage" },
+  { pattern: "/storerooms", permission: ["storerooms:manage", "checkin:perform"], exact: true },
   { pattern: "/tasks", permission: "tasks:view" },
 ];
 

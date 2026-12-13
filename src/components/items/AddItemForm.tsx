@@ -10,8 +10,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-export default function AddItemForm({ defaultValues, itemId }: {
+export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: {
+  storerooms?: { id: string; name: string }[];
   defaultValues?: Partial<{
+    storeroomId: string | null;
+    isPublic: boolean;
     name: string; description: string; unit: string; pricePerUnit: string;
     quantity: number; tags: string[]; isActive: boolean; sortOrder: number;
     requiresBookingTerms: boolean; requiresItemBookingTerms: boolean;
@@ -44,8 +47,10 @@ export default function AddItemForm({ defaultValues, itemId }: {
       quantity:     Number(fd.get("quantity")),
       sortOrder:    Number(fd.get("sortOrder") ?? 0),
       isActive:     fd.get("isActive") === "on",
+      isPublic:     fd.get("isPublic") === "on",
       requiresBookingTerms: fd.get("requiresBookingTerms") === "on",
       requiresItemBookingTerms: fd.get("requiresItemBookingTerms") === "on",
+      storeroomId:  (fd.get("storeroomId") as string) || null,
       tags,
       images,
     };
@@ -90,6 +95,21 @@ export default function AddItemForm({ defaultValues, itemId }: {
         </div>
       </div>
 
+      {/* Storeroom */}
+      <div>
+        <Label htmlFor="item-storeroom">Storeroom</Label>
+        <select
+          id="item-storeroom"
+          name="storeroomId"
+          defaultValue={defaultValues?.storeroomId ?? ""}
+          className="h-9 w-full rounded-md border border-[var(--border)] bg-transparent px-3 text-sm text-[var(--navy)]"
+        >
+          <option value="">Not kept in a self-service storeroom</option>
+          {storerooms.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+        <p className="text-xs text-[var(--muted)] mt-1">Bookers collect and return this item themselves by scanning the storeroom&apos;s QR code.</p>
+      </div>
+
       {/* Tags */}
       <div>
         <Label htmlFor="item-tags">Tags</Label>
@@ -124,7 +144,12 @@ export default function AddItemForm({ defaultValues, itemId }: {
       {/* Active toggle */}
       <label className="flex items-center gap-3 cursor-pointer">
         <input name="isActive" type="checkbox" className="w-4 h-4 accent-[var(--navy)]" defaultChecked={defaultValues?.isActive !== false} />
-        <span className="text-sm font-medium text-[var(--navy)]">Show in public catalog (active)</span>
+        <span className="text-sm font-medium text-[var(--navy)]">Active (can be booked)</span>
+      </label>
+      <label className="flex items-center gap-3 cursor-pointer -mt-2">
+        <input name="isPublic" type="checkbox" className="w-4 h-4 accent-[var(--navy)]" defaultChecked={defaultValues?.isPublic !== false} />
+        <span className="text-sm font-medium text-[var(--navy)]">Show in public catalog</span>
+        <span className="text-xs text-[var(--muted)]">Untick for staff/department-only items</span>
       </label>
 
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-white p-4">

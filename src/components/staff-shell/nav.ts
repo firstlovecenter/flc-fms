@@ -17,6 +17,7 @@ import {
   ClipboardList,
   ListTodo,
   MessageSquare,
+  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -39,6 +40,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   "/duty": ClipboardList,
   "/facilities": Building2,
   "/items": Package,
+  "/storerooms": Warehouse,
   "/inventory": Boxes,
   "/maintenance": Wrench,
   "/transactions": ArrowLeftRight,

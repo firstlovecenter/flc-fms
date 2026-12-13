@@ -11,7 +11,11 @@ export default async function EditItemPage(props: { params: Promise<{ id: string
   const params = await props.params;
   await requirePerm("items:manage");
 
-  const item = await prisma.bookableItem.findUnique({ where: { id: params.id } });
+  const [item, storerooms] = await Promise.all([
+    prisma.bookableItem.findUnique({ where: { id: params.id } }),
+    // All storerooms (not just active) so an item in a deactivated room keeps it on save.
+    prisma.storeroom.findMany({ select: { id: true, name: true, isActive: true }, orderBy: { name: "asc" } }),
+  ]);
   if (!item) notFound();
 
   const defaultValues = {
@@ -25,6 +29,8 @@ export default async function EditItemPage(props: { params: Promise<{ id: string
     sortOrder:    item.sortOrder,
     isActive:     item.isActive,
     tags:         item.tags,
+    storeroomId:  item.storeroomId,
+    isPublic:     item.isPublic,
   };
 
   return (
@@ -41,7 +47,7 @@ export default async function EditItemPage(props: { params: Promise<{ id: string
 
       <Card className="max-w-[640px]">
         <div className="card-inset">
-          <AddItemForm itemId={item.id} defaultValues={defaultValues} />
+          <AddItemForm itemId={item.id} defaultValues={defaultValues} storerooms={storerooms.map((s) => ({ id: s.id, name: s.isActive ? s.name : `${s.name} (inactive)` }))} />
         </div>
       </Card>
     </div>

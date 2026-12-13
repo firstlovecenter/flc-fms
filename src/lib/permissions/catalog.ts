@@ -31,7 +31,8 @@ export const PERMISSION_META = {
   "staff:manage":           { label: "Manage Staff",           description: "Add staff, reset passwords, and edit permissions." },
   "duty:view":              { label: "View Duty Logs",         description: "View duty log assignments." },
   "duty:manage":            { label: "Manage Duty Logs",       description: "Create templates, assign duty, and sign off logs." },
-  "checkin:perform":        { label: "Perform Check-In",       description: "Check patrons in and out of facilities." },
+  "checkin:perform":        { label: "Perform Check-In",       description: "Check patrons in and out of facilities, and verify item returns at storerooms." },
+  "storerooms:manage":      { label: "Manage Storerooms",      description: "Create storerooms, print their QR posters, and change the storeroom door codes." },
   "ceremony:manage":        { label: "Manage Ceremony",        description: "Manage ceremony codes, venue configurations, and bishops." },
   "settings:manage":        { label: "Manage Site Settings",   description: "Edit office contact info and site configuration." },
   "reports:view":           { label: "View Reports",           description: "Access the reports dashboard and download CSVs." },
@@ -76,7 +77,7 @@ export const PERMISSION_GROUPS: {
   {
     title: "Facilities & Items",
     permissions: [
-      "facilities:view", "facilities:manage", "items:view", "items:manage",
+      "facilities:view", "facilities:manage", "items:view", "items:manage", "storerooms:manage",
     ].map((key) => ({ key: key as Permission, ...PERMISSION_META[key as Permission] })),
   },
   {

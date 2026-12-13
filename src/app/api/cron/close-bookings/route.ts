@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
+import { OPEN_ITEM_STATUSES } from "@/lib/storeroom";
 
 /**
  * Cron endpoint: auto-completes APPROVED bookings whose endTime has passed.
@@ -23,6 +24,9 @@ export async function GET(req: NextRequest) {
       status: "APPROVED",
       deletedAt: null,
       endTime: { lt: now },
+      // Storeroom items still out, or returned but not yet checked by staff,
+      // keep the booking open. (notIn alone would drop NULL rows in SQL.)
+      OR: [{ itemStatus: null }, { itemStatus: { notIn: OPEN_ITEM_STATUSES } }],
     },
     select: { id: true },
   });

@@ -32,6 +32,7 @@ const BOOKING_MANAGER = pick({
   "facilities:manage": true,
   "items:view": true,
   "items:manage": true,
+  "storerooms:manage": true,
   "inventory:view": true,
   "patrons:view": true,
   "patrons:manage": true,

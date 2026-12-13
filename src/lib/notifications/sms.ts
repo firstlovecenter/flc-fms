@@ -285,3 +285,52 @@ export async function notifyAccessCode(params: {
     message: `Your access code for "${params.bookingTitle}" at ${params.facilityName} (${time}) is: ${params.accessCode}. Please present this upon arrival.`,
   });
 }
+
+export async function notifyStoreroomCode(params: {
+  phone: string;
+  storeroomName: string;
+  accessCode: string;
+  type: "PICKUP" | "RETURN";
+  bookingTitle: string;
+}) {
+  const action = params.type === "PICKUP" ? "collect the items for" : "return the items for";
+  await sendSMS({
+    to: params.phone,
+    message: `${params.storeroomName} door code: ${params.accessCode}. Use it to ${action} "${params.bookingTitle}". Please close the door when you leave.`,
+  });
+}
+
+export async function notifyStoreroomReturnOverdue(params: {
+  phone: string;
+  bookingTitle: string;
+  storeroomName: string;
+  dueAt: Date;
+}) {
+  const due = params.dueAt.toLocaleString("en-GH", {
+    weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
+  });
+  await sendSMS({
+    to: params.phone,
+    message: `Reminder: the items for "${params.bookingTitle}" were due back at ${params.storeroomName} by ${due}. Please return them as soon as possible — scan the QR code on the storeroom door to check them in.`,
+  });
+}
+
+export async function notifyStaffItemBooking(params: {
+  phone: string;
+  contactName: string;
+  bookingTitle: string;
+  itemSummary: string;
+  startTime: Date;
+  approved: boolean;
+}) {
+  const date = params.startTime.toLocaleString("en-GH", {
+    weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
+  });
+  const next = params.approved
+    ? "To collect, scan the QR code on the storeroom door and enter this phone number."
+    : "You'll get another message once it is approved.";
+  await sendSMS({
+    to: params.phone,
+    message: `Hi ${params.contactName}, items booked for "${params.bookingTitle}" (${date}): ${params.itemSummary}. ${next}`,
+  });
+}

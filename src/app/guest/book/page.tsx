@@ -121,7 +121,7 @@ export default async function GuestBookPage(props: { searchParams: Promise<Searc
     for (const seg of parsed) {
       if (seg.type === "item") {
         const item = await prisma.bookableItem.findUnique({ where: { id: seg.id } });
-        if (item) {
+        if (item && item.isPublic) {
           initialLines.push({
             type: "item",
             id: item.id,

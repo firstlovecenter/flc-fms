@@ -84,7 +84,10 @@ export default async function ItemsPage() {
                 {items.map(item => (
                   <tr key={item.id} className="border-t border-border/60 hover:bg-muted/40">
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-[var(--navy)]">{item.name}</p>
+                      <p className="font-semibold text-[var(--navy)]">
+                        {item.name}
+                        {!item.isPublic && <span className="ml-2 text-xs font-normal text-[var(--muted)]">Staff only</span>}
+                      </p>
                       {item.description && <p className="text-xs text-[var(--muted)] mt-0.5 line-clamp-1">{item.description}</p>}
                     </td>
                     <td className="py-3 px-4 text-[var(--slate)]">{item.unit}</td>

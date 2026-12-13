@@ -47,6 +47,8 @@ model User {
   tasksCreated          Task[]                 @relation("TasksCreated")
   tasksAssigned         Task[]                 @relation("TasksAssigned")
   resolvedFeedback      FacilityFeedback[]     @relation("ResolvedFeedback")
+  verifiedHandovers     ItemHandover[]         @relation("HandoverVerifiedBy")
+  resolvedHandovers     ItemHandover[]         @relation("HandoverResolvedBy")
 
   @@index([role])
   @@index([role, isActive])
@@ -166,12 +168,27 @@ model Booking {
   income                Income?
   checkIn               FacilityCheckIn?
   ceremonyCode          CeremonyBookingCode?
+  // ── Storeroom self-service pickup/return (item bookings only) ──
+  // null = nothing collected yet. Rolled up from the per-storeroom handovers.
+  // Digits-only phone of whoever collects items (staff item bookings for a
+  // department). Matched by the storeroom QR lookup and used for the door-code SMS.
+  contactPhone          String?
+  itemStatus            ItemPickupStatus?
+  // Per-booking overrides of the storeroom default windows. null = use the
+  // storeroom's pickupLeadMinutes / returnGraceMinutes.
+  pickupOpensAt         DateTime?
+  returnDueAt           DateTime?
+  pickedUpAt            DateTime?
+  returnedAt            DateTime?
+  returnReminderSentAt  DateTime?
+  handovers             ItemHandover[]
 
   @@index([facilityId, startTime, endTime])
   @@index([facilityId, status, deletedAt])
   @@index([status])
   @@index([category])
   @@index([approvedById])
+  @@index([itemStatus])
   @@map("bookings")
 }
 
@@ -192,9 +209,108 @@ model BookableItem {
   updatedAt                DateTime          @updatedAt
   bookingLines             BookingLineItem[]
   bundleComponents         BundleComponent[]
+  /// false = staff/department-only: hidden from the public catalog and guest booking.
+  isPublic                 Boolean           @default(true)
+  storeroomId              String?
+  storeroom                Storeroom?        @relation(fields: [storeroomId], references: [id])
+  handoverLines            ItemHandoverLine[]
 
   @@index([isActive])
+  @@index([storeroomId])
   @@map("bookable_items")
+}
+
+/// A locked room that bookable items are collected from and returned to.
+/// A QR poster on the door links to /guest/storeroom/<qrToken>.
+model Storeroom {
+  id                 String         @id @default(cuid())
+  name               String
+  description        String?
+  /// Unguessable token in the QR URL. Regenerating it invalidates printed posters.
+  qrToken            String         @unique
+  /// Fixed smart-lock code, released after a pickup/return is submitted.
+  accessCode         String?
+  /// Default: pickup opens this many minutes before booking start.
+  pickupLeadMinutes  Int            @default(60)
+  /// Default: return is due this many minutes after booking end.
+  returnGraceMinutes Int            @default(120)
+  isActive           Boolean        @default(true)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  items              BookableItem[]
+  handovers          ItemHandover[]
+
+  @@map("storerooms")
+}
+
+/// One pickup or one return of a booking's items at one storeroom.
+model ItemHandover {
+  id             String             @id @default(cuid())
+  bookingId      String
+  storeroomId    String
+  type           HandoverType
+  name           String
+  phone          String
+  remarks        String?
+  photos         String[]
+  /// Booker reported damaged/incomplete items.
+  reportedIssue  Boolean            @default(false)
+  codeSentAt     DateTime?
+  // ── Staff verification (returns only) ──
+  verifiedById   String?
+  verifiedAt     DateTime?
+  verifiedNote   String?
+  /// Staff found a problem on inspection.
+  staffIssue     Boolean            @default(false)
+  resolvedById   String?
+  resolvedAt     DateTime?
+  resolvedNote   String?
+  createdAt      DateTime           @default(now())
+  booking        Booking            @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  storeroom      Storeroom          @relation(fields: [storeroomId], references: [id])
+  verifiedBy     User?              @relation("HandoverVerifiedBy", fields: [verifiedById], references: [id])
+  resolvedBy     User?              @relation("HandoverResolvedBy", fields: [resolvedById], references: [id])
+  lines          ItemHandoverLine[]
+
+  @@unique([bookingId, storeroomId, type])
+  @@index([storeroomId, createdAt])
+  @@index([type, verifiedAt])
+  @@map("item_handovers")
+}
+
+model ItemHandoverLine {
+  id               String             @id @default(cuid())
+  handoverId       String
+  itemId           String
+  expectedQuantity Int
+  quantity         Int
+  condition        HandoverCondition
+  /// Condition recorded by staff on return inspection.
+  staffCondition   HandoverCondition?
+  handover         ItemHandover       @relation(fields: [handoverId], references: [id], onDelete: Cascade)
+  item             BookableItem       @relation(fields: [itemId], references: [id])
+
+  @@index([handoverId])
+  @@index([itemId])
+  @@map("item_handover_lines")
+}
+
+enum HandoverType {
+  PICKUP
+  RETURN
+}
+
+enum HandoverCondition {
+  GOOD
+  DAMAGED
+  INCOMPLETE
+}
+
+enum ItemPickupStatus {
+  PICKED_UP
+  RETURN_SUBMITTED
+  RETURNED
+  RETURN_ISSUE
 }
 
 model BookableBundle {

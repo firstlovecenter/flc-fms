@@ -30,7 +30,7 @@ export default async function PublicHomePage() {
       },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     }),
-    prisma.bookableItem.count({ where: { isActive: true } }),
+    prisma.bookableItem.count({ where: { isActive: true, isPublic: true } }),
     prisma.bookableBundle.count({ where: { isActive: true } }),
     getSiteSettings(),
   ]);

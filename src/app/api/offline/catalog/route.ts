@@ -23,7 +23,7 @@ export async function GET() {
         orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
       }),
       prisma.bookableItem.findMany({
-        where: { isActive: true },
+        where: { isActive: true, isPublic: true },
         orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
       }),
       prisma.bookableBundle.findMany({

@@ -59,7 +59,7 @@ export default async function CatalogPage(props: {
     .sort((a, b) => (a.underMaintenance === b.underMaintenance ? 0 : a.underMaintenance ? 1 : -1));
 
   const rawItems = await prisma.bookableItem.findMany({
-    where: { isActive: true },
+    where: { isActive: true, isPublic: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
   });
   const items = rawItems.map(i => ({ ...i, pricePerUnit: i.pricePerUnit.toString() }));
