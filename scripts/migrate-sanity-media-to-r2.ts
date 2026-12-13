@@ -83,6 +83,8 @@ async function copyToR2(url: string, folder: string, tmpDir: string): Promise<st
 }
 
 async function main() {
+  // Copying takes minutes and Neon drops idle connections, so the database is
+  // read with one connection and written with a fresh one afterwards.
   const db = new Client({ connectionString: process.env.DATABASE_URL });
   await db.connect();
 
@@ -101,10 +103,10 @@ async function main() {
     console.log(`${spec.table}.${spec.column}: ${rows.length} rows`);
   }
   console.log(`\n${unique.size} distinct Sanity files to copy.`);
+  await db.end();
 
   if (!APPLY) {
     console.log("Dry run. Re-run with --apply to copy files and update rows.");
-    await db.end();
     return;
   }
 
@@ -124,6 +126,8 @@ async function main() {
   }
 
   // Rows are only rewritten for files that copied; failed URLs stay on Sanity.
+  const writer = new Client({ connectionString: process.env.DATABASE_URL });
+  await writer.connect();
   let updated = 0;
   for (const { spec, rows } of work) {
     for (const r of rows) {
@@ -131,13 +135,13 @@ async function main() {
         ? (r.value as string[]).map((u) => mapped.get(u) ?? u)
         : mapped.get(r.value as string) ?? r.value;
       if (JSON.stringify(next) === JSON.stringify(r.value)) continue;
-      await db.query(`UPDATE "${spec.table}" SET "${spec.column}" = $1 WHERE id = $2`, [next, r.id]);
+      await writer.query(`UPDATE "${spec.table}" SET "${spec.column}" = $1 WHERE id = $2`, [next, r.id]);
       updated++;
     }
   }
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
-  await db.end();
+  await writer.end();
   console.log(`\nCopied ${mapped.size}/${unique.size} files, updated ${updated} rows.`);
   if (failed.length) {
     console.log(`${failed.length} failed (left on Sanity):`);
