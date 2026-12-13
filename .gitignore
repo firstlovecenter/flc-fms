@@ -48,3 +48,6 @@ next-env.d.ts
 
 # storeroom import photos (regenerate with scripts/extract-storeroom-pdf.py)
 /scripts/data/*-images/
+
+# local stand-in for the R2 media bucket during `next dev`
+/.data/

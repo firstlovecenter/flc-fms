@@ -16,7 +16,7 @@ export type UploadResult = {
 
 /**
  * Client-side helper that posts a file to /api/upload-media and returns
- * the Sanity CDN URL + asset metadata.
+ * the URL of the stored file (served from R2 via /api/media) + metadata.
  */
 export async function uploadMedia(
   file: File,

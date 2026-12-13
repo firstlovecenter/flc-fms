@@ -146,7 +146,7 @@ export default function StaffProfilePage() {
             >
               {uploading ? "Uploading…" : "Change Photo"}
             </Button>
-            <p className="text-xs text-[var(--muted)] mt-1">JPG, PNG or WebP · max 5 MB · saved to Sanity</p>
+            <p className="text-xs text-[var(--muted)] mt-1">JPG, PNG or WebP · max 5 MB</p>
           </div>
         </div>
         <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />

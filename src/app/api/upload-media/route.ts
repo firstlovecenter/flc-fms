@@ -1,5 +1,5 @@
 import { getSession } from "@/lib/auth/session";
-import { getSanityWriteClient, isSanityWriteEnabled } from "@/lib/sanity/server-client";
+import { putMedia, type MediaFolder } from "@/lib/storage/media";
 import { NextRequest, NextResponse } from "next/server";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -35,17 +35,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (!isSanityWriteEnabled()) {
-      return NextResponse.json(
-        { error: "Sanity media service is not configured" },
-        { status: 500 }
-      );
-    }
-
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
     const mediaType = (formData.get("mediaType") as string) || "facility";
-    const mediaId = formData.get("mediaId") as string;
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
@@ -76,36 +68,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const client = getSanityWriteClient();
-    if (!client) {
-      return NextResponse.json(
-        { error: "Sanity media service is not configured" },
-        { status: 500 }
-      );
-    }
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    // Determine asset type based on file
-    const assetType = file.type.startsWith("application/") ? "file" : "image";
-
-    const asset = await client.assets.upload(assetType, buffer, {
-      filename: file.name,
-      contentType: file.type,
-      label: mediaType,
-      title: file.name,
-      source: {
-        name: "flc-fms",
-        id: `${mediaType}-${mediaId || session.sub}`,
-      },
-    });
+    const folder: MediaFolder = mediaType === "receipt" ? "receipts" : (mediaType as MediaFolder);
+    const url = await putMedia(folder, file);
 
     return NextResponse.json({
       success: true,
-      url: asset.url,
-      assetId: asset._id,
-      originalFilename: asset.originalFilename,
+      url,
+      assetId: url,
+      originalFilename: file.name,
       mediaType,
       uploadedAt: new Date().toISOString(),
     });

@@ -16,6 +16,14 @@
   ],
   // Pooled, warm connections to the Neon database. Query caching is disabled
   // on this config (financial data must never be served stale).
+  // Uploaded images, receipts and handover photos. Private bucket: files are
+  // served through /api/media, which gates the receipts/ and handover/ folders.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "flc-fms-media"
+    }
+  ],
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",

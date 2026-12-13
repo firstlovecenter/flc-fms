@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import type { ItemPickupStatus, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
+import { isOwnMediaUrl } from "@/lib/storage/media";
 
 /** Transaction client of our extended Prisma client (always called inside $transaction). */
 type Tx = Parameters<Parameters<typeof prisma.$transaction>[0]>[0];
@@ -214,10 +215,5 @@ export const OPEN_ITEM_STATUSES: ItemPickupStatus[] = ["PICKED_UP", "RETURN_SUBM
 
 /** Only accept photo URLs our own upload route produced. */
 export function isTrustedPhotoUrl(url: string): boolean {
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" && u.hostname === "cdn.sanity.io";
-  } catch {
-    return false;
-  }
+  return isOwnMediaUrl(url, "handover");
 }

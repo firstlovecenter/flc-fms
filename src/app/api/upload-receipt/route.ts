@@ -1,4 +1,4 @@
-import { getSanityWriteClient, isSanityWriteEnabled } from "@/lib/sanity/server-client";
+import { putMedia } from "@/lib/storage/media";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth/session";
 
@@ -11,10 +11,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    if (!isSanityWriteEnabled()) {
-      return NextResponse.json({ error: "Media service is not configured" }, { status: 500 });
-    }
-
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
 
@@ -33,24 +29,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "File too large. Max size: 5MB" }, { status: 400 });
     }
 
-    const client = getSanityWriteClient();
-    if (!client) {
-      return NextResponse.json({ error: "Media service is not configured" }, { status: 500 });
-    }
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const assetType = file.type === "application/pdf" ? "file" : "image";
-
-    const asset = await client.assets.upload(assetType, buffer, {
-      filename: file.name,
-      contentType: file.type,
-      label: "ceremony-receipt",
-      title: file.name,
-      source: { name: "flc-fms", id: "ceremony-receipt" },
-    });
-
-    return NextResponse.json({ success: true, url: asset.url });
+    const url = await putMedia("receipts", file);
+    return NextResponse.json({ success: true, url });
   } catch (error) {
     console.error("Receipt upload error:", error);
     return NextResponse.json({ error: "Upload failed" }, { status: 500 });

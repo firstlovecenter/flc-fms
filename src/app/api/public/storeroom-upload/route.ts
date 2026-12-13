@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSanityWriteClient } from "@/lib/sanity/server-client";
+import { putMedia } from "@/lib/storage/media";
 import { rateLimit } from "@/lib/redis";
 import { verifyHandoverToken } from "@/lib/storeroom";
 
@@ -29,17 +29,8 @@ export async function POST(req: NextRequest) {
     if (!ALLOWED_TYPES.includes(file.type)) return NextResponse.json({ error: "Please upload a JPG, PNG or WebP photo." }, { status: 400 });
     if (file.size > MAX_IMAGE_SIZE) return NextResponse.json({ error: "Photo is too large (max 8MB)." }, { status: 400 });
 
-    const client = getSanityWriteClient();
-    if (!client) return NextResponse.json({ error: "Photo uploads are not available right now." }, { status: 500 });
-
-    const asset = await client.assets.upload("image", Buffer.from(await file.arrayBuffer()), {
-      filename: file.name || "handover.jpg",
-      contentType: file.type,
-      label: "storeroom-handover",
-      source: { name: "flc-fms", id: `handover-${bookingId}-${Date.now()}` },
-    });
-
-    return NextResponse.json({ url: asset.url });
+    const url = await putMedia("handover", file);
+    return NextResponse.json({ url });
   } catch (error) {
     console.error("[storeroom-upload] failed:", error);
     return NextResponse.json({ error: "Upload failed. Please try again." }, { status: 500 });
