@@ -252,7 +252,7 @@ function BookingsHeader({ canManage }: { canManage: boolean }) {
             <Plus size={15} /> Wedding
           </Link>
           <Link href="/bookings/new?type=naming" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-            <Plus size={15} /> Naming
+            <Plus size={15} /> Baby Naming Ceremony
           </Link>
           <Link href="/bookings/new-items" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
             <Plus size={15} /> Items

@@ -1,3 +1,4 @@
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,7 +48,7 @@ export default async function FacilitySlotsPage(props: { params: Promise<{ id: s
       .map((c) => ({ value: c.slug, label: c.name })),
     ...ceremonyConfigs.map((c) => ({
       value: c.type as string,
-      label: c.type === "WEDDING" ? "Wedding" : "Naming Ceremony",
+      label: ceremonyLabel(c.type),
     })),
   ];
 

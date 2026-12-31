@@ -55,8 +55,8 @@ export default async function PublicHomePage() {
           title="Host your gathering at First Love Center"
           subtitle={
             largest > 0
-              ? `Halls for conferences, weddings, namings and meetings, with room for up to ${largest.toLocaleString()} people.`
-              : "Halls for conferences, weddings, namings and meetings."
+              ? `Halls for conferences, weddings, baby naming ceremonies and meetings, with room for up to ${largest.toLocaleString()} people.`
+              : "Halls for conferences, weddings, baby naming ceremonies and meetings."
           }
         >
           <Link
@@ -97,7 +97,7 @@ export default async function PublicHomePage() {
             cta="See venues"
           />
           <CategoryCard
-            title="Weddings and namings"
+            title="Weddings and baby naming ceremonies"
             description="Venues set aside for ceremonies, with their open dates."
             icon={Heart}
             href={ceremonies.length > 0 ? `/catalog?vtype=${ceremonyView}` : undefined}

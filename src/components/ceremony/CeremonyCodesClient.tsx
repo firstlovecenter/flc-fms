@@ -1,5 +1,6 @@
 "use client";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { FilterPills } from "@/components/layout/ListControls";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useTransition } from "react";
@@ -170,7 +171,7 @@ function CodeForm({
         <Label className="text-xs">Ceremony Type</Label>
         <NativeSelect value={f.ceremonyType} onChange={(e) => set("ceremonyType", e.target.value as "WEDDING" | "NAMING")} className="w-full text-sm">
           <option value="WEDDING">Wedding</option>
-          <option value="NAMING">Naming Ceremony</option>
+          <option value="NAMING">{ceremonyLabel("NAMING")}</option>
         </NativeSelect>
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -741,7 +742,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                     </td>
                     <td className="px-5 py-3">
                       <span className="text-xs font-medium">
-                        {c.ceremonyType === "WEDDING" ? "Wedding" : "Naming"}
+                        {ceremonyLabel(c.ceremonyType)}
                       </span>
                     </td>
                     <td className="px-5 py-3 hidden md:table-cell text-xs">

@@ -1,3 +1,4 @@
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -43,7 +44,7 @@ export default async function BulkSlotsPage() {
   const bookingCategories = [
     ...dbCategories.map((c) => ({ value: c.slug, label: c.name })),
     ...(ceremonyConfigs.some((c) => c.type === "WEDDING") ? [{ value: "WEDDING", label: "Wedding" }] : []),
-    ...(ceremonyConfigs.some((c) => c.type === "NAMING") ? [{ value: "NAMING", label: "Naming Ceremony" }] : []),
+    ...(ceremonyConfigs.some((c) => c.type === "NAMING") ? [{ value: "NAMING", label: ceremonyLabel("NAMING") }] : []),
   ];
 
   return (

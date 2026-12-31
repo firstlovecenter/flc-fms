@@ -1,3 +1,4 @@
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Clock, User, FileText, Phone, MessageCircle, LogIn, Wallet, ShieldCheck, ArrowUpRight } from "lucide-react";
@@ -161,7 +162,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
 
           {cd && (
             <Card className="gap-0 p-5 sm:p-6">
-              <SectionTitle icon={<FileText size={14} />}>{cd.type === "wedding" ? "Wedding" : "Naming ceremony"}</SectionTitle>
+              <SectionTitle icon={<FileText size={14} />}>{ceremonyLabel(cd.type)}</SectionTitle>
               {cd.type === "wedding" ? (
                 <Facts
                   items={[

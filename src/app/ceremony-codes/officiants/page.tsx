@@ -14,7 +14,7 @@ export default async function BishopsPage() {
       <PageHeader
         back={{ href: "/ceremony-codes", label: "Ceremony codes" }}
         title="Officiants"
-        description="Manage the officiants people can choose on the wedding and naming ceremony booking forms."
+        description="Manage the officiants people can choose on the wedding and baby naming ceremony booking forms."
       />
       <BishopManager initialBishops={bishops} />
     </div>

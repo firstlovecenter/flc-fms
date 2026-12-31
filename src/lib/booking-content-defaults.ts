@@ -165,7 +165,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     {
       question: "What if I have enquiries not covered on the platform?",
       answer:
-        "Send enquiries (including naming ceremonies and other special events) to frontofficefirstlove@gmail.com.",
+        "Send enquiries (including baby naming ceremonies and other special events) to frontofficefirstlove@gmail.com.",
     },
   ],
   itemTermsTitle: "Special Item Use - Terms and Conditions",

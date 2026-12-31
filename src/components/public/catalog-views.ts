@@ -1,7 +1,7 @@
 export const CATALOG_VIEWS = [
   { id: "venues", href: "/catalog", label: "Venues" },
   { id: "wedding", href: "/catalog?vtype=wedding", label: "Weddings" },
-  { id: "naming", href: "/catalog?vtype=naming", label: "Namings" },
+  { id: "naming", href: "/catalog?vtype=naming", label: "Baby Naming Ceremonies" },
   { id: "items", href: "/catalog?tab=items", label: "Items" },
   { id: "packages", href: "/catalog?tab=packages", label: "Packages" },
 ] as const;

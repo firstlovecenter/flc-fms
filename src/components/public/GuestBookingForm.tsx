@@ -1,5 +1,6 @@
 "use client";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createGuestBooking, createPatronBooking, createStaffBooking } from "@/actions/booking.actions";
@@ -791,7 +792,7 @@ export default function GuestBookingForm({
               {([
                 { key: "regular", label: "Regular", icon: CalendarDays, hint: "Events & meetings" },
                 { key: "wedding", label: "Wedding", icon: Heart, hint: "Saturdays only" },
-                { key: "naming", label: "Naming", icon: Baby, hint: "Saturdays only" },
+                { key: "naming", label: ceremonyLabel("naming"), icon: Baby, hint: "Saturdays only" },
               ] as const).map(({ key, label, icon: Icon, hint }) => {
                 const active = bookingType === key;
                 return (
@@ -822,7 +823,7 @@ export default function GuestBookingForm({
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand)]/25 px-4 py-3">
               <Info size={16} className="text-[var(--brand)] shrink-0" aria-hidden />
               <p className="text-sm text-[var(--slate)] min-w-0 flex-1">
-                {ceremonyType === "wedding" ? "Wedding" : "Naming"} bookings are held on ceremony Saturdays and require a <strong>payment code</strong>
+                {ceremonyLabel(ceremonyType ?? "naming")} bookings are held on ceremony Saturdays and require a <strong>payment code</strong>
                 {estimatedCost != null ? <> — this venue is <strong>{formatCurrency(estimatedCost)}</strong></> : null}. Contact our office to arrange payment and receive your code.
               </p>
               <ContactOfficeLink
@@ -1379,7 +1380,7 @@ export default function GuestBookingForm({
             Payment Code{mode !== "staff" ? " *" : " (optional)"}
           </p>
           <p className="text-sm text-[var(--slate)] ">
-            {ceremonyType === "wedding" ? "Wedding" : "Naming"} bookings require a payment code issued after your payment is confirmed.
+            {ceremonyLabel(ceremonyType ?? "naming")} bookings require a payment code issued after your payment is confirmed.
           </p>
           {validatedCodeId ? (
             <p className="flex items-center gap-1 text-sm font-semibold text-green-600">
@@ -1447,7 +1448,7 @@ export default function GuestBookingForm({
 
       {isCeremonyBooking && ceremonyType === "naming" && (
         <Card className="p-5 gap-5">
-          <p className="text-sm font-semibold text-[var(--foreground)]">Naming Ceremony Details</p>
+          <p className="text-sm font-semibold text-[var(--foreground)]">Baby Naming Ceremony Details</p>
 
           {/* Father */}
           <div>

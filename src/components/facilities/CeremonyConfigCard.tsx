@@ -1,5 +1,6 @@
 "use client";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -20,7 +21,7 @@ type Props = {
 
 export default function CeremonyConfigCard({ facilityId, type, config }: Props) {
   const router = useRouter();
-  const label = type === "WEDDING" ? "Wedding" : "Naming Ceremony";
+  const label = ceremonyLabel(type);
 
   const [editing, setEditing] = useState(false);
   const [loading, setLoading] = useState(false);

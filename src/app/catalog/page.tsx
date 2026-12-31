@@ -37,9 +37,9 @@ const COPY: Record<CatalogView, { title: string; subtitle: string; heading: stri
     many: "venues",
   },
   naming: {
-    title: "Plan a naming ceremony",
-    subtitle: "Venues set aside for naming ceremonies on ceremony Saturdays, with their next open dates.",
-    heading: "Naming ceremony venues",
+    title: "Plan a baby naming ceremony",
+    subtitle: "Venues set aside for baby naming ceremonies on ceremony Saturdays, with their next open dates.",
+    heading: "Baby naming ceremony venues",
     hint: "Prices are for the ceremony.",
     one: "venue",
     many: "venues",

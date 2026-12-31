@@ -479,7 +479,7 @@ export async function sendCeremonyCodeEmail(params: {
   to: string;
   name: string;
   code: string;
-  ceremonyType: string; // "Wedding" or "Naming"
+  ceremonyType: string; // see ceremony-labels.ts
 }): Promise<boolean> {
   return sendEmail({
     to: params.to,

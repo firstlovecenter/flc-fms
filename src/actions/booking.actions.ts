@@ -315,7 +315,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
   // days; every other category is never allowed on a ceremony day.
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremonyBooking && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremonyBooking && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
@@ -609,7 +609,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
   // days; every other category is never allowed on a ceremony day.
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremony && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
@@ -854,7 +854,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
   // days; every other category is never allowed on a ceremony day.
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremony && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
@@ -1366,7 +1366,7 @@ export async function updateBookingByManager(bookingId: string, data: z.input<ty
   const wantsCeremony = isCeremonyCategory(validated.category);
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremony && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };

@@ -74,7 +74,7 @@ export default async function NewBookingPage(
   const titles: Record<string, { title: string; subtitle: string }> = {
     regular: { title: "New Booking",          subtitle: "Schedule a facility for staff use." },
     wedding: { title: "New Wedding Booking",  subtitle: "Book a ceremony venue for a wedding directly." },
-    naming:  { title: "New Naming Booking",   subtitle: "Book a ceremony venue for a naming directly." },
+    naming:  { title: "New Baby Naming Ceremony",   subtitle: "Book a ceremony venue for a baby naming ceremony directly." },
   };
   const { title, subtitle } = titles[bookingType] ?? titles.regular;
 

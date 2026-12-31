@@ -1,5 +1,6 @@
 "use client";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, CalendarDays, X, ArrowUpRight } from "lucide-react";
@@ -56,7 +57,7 @@ interface Props {
 const TYPE_OPTIONS = [
   { value: "ALL", label: "All types" },
   { value: "WEDDING", label: "Weddings" },
-  { value: "NAMING", label: "Namings" },
+  { value: "NAMING", label: "Baby Naming Ceremonies" },
 ];
 
 function TypePill({ type }: { type: CeremonyBookingRow["ceremonyType"] }) {
@@ -68,7 +69,7 @@ function TypePill({ type }: { type: CeremonyBookingRow["ceremonyType"] }) {
         type === "wedding" ? "bg-[hsl(330_70%_50%/0.1)] text-[hsl(330_60%_42%)]" : "bg-blue-50 text-blue-700"
       )}
     >
-      {type === "wedding" ? "Wedding" : "Naming"}
+      {ceremonyLabel(type)}
     </span>
   );
 }
@@ -162,7 +163,7 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
           description={
             hasActiveFilters
               ? "Nothing on this page matches your search and filters."
-              : "Weddings and namings appear here when they're booked with a ceremony code or by staff."
+              : "Weddings and baby naming ceremonies appear here when they're booked with a ceremony code or by staff."
           }
           action={
             hasActiveFilters ? (
@@ -257,7 +258,7 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
             )}
 
             {selected.ceremonyType === "naming" && (
-              <SheetSection title="Naming ceremony">
+              <SheetSection title={ceremonyLabel("naming")}>
                 <DetailGrid
                   items={[
                     { label: "Child", value: selected.childrenNames ?? "—" },

@@ -79,7 +79,7 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
 
         {/* Wedding vs Naming */}
         <Card className="p-6">
-          <h3 className="font-semibold text-[var(--foreground)] mb-4">Wedding vs Naming</h3>
+          <h3 className="font-semibold text-[var(--foreground)] mb-4">Weddings vs Baby Naming Ceremonies</h3>
           {data.typeBreakdown.length === 0 ? (
             <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No data.</p>
           ) : (

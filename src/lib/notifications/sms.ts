@@ -227,7 +227,7 @@ export async function notifyFMMaintenanceRequested(params: {
 export async function notifyCeremonyCode(params: {
   phone: string;
   code: string;
-  ceremonyType: string; // "Wedding" or "Naming"
+  ceremonyType: string; // see ceremony-labels.ts
   requesterName: string;
 }): Promise<boolean> {
   return sendSMS({
