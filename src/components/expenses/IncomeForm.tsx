@@ -83,7 +83,7 @@ export default function IncomeForm({ accounts }: { accounts: AccountOption[] }) 
 
       <div>
         <Label htmlFor="income-title">Title *</Label>
-        <Input id="income-title" {...register("title")} placeholder="e.g. Sunday Offering — 5 Jan 2025" />
+        <Input id="income-title" {...register("title")} placeholder="e.g. Hall hire, 5 Jan 2027" />
         {errors.title && <p className="text-red-700 text-xs mt-1">{errors.title.message}</p>}
       </div>
 

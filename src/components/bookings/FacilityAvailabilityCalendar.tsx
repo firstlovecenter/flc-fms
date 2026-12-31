@@ -122,7 +122,7 @@ export default function FacilityAvailabilityCalendar({
   const disabledDays = [
     { before: addDays(new Date(), 1) }, // Can't book today or past
     { after: addDays(new Date(), MAX_BOOKING_ADVANCE_DAYS) },
-    { dayOfWeek: [1] }, // Mondays are off-days (Sabbath)
+    { dayOfWeek: [1] }, // Mondays are off-days
     (date: Date) => !availableDays.includes(date.getDay()),
   ];
 

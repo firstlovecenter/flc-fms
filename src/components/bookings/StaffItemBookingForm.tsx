@@ -66,7 +66,7 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Label htmlFor="ib-title">What are the items for? *</Label>
-          <Input id="ib-title" name="title" required minLength={2} placeholder="e.g. Christmas decoration setup" />
+          <Input id="ib-title" name="title" required minLength={2} placeholder="e.g. Conference room setup" />
         </div>
         <div>
           <Label htmlFor="ib-dept">Department / office</Label>
