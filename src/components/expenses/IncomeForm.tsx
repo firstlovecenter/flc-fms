@@ -117,7 +117,7 @@ export default function IncomeForm({ accounts }: { accounts: AccountOption[] }) 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <Label htmlFor="income-source">Source</Label>
-          <Input id="income-source" {...register("source")} placeholder="e.g. Church Service, Wire Transfer" />
+          <Input id="income-source" {...register("source")} placeholder="e.g. Hall hire, Wire Transfer" />
         </div>
         <div>
           <Label htmlFor="income-received-at">Date Received *</Label>

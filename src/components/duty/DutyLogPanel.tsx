@@ -91,7 +91,7 @@ export default function DutyLogPanel({
     });
   }
 
-  const assigneeLabel = isChecklist ? "Vicar" : "Name of man on duty";
+  const assigneeLabel = isChecklist ? "Person responsible" : "Person on duty";
 
   return (
     <Card
@@ -188,7 +188,7 @@ export default function DutyLogPanel({
                   Done
                 </th>
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 w-36">
-                  Signature
+                  Signature of person responsible
                 </th>
               </tr>
             </thead>
@@ -257,7 +257,7 @@ export default function DutyLogPanel({
           <div className="grid sm:grid-cols-2 gap-4 text-sm">
             <div>
               <p className="text-[var(--muted-foreground)] text-xs uppercase tracking-wide mb-1">
-                Vicar&apos;s signature
+                Signature
               </p>
               {log.assigneeSignedAt ? (
                 <p className="font-medium text-[var(--foreground)]">
@@ -271,7 +271,7 @@ export default function DutyLogPanel({
                   onClick={handleAssigneeSign}
                   className="text-sm text-[var(--brand)] hover:underline font-medium"
                 >
-                  Sign as vicar
+                  Sign off
                 </button>
               ) : (
                 <p className="text-[var(--muted-foreground)]">Pending</p>

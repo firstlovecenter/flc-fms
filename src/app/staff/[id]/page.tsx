@@ -14,7 +14,7 @@ interface Props { params: Promise<{ id: string }> }
 const ROLE_LABELS: Record<string, string> = {
   SUPER_ADMIN:      "Super Admin",
   FACILITY_MANAGER: "Facility Manager",
-  VICAR:            "Vicar",
+  VICAR:            "Coordinator",
   BOOKING_MANAGER:  "Booking Manager",
   STAFF:            "Staff",
 };

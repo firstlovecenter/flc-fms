@@ -105,7 +105,7 @@ export default function AddStaffModal({ canAssignSuperAdmin = false }: Props) {
                 <div>
                   <Label htmlFor="add-staff-role">Role *</Label>
                   <select id="add-staff-role" {...register("role")} className={cn(inputStyles)}>
-                    <option value="VICAR">Vicar (limited)</option>
+                    <option value="VICAR">Coordinator (limited)</option>
                     <option value="OPERATIONS_NO_FINANCE">Operations (no finance)</option>
                     <option value="BOOKING_MANAGER">Booking Manager</option>
                     {canAssignSuperAdmin && <option value="FACILITY_MANAGER">Facility Manager</option>}

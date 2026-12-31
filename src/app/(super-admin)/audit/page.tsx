@@ -69,11 +69,11 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
                     </td>
                     <td>
                       <span className="bg-[var(--color-neutral-100)] px-2 py-0.5 rounded font-mono text-[var(--foreground)] text-[0.8rem]">
-                        {l.action}
+                        {l.action.replace("BISHOP", "OFFICIANT")}
                       </span>
                     </td>
                     <td>
-                      {l.entity}
+                      {l.entity === "Bishop" ? "Officiant" : l.entity}
                       {l.entityId && (
                         <span className="text-[var(--muted-foreground)] ml-1">#{l.entityId.slice(-6)}</span>
                       )}

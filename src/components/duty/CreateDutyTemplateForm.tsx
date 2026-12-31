@@ -22,7 +22,7 @@ type ItemRow = TemplateFormItemRow;
 const TYPE_LABELS: Record<DutyTemplateType, string> = {
   TIMED_LOG: "Timed log (Time | Task | Done | Signature)",
   END_OF_SHIFT: "End-of-shift log (Sunday man on duty)",
-  CHECKLIST: "Checklist (no times, vicar sign-off)",
+  CHECKLIST: "Checklist (no times, sign-off)",
 };
 
 function defaultItem(type: DutyTemplateType): ItemRow {

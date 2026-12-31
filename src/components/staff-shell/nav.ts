@@ -40,7 +40,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/bookings": CalendarDays,
   "/checkin": ClipboardCheck,
   "/ceremony-codes": KeyRound,
-  "/ceremony-codes/bishops": Users,
+  "/ceremony-codes/officiants": Users,
   "/bookings/content": FileText,
   "/feedback": MessageSquare,
   "/duty": ClipboardList,
@@ -68,7 +68,7 @@ const NAV_KEYWORDS: Record<string, string> = {
   "/bookings": "reservations booking list",
   "/checkin": "checkin arrival",
   "/ceremony-codes": "wedding naming ceremony access code",
-  "/ceremony-codes/bishops": "clergy officiant",
+  "/ceremony-codes/officiants": "clergy bishops celebrant",
   "/bookings/content": "terms faq",
   "/facilities": "venues rooms halls",
   "/facilities/categories": "pricing rates",
@@ -94,7 +94,7 @@ const NAV_KEYWORDS: Record<string, string> = {
 
 /** Pages inside a section that only a search turns up. */
 const SEARCH_ONLY_ITEMS: NavItemDef[] = [
-  { href: "/ceremony-codes/bishops", label: "Bishops", permission: "ceremony:manage" },
+  { href: "/ceremony-codes/officiants", label: "Officiants", permission: "ceremony:manage" },
   { href: "/transactions/accounts", label: "Accounts", permission: "finance:manage_accounts" },
   { href: "/facilities/categories", label: "Categories & Pricing", superAdminOnly: true },
 ];
@@ -102,7 +102,7 @@ const SEARCH_ONLY_ITEMS: NavItemDef[] = [
 export const ROLE_LABELS: Record<string, string> = {
   SUPER_ADMIN: "Super Admin",
   FACILITY_MANAGER: "Facility Manager",
-  VICAR: "Vicar",
+  VICAR: "Coordinator",
   PATRON: "Patron",
   BOOKING_MANAGER: "Booking Manager",
   STAFF: "Staff",

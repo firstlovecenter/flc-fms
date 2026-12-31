@@ -20,7 +20,7 @@ const schema = z.object({
   guestName:      z.string().min(2, "Name is required"),
   guestEmail:     z.string().email("Enter a valid email"),
   guestPhone:     z.string().min(9, "Phone number is required"),
-  groupMinistry:  z.string().min(1, "Group or Ministry is required"),
+  groupMinistry:  z.string().min(1, "Group or organisation is required"),
   title:          z.string().min(2, "Booking title is required"),
   description:    z.string().optional(),
   startTime:      z.string().min(1, "Start time is required"),
@@ -99,7 +99,7 @@ export default function GuestItemBookingForm({
       setServerError("Please accept the required terms before submitting.");
       return;
     }
-    const groupLine = `Group/Ministry: ${data.groupMinistry.trim()}`;
+    const groupLine = `Group/Organisation: ${data.groupMinistry.trim()}`;
     const notesWithGroup = [groupLine, data.notes].filter(Boolean).join("\n") || undefined;
 
     const result = await createGuestItemBooking({
@@ -222,8 +222,8 @@ export default function GuestItemBookingForm({
           {errors.guestPhone && <p className="text-xs text-red-700 mt-1">{errors.guestPhone.message}</p>}
         </div>
         <div className="mt-4">
-          <Label htmlFor="gib-group-ministry">Group / Ministry</Label>
-          <Input id="gib-group-ministry" {...register("groupMinistry")} placeholder="e.g. Youth Ministry, Choir, Cell Group 5" />
+          <Label htmlFor="gib-group-ministry">Group / Organisation</Label>
+          <Input id="gib-group-ministry" {...register("groupMinistry")} placeholder="e.g. Youth group, Company, Association" />
           {errors.groupMinistry && <p className="text-xs text-red-700 mt-1">{errors.groupMinistry.message}</p>}
         </div>
       </Card>

@@ -83,7 +83,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     },
     {
       title: "General Conduct",
-      body: "All users are expected to act responsibly and preserve cleanliness, safety, order, and sanctity of the space at all times.",
+      body: "All users are expected to act responsibly and preserve cleanliness, safety, and order in the space at all times.",
     },
     {
       title: "Fines and Enforcement",
@@ -109,7 +109,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     {
       question: "What do the weekday time slots mean?",
       answer:
-        "On weekdays: 6:00 PM booking means 6:00 PM to 10:00 PM (fellowship meetings), and 10:00 PM booking means 10:00 PM to 4:00 AM (all-night services).",
+        "On weekdays: 6:00 PM booking means 6:00 PM to 10:00 PM (evening meetings), and 10:00 PM booking means 10:00 PM to 4:00 AM (overnight events).",
     },
     {
       question: "Can I book for multiple weeks or a future date?",
@@ -132,7 +132,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     {
       question: "Is there a cost for using Benson Idahosa Hall, T. L. Osborn Hall, glass offices, second floor, or Engedi?",
       answer:
-        "Spaces are free for meetings and fellowships. AC usage is paid in cash before meeting: Benson Idahosa Hall and T. L. Osborn Hall GHS 100/hour, Glass Offices GHS 50/hour.",
+        "Spaces are free for meetings and group gatherings. AC usage is paid in cash before meeting: Benson Idahosa Hall and T. L. Osborn Hall GHS 100/hour, Glass Offices GHS 50/hour.",
     },
     {
       question: "When should I expect booking confirmation?",
@@ -172,7 +172,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
   itemTermsIntro:
     "By booking and using the Fender (speaker), you agree to comply with the following terms and conditions.",
   itemTerms: [
-    "The Fender may be collected no earlier than five (5) minutes before the commencement of the approved booking time. Where the Fender is intended to be used outside the church premises, the Front Office must be notified immediately after completing the booking via email.",
+    "The Fender may be collected no earlier than five (5) minutes before the commencement of the approved booking time. Where the Fender is intended to be used outside the premises, the Front Office must be notified immediately after completing the booking via email.",
     "The Fender must be handled with utmost care at all times and returned in the same condition in which it was received.",
     "The group or individual making the booking shall be fully responsible for the Fender throughout the duration of the booking period. Any loss, damage, or misuse during this time shall be the responsibility of the user.",
     "At the end of the booking period, the Fender must be returned immediately to the Front Office for inspection. Upon successful inspection, the Fender must then be returned to its designated storage location, the Creative Storeroom.",

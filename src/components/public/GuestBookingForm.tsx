@@ -130,14 +130,14 @@ function BishopPicker({
   return (
     <>
       <div>
-        <label className={labelClass}>Officiating Bishop *</label>
+        <label className={labelClass}>Officiant *</label>
         <NativeSelect
           value={bishopId}
           onChange={(e) => onBishopIdChange(e.target.value)}
           className="w-full"
           required
         >
-          <option value="">Select your Bishop…</option>
+          <option value="">Select an officiant…</option>
           {bishops.map((b) => (
             <option key={b.id} value={b.id}>{b.name}</option>
           ))}
@@ -151,17 +151,17 @@ function BishopPicker({
       {isOther && (
         <>
           <div>
-            <label className={labelClass}>Bishop&apos;s Name *</label>
+            <label className={labelClass}>Officiant&apos;s Name *</label>
             <Input
               value={customName}
               onChange={(e) => onCustomNameChange(e.target.value)}
               className={inputClass}
-              placeholder="Full name of the officiating Bishop"
+              placeholder="Full name of the officiant"
               required
             />
           </div>
           <div>
-            <label className={labelClass}>Bishop&apos;s Contact Number *</label>
+            <label className={labelClass}>Officiant&apos;s Contact Number *</label>
             <Input
               value={customPhone}
               onChange={(e) => onCustomPhoneChange(e.target.value)}
@@ -362,7 +362,7 @@ export default function GuestBookingForm({
     if (bishops.length === 0) {
       getActiveBishops().then(setBishops).catch(() => {
         setBishops([]);
-        setSetupError("We couldn't load the list of bishops. Please refresh the page and try again.");
+        setSetupError("We couldn't load the list of officiants. Please refresh the page and try again.");
       });
     }
   }, [bookingType, isCeremonyBooking, ceremonyDays.length, bishops.length]);
@@ -656,7 +656,7 @@ export default function GuestBookingForm({
     }
     if (isCeremonyBooking && !bishopComplete) {
       setError(
-        "Please select the officiating Bishop — or choose “Other” and enter the Bishop's name and contact number.",
+        "Please select the officiant — or choose “Other” and enter the officiant's name and contact number.",
       );
       return;
     }
@@ -751,7 +751,7 @@ export default function GuestBookingForm({
       setError(
         submissionError instanceof TypeError
           ? "We couldn't reach the booking service. Check your internet connection and try again."
-          : "We couldn't submit this booking. Refresh the page and try again; if the issue continues, contact the church office.",
+          : "We couldn't submit this booking. Refresh the page and try again; if the issue continues, contact the Front Office.",
       );
     } finally {
       setSubmitting(false);

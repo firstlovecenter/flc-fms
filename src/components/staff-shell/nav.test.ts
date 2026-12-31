@@ -24,8 +24,8 @@ describe("staffNavSections", () => {
 
   it("finds pages by other words and turns up inner pages", () => {
     expect(hrefs("SUPER_ADMIN", undefined, "  Repairs ")).toContain("/maintenance");
-    expect(hrefs("SUPER_ADMIN", undefined, "clergy")).toEqual(["/ceremony-codes/bishops"]);
-    expect(hrefs("SUPER_ADMIN", undefined)).not.toContain("/ceremony-codes/bishops");
+    expect(hrefs("SUPER_ADMIN", undefined, "clergy")).toEqual(["/ceremony-codes/officiants"]);
+    expect(hrefs("SUPER_ADMIN", undefined)).not.toContain("/ceremony-codes/officiants");
   });
 
   it("does not let a search reveal what the person may not open", () => {

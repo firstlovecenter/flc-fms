@@ -13,7 +13,7 @@ const ROLE_LABELS: Record<string, string> = {
   FACILITY_MANAGER: "Facility Manager",
   STAFF: "Staff",
   BOOKING_MANAGER: "Booking Manager",
-  VICAR: "Vicar",
+  VICAR: "Coordinator",
 };
 
 const ROLE_TONE: Record<string, string> = {

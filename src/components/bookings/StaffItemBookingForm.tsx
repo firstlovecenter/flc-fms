@@ -70,7 +70,7 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
         </div>
         <div>
           <Label htmlFor="ib-dept">Department / office</Label>
-          <Input id="ib-dept" name="department" placeholder="e.g. Lead Pastor's Office" />
+          <Input id="ib-dept" name="department" placeholder="e.g. Events, Media, Administration" />
         </div>
         <div />
         <div>

@@ -12,7 +12,7 @@ import PermissionsEditor from "@/components/staff/PermissionsEditor";
 const ROLE_LABELS: Record<string, string> = {
   FACILITY_MANAGER: "Facility Manager",
   BOOKING_MANAGER: "Booking Manager",
-  VICAR: "Vicar",
+  VICAR: "Coordinator",
   STAFF: "Staff",
 };
 

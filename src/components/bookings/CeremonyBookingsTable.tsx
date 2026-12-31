@@ -264,7 +264,7 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
                     { label: "Birthday", value: selected.childBirthday ?? "—" },
                     { label: "Father", value: selected.fatherName ?? "—" },
                     { label: "Mother", value: selected.motherName ?? "—" },
-                    selected.pastorName && { label: "Pastor", value: selected.pastorName },
+                    selected.pastorName && { label: "Supporting officiant", value: selected.pastorName },
                   ]}
                 />
               </SheetSection>

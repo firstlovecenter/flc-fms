@@ -86,8 +86,8 @@ async function main() {
     update: {},
     create: {
       id: "tl-osborne-chapel-seed",
-      name: "T.L. Osborne Chapel",
-      description: "250-seat chapel room perfect for weddings and services, with elegant decor and intimate atmosphere",
+      name: "T. L. Osborn Hall",
+      description: "250-seat hall for weddings and events, with elegant decor and intimate atmosphere",
       capacity: 250,
       amenities: ["AC", "Screens", "Instruments", "Microphone"],
       availableDays: [1, 2, 3, 4, 5],
@@ -99,8 +99,8 @@ async function main() {
     update: {},
     create: {
       id: "benson-idahosa-seed",
-      name: "Benson Idahosa Chapel",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      name: "Benson Idahosa Hall",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],
@@ -113,7 +113,7 @@ async function main() {
     create: {
       id: "fellowship-hall-seed-1",
       name: "Fellowship Hall 1",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],
@@ -126,7 +126,7 @@ async function main() {
     create: {
       id: "fellowship-hall-seed-2",
       name: "Fellowship Hall 2",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],
@@ -139,7 +139,7 @@ async function main() {
     create: {
       id: "fellowship-hall-seed-3",
       name: "Fellowship Hall 3",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],
@@ -152,7 +152,7 @@ async function main() {
     create: {
       id: "fellowship-hall-seed-4",
       name: "Fellowship Hall 4",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],
@@ -165,7 +165,7 @@ async function main() {
     create: {
       id: "fellowship-hall-seed-5",
       name: "Fellowship Hall 5",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],
@@ -178,7 +178,7 @@ async function main() {
     create: {
       id: "fellowship-hall-seed-6",
       name: "Fellowship Hall 6",
-      description: "Multi-purpose fellowship space with kitchen facilities",
+      description: "Multi-purpose space with kitchen facilities",
       capacity: 500,
       amenities: ["AC", "Kitchen", "Tables", "Chairs"],
       availableDays: [0, 1, 2, 3, 4, 5, 6],

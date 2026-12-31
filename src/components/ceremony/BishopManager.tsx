@@ -78,7 +78,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
 
   function handleDelete(bishop: Bishop) {
     const confirmed = window.confirm(
-      `Delete Bishop "${bishop.name}"? This cannot be undone.`
+      `Delete officiant "${bishop.name}"? This cannot be undone.`
     );
     if (!confirmed) return;
 
@@ -110,7 +110,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
                   className="text-sm flex-1 min-w-[140px]"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  placeholder="Bishop's name"
+                  placeholder="Officiant's name"
                   autoFocus
                 />
                 <Input
@@ -148,7 +148,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
                   </button>
                   <button
                     onClick={() => startEdit(bishop)}
-                    aria-label="Edit bishop"
+                    aria-label="Edit officiant"
                     className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   >
                     <Pencil size={13} />
@@ -157,8 +157,8 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
                     onClick={() => handleDelete(bishop)}
                     disabled={isPending}
                     className="p-1.5 rounded-lg hover:bg-red-50 text-[var(--muted-foreground)] hover:text-red-700 disabled:opacity-50"
-                    title="Delete bishop"
-                    aria-label="Delete bishop"
+                    title="Delete officiant"
+                    aria-label="Delete officiant"
                   >
                     <Trash2 size={13} />
                   </button>
@@ -168,7 +168,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
           </div>
         ))}
         {bishops.length === 0 && !adding && (
-          <p className="text-sm text-[var(--muted-foreground)] py-4 text-center">No bishops added yet.</p>
+          <p className="text-sm text-[var(--muted-foreground)] py-4 text-center">No officiants added yet.</p>
         )}
       </div>
 
@@ -178,7 +178,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
             className="text-sm flex-1 min-w-[140px]"
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            placeholder="Bishop's name"
+            placeholder="Officiant's name"
             autoFocus
           />
           <Input
@@ -197,7 +197,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
           onClick={startAdd}
           className="flex items-center gap-2 text-sm text-[var(--foreground)] hover:text-[var(--brand)] transition-colors py-1"
         >
-          <Plus size={15} /> Add Bishop
+          <Plus size={15} /> Add officiant
         </button>
       )}
     </Card>

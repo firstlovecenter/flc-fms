@@ -96,7 +96,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
                     { label: "Groom", value: cd.groomName },
                     { label: "Contact (WhatsApp)", value: cd.contactWhatsApp },
                     { label: "Email", value: cd.email },
-                    { label: "Bishop", value: `${cd.bishopName} (${cd.bishopPhone})` },
+                    { label: "Officiant", value: `${cd.bishopName} (${cd.bishopPhone})` },
                   ]}
                 />
               ) : (
@@ -107,8 +107,8 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
                     { label: "Father", value: `${cd.fatherName} · ${cd.fatherPhone} · WA ${cd.fatherWhatsApp}` },
                     { label: "Mother", value: `${cd.motherName} · ${cd.motherPhone}` },
                     cd.email ? { label: "Email", value: cd.email } : null,
-                    { label: "Pastor", value: `${cd.pastorName} (${cd.pastorPhone})` },
-                    { label: "Bishop", value: `${cd.bishopName} (${cd.bishopPhone})` },
+                    { label: "Supporting officiant", value: `${cd.pastorName} (${cd.pastorPhone})` },
+                    { label: "Officiant", value: `${cd.bishopName} (${cd.bishopPhone})` },
                   ]}
                 />
               )}
