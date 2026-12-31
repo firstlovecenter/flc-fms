@@ -7,6 +7,7 @@ import { bookingOverlapsSlot, toMinutes } from "@/lib/time-utils";
 import { isCeremonyDay, toDateStr } from "@/lib/ceremony-utils";
 import { getCeremonyDays } from "@/actions/ceremony-venue.actions";
 import {
+  bookingAdvance,
   isBeyondMaxBookingAdvance,
   MAX_BOOKING_ADVANCE_ERROR,
   MAX_CEREMONY_BOOKING_ADVANCE_DAYS,
@@ -106,13 +107,14 @@ export async function getFacilityAvailability(
       };
     }
 
-    if (!options?.bypassMaxAdvance && isBeyondMaxBookingAdvance(date)) {
+    const advance = bookingAdvance(category);
+    if (!options?.bypassMaxAdvance && isBeyondMaxBookingAdvance(date, undefined, advance.days)) {
       return {
         success: true,
         slots: [],
         maintenanceWindow: null,
         emergencyMaintenance: false,
-        message: MAX_BOOKING_ADVANCE_ERROR,
+        message: advance.error,
       };
     }
 

@@ -30,7 +30,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { toDateStr } from "@/lib/ceremony-utils";
 import { isOvernight } from "@/lib/time-utils";
-import { MAX_BOOKING_ADVANCE_DAYS, MAX_CEREMONY_BOOKING_ADVANCE_DAYS } from "@/lib/booking-window";
+import { bookingAdvance } from "@/lib/booking-window";
 import { Card } from "@/components/ui/card";
 import ContactOfficeLink from "@/components/public/ContactOfficeLink";
 import CorporateTimePicker, { type CorporateAvailability, type CorporateChoice } from "@/components/public/CorporateTimePicker";
@@ -638,12 +638,13 @@ export default function GuestBookingForm({
     return regularSlot.isFree ? 0 : regularSlot.effectivePricePerHour;
   })();
 
+  const maxAdvanceDays = bookingAdvance(category).days;
   const disabledDays = [
     () => !isCeremonyBooking && !category,
     { before: addDays(new Date(), 1) },
     ...(bypassLeadTime
       ? []
-      : [{ after: addDays(new Date(), isCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_DAYS : MAX_BOOKING_ADVANCE_DAYS) }]),
+      : [{ after: addDays(new Date(), maxAdvanceDays) }]),
     ...(canBookMondays ? [] : [{ dayOfWeek: [1] }]),
     (date: Date) =>
       !!(selectedFacility && !selectedFacility.availableDays.includes(date.getDay())),
@@ -1046,7 +1047,7 @@ export default function GuestBookingForm({
                 onSelect={(date) => { setSelectedDate(date); setSelectedSlot(null); setCorporateChoice(null); }}
                 disabled={disabledDays}
                 fromDate={addDays(new Date(), 1)}
-                toDate={addDays(new Date(), isCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_DAYS : 90)}
+                toDate={addDays(new Date(), Math.max(maxAdvanceDays, 90))}
                 modifiersStyles={{
                   selected: { background: "var(--brand)", color: "#ffffff", borderRadius: "50%" },
                   today: { color: "var(--brand)", fontWeight: "bold" },

@@ -113,7 +113,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     },
     {
       question: "Can I book for multiple weeks or a future date?",
-      answer: "Yes. You can book up to one month in advance.",
+      answer: "Yes. You can book up to one month in advance. Corporate events and ceremonies can be booked up to a year ahead.",
     },
     {
       question: "Can I change or transfer my booking to another group?",
@@ -160,7 +160,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     {
       question: "Do you accept same-day bookings?",
       answer:
-        "No. All bookings must be made at least 18 hours in advance, and no more than one month ahead.",
+        "No. All bookings must be made at least 18 hours in advance, and no more than one month ahead, or one year for corporate events and ceremonies.",
     },
     {
       question: "What if I have enquiries not covered on the platform?",

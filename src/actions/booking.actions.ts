@@ -25,12 +25,7 @@ import { staffPhonesWithPermission } from "@/lib/notifications/recipients";
 import { getFacilityMaintenanceConflict } from "./maintenance.actions";
 import { timeRangeContains } from "@/lib/time-utils";
 import { CeremonyDetailsSchema, isCeremonyCategory, isCeremonyDay } from "@/lib/ceremony-utils";
-import {
-  MAX_BOOKING_ADVANCE_ERROR,
-  MAX_BOOKING_ADVANCE_HOURS,
-  MAX_CEREMONY_BOOKING_ADVANCE_ERROR,
-  MAX_CEREMONY_BOOKING_ADVANCE_HOURS,
-} from "@/lib/booking-window";
+import { bookingDateError } from "@/lib/booking-window";
 
 type AgreementTerm = "BOOKING_TERMS" | "ITEM_BOOKING_TERMS";
 
@@ -82,8 +77,6 @@ const BookingCreateSchema = BookingFieldsSchema.extend({
   { message: endAfterStartRefine.message, path: [...endAfterStartRefine.path] },
 );
 
-// Lead-time enforcement: bookings limited to 30 days ahead
-const LEAD_TIME_HOURS = MAX_BOOKING_ADVANCE_HOURS;
 const MIN_LEAD_TIME_HOURS = 0; // Start booking immediately (next available slot)
 
 function hasPrivilegedBooking(session: { role: string; authContext?: { permissions: Record<string, boolean> } | null }) {
@@ -101,13 +94,6 @@ function hasPrivilegedBooking(session: { role: string; authContext?: { permissio
 function isAutoApprovedBooking(session: { role: string; authContext?: { permissions: Record<string, boolean> } | null }) {
   if (session.role === "SUPER_ADMIN" || session.role === "FACILITY_MANAGER") return true;
   return session.authContext?.permissions["bookings:auto_approve"] ?? false;
-}
-
-function violatesLeadTime(startTime: Date, hours = LEAD_TIME_HOURS) {
-  const now = Date.now();
-  const bookingTime = startTime.getTime();
-  // Violates if booking is in the past or more than 30 days ahead
-  return bookingTime < now || bookingTime > now + hours * 3_600_000;
 }
 
 function getMissingFacilityTerms(
@@ -316,12 +302,8 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
   }
 
   const wantsCeremonyBooking = isCeremonyCategory(validated.category);
-  if (
-    violatesLeadTime(validated.startTime, wantsCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_HOURS : LEAD_TIME_HOURS) &&
-    !hasPrivilegedBooking(session)
-  ) {
-    return { error: wantsCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_ERROR : MAX_BOOKING_ADVANCE_ERROR };
-  }
+  const dateError = bookingDateError(validated.category, validated.startTime);
+  if (dateError && !hasPrivilegedBooking(session)) return { error: dateError };
 
   const facility = await prisma.facility.findFirst({
     where: { id: validated.facilityId, isActive: true },
@@ -620,9 +602,8 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
   }
 
   const wantsCeremony = isCeremonyCategory(validated.category);
-  if (violatesLeadTime(validated.startTime, wantsCeremony ? MAX_CEREMONY_BOOKING_ADVANCE_HOURS : LEAD_TIME_HOURS)) {
-    return { error: wantsCeremony ? MAX_CEREMONY_BOOKING_ADVANCE_ERROR : MAX_BOOKING_ADVANCE_ERROR };
-  }
+  const dateError = bookingDateError(validated.category, validated.startTime);
+  if (dateError) return { error: dateError };
 
   const facility = await prisma.facility.findFirst({
     where: { id: validated.facilityId, isActive: true },
@@ -873,9 +854,8 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
   }
 
   const wantsCeremony = isCeremonyCategory(validated.category);
-  if (violatesLeadTime(validated.startTime, wantsCeremony ? MAX_CEREMONY_BOOKING_ADVANCE_HOURS : LEAD_TIME_HOURS)) {
-    return { error: wantsCeremony ? MAX_CEREMONY_BOOKING_ADVANCE_ERROR : MAX_BOOKING_ADVANCE_ERROR };
-  }
+  const dateError = bookingDateError(validated.category, validated.startTime);
+  if (dateError) return { error: dateError };
 
   const facility = await prisma.facility.findFirst({
     where: { id: validated.facilityId, isActive: true }});
