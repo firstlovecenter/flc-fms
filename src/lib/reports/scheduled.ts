@@ -47,7 +47,7 @@ function kpiRow(label: string, value: string) {
   return `
     <tr>
       <td style="padding:8px 12px;border-bottom:1px solid #eceff4;color:#475569;font-size:13px;width:50%">${esc(label)}</td>
-      <td style="padding:8px 12px;border-bottom:1px solid #eceff4;color:#0f172a;font-size:13px;font-weight:700">${esc(value)}</td>
+      <td style="padding:8px 12px;border-bottom:1px solid #eceff4;color:#171717;font-size:13px;font-weight:700">${esc(value)}</td>
     </tr>
   `;
 }
@@ -175,7 +175,7 @@ function buildEmailHtml(
 ): string {
   const blockSections = blocks.map((b) => `
     <div style="margin-bottom:24px">
-      <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#1e3a5f;text-transform:uppercase;letter-spacing:0.04em">${esc(b.type)} REPORT</p>
+      <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#171717;text-transform:uppercase;letter-spacing:0.04em">${esc(b.type)} REPORT</p>
       <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
         style="border:1px solid #e2e8f0;border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden">
         <tbody>
@@ -187,29 +187,29 @@ function buildEmailHtml(
 
   return `
 <!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
-<body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#171717">
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="padding:24px 12px;background:#f3f4f6">
     <tr><td align="center">
       <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width:680px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
         <tr>
-          <td style="padding:24px;background:#132a4a;color:#fff">
+          <td style="padding:24px;background:#ffffff;color:#171717;border-bottom:1px solid #e5e5e5">
             <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;opacity:.8">${APP_SHORT}</div>
             <div style="margin-top:4px;font-size:18px;font-weight:700">${APP_NAME}</div>
           </td>
         </tr>
         <tr>
           <td style="padding:24px">
-            <div style="display:inline-block;padding:5px 10px;border-radius:999px;background:#f8f1df;color:#8a6a2f;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px">
+            <div style="display:inline-block;padding:5px 10px;border-radius:999px;background:#fef2f2;color:#dc2626;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px">
               ${esc(periodLabel)} Report
             </div>
-            <h1 style="margin:0 0 10px;font-size:22px;color:#0f172a">Scheduled Report Delivery</h1>
+            <h1 style="margin:0 0 10px;font-size:22px;color:#171717">Scheduled Report Delivery</h1>
             <p style="margin:0 0 20px;color:#334155;font-size:15px;line-height:1.7">
               Hi ${esc(recipientName)}, here is your ${esc(periodLabel.toLowerCase())} summary from First Love Center. CSV attachments are included for each section.
             </p>
             ${blockSections}
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:22px">
               <tr>
-                <td style="border-radius:10px;background:#1e3a5f">
+                <td style="border-radius:8px;background:#b91c1c">
                   <a href="${APP_URL}/reports" style="display:inline-block;padding:12px 18px;color:#fff;text-decoration:none;font-weight:700;font-size:14px">View Full Dashboard</a>
                 </td>
               </tr>

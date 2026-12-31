@@ -16,7 +16,7 @@ export default async function ItemsPage() {
   const canManage = session.role === "SUPER_ADMIN" || (session.authContext?.permissions["items:manage"] ?? false);
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
 
       {/* Header */}
       <PageHeader
@@ -43,11 +43,11 @@ export default async function ItemsPage() {
       />
 
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Items"     value={items.length} color="inventory" icon={<Package size={16} />} sub="Single rentable items" />
-        <StatCard label="Active"    value={items.filter(i => i.isActive).length} color="success" icon={<Package size={16} />} sub="Shown to guests" />
-        <StatCard label="Packages"  value={bundles.length} color="brand" icon={<Layers size={16} />} sub="Bundles of items" />
-        <StatCard label="Units"     value={items.reduce((s, i) => s + i.quantity, 0)} color="neutral" icon={<Tag size={16} />} sub="Total stock" />
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Items" value={items.length} icon={<Package size={16} />} sub="Single rentable items" />
+        <StatCard label="Active" value={items.filter(i => i.isActive).length} icon={<Package size={16} />} sub="Shown to guests" />
+        <StatCard label="Packages" value={bundles.length} icon={<Layers size={16} />} sub="Bundles of items" />
+        <StatCard label="Units" value={items.reduce((s, i) => s + i.quantity, 0)} icon={<Tag size={16} />} sub="Total stock" />
       </div>
 
       {/* Items Table */}
@@ -72,29 +72,29 @@ export default async function ItemsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-muted/60">
+              <thead className="border-b bg-neutral-50">
                 <tr>
                   {["Item", "Unit", "Price / unit", "Stock", "Tags", "Status", "Actions"].map(h => (
-                    <th key={h} className="text-left py-3 px-4 text-[var(--muted-foreground)] text-xs tracking-[0.04em] whitespace-nowrap font-medium">{h}</th>
+                    <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {items.map(item => (
-                  <tr key={item.id} className="border-t border-border/60 hover:bg-muted/40">
-                    <td className="py-3 px-4">
+                  <tr key={item.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
+                    <td className="py-3 px-5">
                       <p className="font-semibold text-[var(--foreground)]">
                         {item.name}
                         {!item.isPublic && <span className="ml-2 text-xs font-normal text-[var(--muted-foreground)]">Staff only</span>}
                       </p>
                       {item.description && <p className="text-xs text-[var(--muted-foreground)] mt-0.5 line-clamp-1">{item.description}</p>}
                     </td>
-                    <td className="py-3 px-4 text-[var(--slate)]">{item.unit}</td>
-                    <td className="py-3 px-4 text-[var(--foreground)] font-semibold">
+                    <td className="py-3 px-5 text-[var(--slate)]">{item.unit}</td>
+                    <td className="py-3 px-5 text-[var(--foreground)] font-semibold">
                       {formatCurrency(Number(item.pricePerUnit))}
                     </td>
-                    <td className="py-3 px-4 text-[var(--slate)]">{item.quantity}</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-5 text-[var(--slate)]">{item.quantity}</td>
+                    <td className="py-3 px-5">
                       <div className="flex flex-wrap gap-1">
                         {item.tags.slice(0, 3).map(t => (
                           <span key={t} className="text-xs px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">{t}</span>
@@ -102,14 +102,14 @@ export default async function ItemsPage() {
                         {item.tags.length > 3 && <span className="text-xs text-[var(--muted-foreground)]">+{item.tags.length - 3}</span>}
                       </div>
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-5">
                       <StatusBadge
                         status={item.isActive ? "APPROVED" : "CANCELLED"}
                         label={item.isActive ? "Active" : "Hidden"}
                         size="xs"
                       />
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-5">
                         {canManage ? (
                           <div className="flex flex-wrap gap-2">
                             <Link href={`/items/${item.id}/edit`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-1")}>
@@ -151,23 +151,23 @@ export default async function ItemsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-muted/60">
+              <thead className="border-b bg-neutral-50">
                 <tr>
                   {["Package", "Tagline", "Contents", "Price", "Status", "Actions"].map(h => (
-                    <th key={h} className="text-left py-3 px-4 text-[var(--muted-foreground)] text-xs tracking-[0.04em] font-medium">{h}</th>
+                    <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {bundles.map(bundle => (
-                  <tr key={bundle.id} className="border-t border-border/60 hover:bg-muted/40">
-                    <td className="py-3 px-4">
+                  <tr key={bundle.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
+                    <td className="py-3 px-5">
                       <p className="font-semibold text-[var(--foreground)]">{bundle.name}</p>
                     </td>
-                    <td className="py-3 px-4 text-[var(--slate)] max-w-[200px]">
+                    <td className="py-3 px-5 text-[var(--slate)] max-w-[200px]">
                       <p className="line-clamp-1">{bundle.tagline ?? "—"}</p>
                     </td>
-                    <td className="py-3 px-4 text-[var(--slate)]">
+                    <td className="py-3 px-5 text-[var(--slate)]">
                       {bundle.components.length} item{bundle.components.length !== 1 ? "s" : ""}
                       <div className="flex flex-wrap gap-1 mt-1">
                         {bundle.components.slice(0, 2).map(c => (
@@ -178,17 +178,17 @@ export default async function ItemsPage() {
                         {bundle.components.length > 2 && <span className="text-xs text-[var(--muted-foreground)]">+{bundle.components.length - 2} more</span>}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-[var(--foreground)] font-semibold">
+                    <td className="py-3 px-5 text-[var(--foreground)] font-semibold">
                       {formatCurrency(Number(bundle.price))}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-5">
                       <StatusBadge
                         status={bundle.isActive ? "APPROVED" : "CANCELLED"}
                         label={bundle.isActive ? "Active" : "Hidden"}
                         size="xs"
                       />
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-5">
                         {canManage ? (
                           <div className="flex flex-wrap gap-2">
                             <Link href={`/items/bundles/${bundle.id}/edit`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-1")}>

@@ -1,5 +1,7 @@
 "use client";
 
+import { FilterPills } from "@/components/layout/ListControls";
+import { cn } from "@/lib/utils";
 import { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -83,6 +85,19 @@ const EMPTY_FORM: FormState = {
 type CeremonyVenue = { id: string; name: string; flatPrice: number };
 
 const STATUS_TABS = ["ALL", "PENDING", "ACTIVE", "USED", "EXPIRED"] as const;
+const STATUS_TAB_LABELS: Record<(typeof STATUS_TABS)[number], string> = {
+  ALL: "All",
+  PENDING: "Pending",
+  ACTIVE: "Active",
+  USED: "Used",
+  EXPIRED: "Expired",
+};
+
+const pageTabClass = (active: boolean) =>
+  cn(
+    "inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-medium transition-colors",
+    active ? "bg-red-50 text-red-700" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+  );
 
 const CEREMONY_STATUS_MAP: Record<string, { status: string; label?: string }> = {
   PENDING: { status: "PENDING" },
@@ -412,26 +427,22 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
     <div className="space-y-4">
 
       {/* Page-level tab: Codes | Ceremony Dates */}
-      <div className="flex gap-2 border-b border-[var(--border)] pb-0">
+      <div role="group" aria-label="Ceremony codes view" className="flex w-fit gap-1 rounded-xl border bg-white p-1">
         <button
+          type="button"
+          aria-pressed={pageTab === "codes"}
           onClick={() => setPageTab("codes")}
-          className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
-            pageTab === "codes"
-              ? "border-[var(--foreground)] text-[var(--foreground)]"
-              : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          }`}
+          className={pageTabClass(pageTab === "codes")}
         >
           <Receipt size={14} /> Codes
         </button>
         <button
+          type="button"
+          aria-pressed={pageTab === "dates"}
           onClick={() => setPageTab("dates")}
-          className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
-            pageTab === "dates"
-              ? "border-[var(--foreground)] text-[var(--foreground)]"
-              : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          }`}
+          className={pageTabClass(pageTab === "dates")}
         >
-          <CalendarDays size={14} /> Ceremony Dates
+          <CalendarDays size={14} /> Ceremony dates
         </button>
       </div>
 
@@ -475,12 +486,12 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-muted border-b border-border">
+                <thead className="border-b bg-neutral-50">
                   <tr>
-                    <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Date</th>
-                    <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Day</th>
-                    <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Status</th>
-                    <th className="px-4 py-2.5 text-right text-xs text-[var(--muted-foreground)] font-medium">Action</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Date</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Day</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -490,11 +501,11 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                     const excludeOverride = excludedOverrides.find((o) => toDateStr(new Date(o.date)) === dateStr);
                     return (
                       <tr key={dateStr} className="hover:bg-muted">
-                        <td className="px-4 py-2.5 font-medium text-[var(--foreground)]">
+                        <td className="px-5 py-3 font-medium text-[var(--foreground)]">
                           {d.toLocaleDateString("en-GH", { day: "numeric", month: "long", year: "numeric" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--muted-foreground)]">Saturday</td>
-                        <td className="px-4 py-2.5">
+                        <td className="px-5 py-3 text-[var(--muted-foreground)]">Saturday</td>
+                        <td className="px-5 py-3">
                           {isExcluded ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-muted text-[var(--muted-foreground)]">
                               <X size={10} /> Blocked
@@ -505,7 +516,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-2.5 text-right">
+                        <td className="px-5 py-3 text-right">
                           {isExcluded ? (
                             <button
                               onClick={() => excludeOverride && handleRemoveDate(excludeOverride.id)}
@@ -547,27 +558,27 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-muted border-b border-border">
+                  <thead className="border-b bg-neutral-50">
                     <tr>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Date</th>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Day</th>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] hidden md:table-cell font-medium">Note</th>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] hidden md:table-cell font-medium">Added By</th>
-                      <th className="px-4 py-2.5 text-right text-xs text-[var(--muted-foreground)] font-medium">Action</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Date</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Day</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Note</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Added By</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {addedOverrides.map((o) => (
                       <tr key={o.id} className="hover:bg-muted">
-                        <td className="px-4 py-2.5 font-medium text-[var(--foreground)]">
+                        <td className="px-5 py-3 font-medium text-[var(--foreground)]">
                           {new Date(o.date).toLocaleDateString("en-GH", { day: "numeric", month: "long", year: "numeric" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--muted-foreground)]">
+                        <td className="px-5 py-3 text-[var(--muted-foreground)]">
                           {new Date(o.date).toLocaleDateString("en-GH", { weekday: "long" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--muted-foreground)] hidden md:table-cell text-xs">{o.note ?? "—"}</td>
-                        <td className="px-4 py-2.5 text-[var(--muted-foreground)] hidden md:table-cell text-xs">{o.createdBy.name}</td>
-                        <td className="px-4 py-2.5 text-right">
+                        <td className="px-5 py-3 text-[var(--muted-foreground)] hidden md:table-cell text-xs">{o.note ?? "—"}</td>
+                        <td className="px-5 py-3 text-[var(--muted-foreground)] hidden md:table-cell text-xs">{o.createdBy.name}</td>
+                        <td className="px-5 py-3 text-right">
                           <button
                             onClick={() => handleRemoveDate(o.id)}
                             disabled={dateActionLoading === o.id}
@@ -645,19 +656,13 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
 
       {/* Header row */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="flex gap-1 overflow-x-auto pb-1 flex-1">
-          {STATUS_TABS.map((t) => (
-            <button
-              key={t}
-              onClick={() => setActiveTab(t)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
-                activeTab === t ? "bg-[var(--foreground)] text-white" : "bg-muted text-[var(--muted-foreground)] hover:bg-muted"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <FilterPills
+          label="Status"
+          className="flex-1"
+          options={STATUS_TABS.map((status) => ({ value: status, label: STATUS_TAB_LABELS[status] }))}
+          value={activeTab}
+          onChange={(value) => setActiveTab(value as typeof activeTab)}
+        />
         <div className="flex gap-2">
           <Input
             value={search}
@@ -691,24 +696,24 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
       <Card className="overflow-hidden p-0 gap-0">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted border-b border-border">
+            <thead className="border-b bg-neutral-50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] w-5 font-medium"></th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] font-medium">Name</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] hidden md:table-cell font-medium">Contact</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] font-medium">Type</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] hidden md:table-cell font-medium">Venue</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] font-medium">Amount</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] font-medium">Status</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] hidden lg:table-cell font-medium">Requested</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted-foreground)] hidden lg:table-cell font-medium">Expires</th>
-                <th className="px-4 py-3 text-right text-xs text-[var(--muted-foreground)] font-medium">Actions</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 w-5"></th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Name</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Contact</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Type</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Venue</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Amount</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden lg:table-cell">Requested</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden lg:table-cell">Expires</th>
+                <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={10} className="px-4 py-8 text-center text-[var(--muted-foreground)] text-sm">
+                  <td colSpan={10} className="px-5 py-8 text-center text-[var(--muted-foreground)] text-sm">
                     No codes found.
                   </td>
                 </tr>
@@ -726,35 +731,35 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                         {expanded.has(c.id) ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                       </button>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-3">
                       <p className="font-medium text-[var(--foreground)]">{c.requesterName}</p>
                       <p className="text-xs text-[var(--muted-foreground)] md:hidden">{c.requesterPhone}</p>
                     </td>
-                    <td className="px-4 py-3 hidden md:table-cell">
+                    <td className="px-5 py-3 hidden md:table-cell">
                       <p className="text-xs">{c.requesterEmail}</p>
                       <p className="text-xs text-[var(--muted-foreground)]">{c.requesterPhone}</p>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-3">
                       <span className="text-xs font-medium">
                         {c.ceremonyType === "WEDDING" ? "Wedding" : "Naming"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 hidden md:table-cell text-xs">
+                    <td className="px-5 py-3 hidden md:table-cell text-xs">
                       {c.facility?.name ?? "—"}
                     </td>
-                    <td className="px-4 py-3 text-xs font-medium">
+                    <td className="px-5 py-3 text-xs font-medium">
                       {c.amountPaid != null ? formatCurrency(c.amountPaid) : "—"}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-3">
                       <CeremonyCodeStatus status={c.status} />
                     </td>
-                    <td className="px-4 py-3 hidden lg:table-cell text-xs text-[var(--muted-foreground)]">
+                    <td className="px-5 py-3 hidden lg:table-cell text-xs text-[var(--muted-foreground)]">
                       {fmt(c.createdAt)}
                     </td>
-                    <td className="px-4 py-3 hidden lg:table-cell text-xs text-[var(--muted-foreground)]">
+                    <td className="px-5 py-3 hidden lg:table-cell text-xs text-[var(--muted-foreground)]">
                       {c.expiresAt ? fmt(c.expiresAt) : "—"}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-5 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         {/* Receipt */}
                         {c.receiptUrl && (

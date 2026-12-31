@@ -5,7 +5,7 @@ const APP_NAME = "First Love Center Facility Management";
 const APP_SHORT = "FLC FMS";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL ?? "support@platform.com";
-const APP_LOGO_URL = `${APP_URL}/fl-logo-white.webp`;
+const APP_LOGO_URL = `${APP_URL}/fl-mark.png`;
 const APP_LOGO_ALT = APP_SHORT;
 
 interface SendEmailParams {
@@ -37,7 +37,7 @@ function lineItems(items: Array<{ label: string; value: string }>) {
       (item) => `
         <tr>
           <td class="email-table-label" style="padding:10px 12px;border-bottom:1px solid #eceff4;color:#475569;font-size:14px;width:38%;vertical-align:top">${esc(item.label)}</td>
-          <td class="email-table-value" style="padding:10px 12px;border-bottom:1px solid #eceff4;color:#0f172a;font-size:14px;font-weight:600;vertical-align:top">${item.value}</td>
+          <td class="email-table-value" style="padding:10px 12px;border-bottom:1px solid #eceff4;color:#171717;font-size:14px;font-weight:600;vertical-align:top">${item.value}</td>
         </tr>
       `,
     )
@@ -76,7 +76,7 @@ function renderEmailTemplate(input: {
     ? `
       <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:22px">
         <tr>
-          <td style="border-radius:10px;background:#1e3a5f">
+          <td style="border-radius:8px;background:#b91c1c">
             <a href="${input.ctaUrl}" style="display:inline-block;padding:12px 18px;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px">${esc(input.ctaLabel)}</a>
           </td>
         </tr>
@@ -103,14 +103,14 @@ function renderEmailTemplate(input: {
     <meta name="supported-color-schemes" content="light" />
     <title>${esc(input.title)}</title>
   </head>
-  <body class="email-bg" style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
+  <body class="email-bg" style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#171717">
     <span style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(input.preheader)}</span>
     <table class="email-bg" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="padding:24px 12px;background:#f3f4f6">
       <tr>
         <td align="center">
           <table class="email-card" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width:680px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
             <tr>
-              <td class="email-header" style="padding:24px;background:#132a4a;color:#ffffff">
+              <td class="email-header" style="padding:24px;background:#ffffff;color:#171717;border-bottom:1px solid #e5e5e5">
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                   <tr>
                     <td style="vertical-align:middle">
@@ -124,8 +124,8 @@ function renderEmailTemplate(input: {
             </tr>
             <tr>
               <td style="padding:24px 24px 8px">
-                ${input.badge ? `<div style="display:inline-block;padding:5px 10px;border-radius:999px;background:#f8f1df;color:#8a6a2f;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:12px">${esc(input.badge)}</div>` : ""}
-                <h1 class="email-title" style="margin:0 0 10px;font-size:26px;line-height:1.2;color:#0f172a">${esc(input.title)}</h1>
+                ${input.badge ? `<div style="display:inline-block;padding:5px 10px;border-radius:999px;background:#fef2f2;color:#dc2626;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:12px">${esc(input.badge)}</div>` : ""}
+                <h1 class="email-title" style="margin:0 0 10px;font-size:26px;line-height:1.2;color:#171717">${esc(input.title)}</h1>
                 <p class="email-text" style="margin:0;color:#334155;font-size:15px;line-height:1.7">${input.intro}</p>
                 ${rowsTable}
                 ${input.detailsHtml ?? ""}
@@ -223,7 +223,7 @@ export async function sendBookingConfirmationEmail(params: {
       detailsHtml: `
         ${acNote}
         <div style="margin-top:16px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0">
-          <p style="margin:0 0 8px;color:#0f172a;font-weight:700;font-size:13px">What happens next</p>
+          <p style="margin:0 0 8px;color:#171717;font-weight:700;font-size:13px">What happens next</p>
           ${bulletList(nextSteps)}
         </div>
       `,
@@ -372,7 +372,7 @@ export async function sendPasswordResetOtpEmail(params: {
       detailsHtml: `
         <div style="margin-top:16px;padding:18px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center">
           <p style="margin:0 0 8px;color:#64748b;font-size:12px;letter-spacing:0.07em;text-transform:uppercase">Verification code</p>
-          <p style="margin:0;font-size:34px;letter-spacing:0.2em;color:#1e3a5f;font-weight:800">${esc(params.otp)}</p>
+          <p style="margin:0;font-size:34px;letter-spacing:0.2em;color:#171717;font-weight:800">${esc(params.otp)}</p>
         </div>
         <div style="margin-top:14px;padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6">
           This code expires in ${expires} minutes. Never share this code with anyone.
@@ -491,7 +491,7 @@ export async function sendCeremonyCodeEmail(params: {
       intro: `Hi ${esc(params.name)}, your payment has been confirmed. Use the code below to complete your ${params.ceremonyType.toLowerCase()} booking on our website.`,
       detailsHtml: `
         <div style="margin:22px 0;text-align:center">
-          <div style="display:inline-block;padding:18px 32px;border-radius:14px;background:#1e3a5f;color:#ffffff">
+          <div style="display:inline-block;padding:18px 32px;border-radius:14px;background:#171717;color:#ffffff">
             <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.75">Your Booking Code</p>
             <p style="margin:0;font-size:32px;font-weight:900;letter-spacing:6px;font-family:monospace">${esc(params.code)}</p>
           </div>

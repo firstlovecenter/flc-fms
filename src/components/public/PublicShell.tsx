@@ -1,233 +1,58 @@
-"use client";
-
-import { ReactNode, useState } from "react";
 import Link from "next/link";
-import { Phone, Mail, Check } from "lucide-react";
+import type { ReactNode } from "react";
 import PublicSiteNav from "@/components/public/PublicSiteNav";
 import type { PublicNavPage } from "@/components/public/public-nav";
-import PageContainer from "@/components/layout/PageContainer";
 import { cn } from "@/lib/utils";
 
-const FEATURES = [
-  "Real-time booking visibility",
-  "Simple guest reservation flow",
-  "Trusted church facility operations",
-];
+const WIDTH = { sm: "max-w-3xl", md: "max-w-5xl", lg: "max-w-6xl" } as const;
 
-const LEFT_SPLIT_IMAGE_PRIMARY = "/left-split-bg.jpg";
-const LEFT_SPLIT_IMAGE_FALLBACK = "/fl-logo-white.webp";
-
-function ContactStrip({ officePhone, officeEmail }: { officePhone?: string; officeEmail?: string }) {
-  if (!officePhone && !officeEmail) return null;
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 pt-2 border-t border-[var(--border)] text-caption text-[var(--muted-foreground)] min-w-0">
-      {officePhone && (
-        <a href={`tel:${officePhone}`} className="flex items-center gap-1 hover:text-[var(--foreground)] transition-colors break-all">
-          <Phone size={11} className="shrink-0" aria-hidden /> {officePhone}
-        </a>
-      )}
-      {officeEmail && (
-        <a href={`mailto:${officeEmail}`} className="flex items-center gap-1 hover:text-[var(--foreground)] transition-colors break-all">
-          <Mail size={11} className="shrink-0" aria-hidden /> {officeEmail}
-        </a>
-      )}
-    </div>
-  );
-}
-
-function BrandingPanel({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: ReactNode }) {
-  return (
-    <div className="card-glass-dark w-full max-w-[560px] rounded-lg p-8 md:p-9 animate-fade-in">
-      <div className="flex items-center gap-3 mb-10">
-        <div className="w-11 h-11 rounded-xl bg-[color-mix(in_oklab,var(--brand)_14%,transparent)] border border-[color-mix(in_oklab,var(--brand)_28%,transparent)] flex items-center justify-center shrink-0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-        </div>
-        <div>
-          <div className="text-heading-md font-bold text-[#fff] leading-none font-display">First Love Center</div>
-          <div className="text-eyebrow text-[rgba(255,255,255,0.35)] mt-1">Facility Management</div>
-        </div>
-      </div>
-      <p className="section-eyebrow mb-2">{eyebrow}</p>
-      <h1 className="font-display text-display-xl text-[#fff] leading-[1.15] mb-4">{title}</h1>
-      <p className="text-[rgba(232,240,255,0.72)] leading-relaxed mb-8 text-body">{subtitle}</p>
-      <div className="space-y-3.5">
-        {FEATURES.map((item) => (
-          <div key={item} className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-full bg-[color-mix(in_oklab,var(--brand)_14%,transparent)] border border-[color-mix(in_oklab,var(--brand)_22%,transparent)] flex items-center justify-center shrink-0">
-              <Check size={10} className="text-[var(--brand)]" strokeWidth={3} aria-hidden />
-            </div>
-            <span className="text-body-sm text-[rgba(232,240,255,0.78)]">{item}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function MobileHeroStrip({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: ReactNode }) {
-  return (
-    <div className="lg:hidden px-4 pt-4 pb-2 sm:px-8 border-b border-[var(--border)] bg-gradient-to-br from-[var(--foreground)] to-[var(--slate)] text-white">
-      <p className="text-eyebrow text-[var(--brand-bright)] mb-1.5">{eyebrow}</p>
-      <h1 className="font-display text-heading-lg leading-snug mb-2">{title}</h1>
-      <p className="text-body-sm text-[rgba(232,240,255,0.8)] line-clamp-2">{subtitle}</p>
-    </div>
-  );
-}
-
-export type PublicShellProps = {
-  current: PublicNavPage;
-  children: ReactNode;
-  officePhone?: string;
-  officeEmail?: string;
-  layout?: "split" | "top";
-  /** Split layout: left panel hero */
-  eyebrow?: string;
-  title?: string;
-  subtitle?: ReactNode;
-  maxWidth?: "md" | "lg" | "xl";
-  className?: string;
-  /**
-   * Full-bleed hero rendered between the header and the contained content.
-   * Escapes the page container so photo heroes can run edge to edge.
-   */
-  hero?: ReactNode;
-};
-
+/** Every visitor page: the header, an optional full-width hero, the page, the footer. */
 export default function PublicShell({
   current,
   children,
-  officePhone,
-  officeEmail,
-  layout = "top",
-  eyebrow,
-  title,
-  subtitle,
-  maxWidth = "lg",
-  className,
   hero,
-}: PublicShellProps) {
-  const [leftSplitImage, setLeftSplitImage] = useState(LEFT_SPLIT_IMAGE_PRIMARY);
-  const showBookCta = current !== "guest";
-
-  if (layout === "split" && eyebrow && title && subtitle !== undefined) {
-    return (
-      <div className="flex relative overflow-x-hidden min-h-dvh bg-[var(--foreground)] lg:h-screen lg:overflow-hidden">
-        <div className="hidden lg:flex flex-[2] relative overflow-hidden items-center justify-center">
-          <img
-            src={leftSplitImage}
-            alt=""
-            aria-hidden
-            onError={() => setLeftSplitImage(LEFT_SPLIT_IMAGE_FALLBACK)}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[rgba(15,17,20,0.88)] via-[rgba(22,24,28,0.72)] to-[rgba(15,23,42,0.44)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_14%_86%,rgba(148,163,184,0.12)_0%,transparent_70%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(75%_55%_at_88%_14%,rgba(14,165,233,0.12)_0%,transparent_75%)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(3,8,16,0.38)] via-transparent" />
-          <div className="relative z-10 p-12 xl:p-16 w-full">
-            <BrandingPanel eyebrow={eyebrow} title={title} subtitle={subtitle} />
-          </div>
-        </div>
-
-        <div className="flex-[3] min-w-0 w-full bg-[var(--page-bg,var(--secondary))] flex flex-col">
-          <MobileHeroStrip eyebrow={eyebrow} title={title} subtitle={subtitle} />
-          <header className="sticky top-0 z-20 px-4 py-4 sm:px-8 lg:px-12 bg-[var(--page-bg,var(--secondary))] border-b border-[var(--border)] shadow-xs">
-            <PageContainer maxWidth="lg" className="px-0">
-              <PublicSiteNav current={current} variant="split" showBookCta={showBookCta} />
-              <ContactStrip officePhone={officePhone} officeEmail={officeEmail} />
-            </PageContainer>
-          </header>
-          <div className="flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:overflow-y-auto animate-fade-in min-w-0">
-            <PageContainer maxWidth="lg" className="px-0">
-              {children}
-            </PageContainer>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={cn(
-        "min-h-dvh bg-[var(--page-bg,var(--secondary))] relative overflow-x-hidden flex flex-col",
-        className
-      )}
-    >
-      <header className="sticky top-0 z-20 bg-[rgba(255,255,255,0.95)] backdrop-blur-md border-b border-[var(--border)]">
-        <nav className="py-3">
-          <PageContainer maxWidth={maxWidth}>
-            <PublicSiteNav current={current} variant="top" showBookCta={showBookCta} />
-          </PageContainer>
-        </nav>
-        {/* With a hero the image should run straight under the nav; the Front
-            Desk details still live in the footer. */}
-        {!hero && (officePhone || officeEmail) && (
-          <div className="border-t border-[var(--border)] bg-[var(--secondary)] ">
-            <PageContainer maxWidth={maxWidth} className="py-1.5">
-              <ContactStrip officePhone={officePhone} officeEmail={officeEmail} />
-            </PageContainer>
-          </div>
-        )}
-      </header>
-
-      {hero && <div className="relative z-10 animate-fade-in">{hero}</div>}
-
-      <main className={cn("relative z-10 flex-1 animate-fade-in", hero ? "pb-12" : "py-8 md:py-12")}>
-        <PageContainer maxWidth={maxWidth}>{children}</PageContainer>
-      </main>
-
-      <PublicFooter officePhone={officePhone} officeEmail={officeEmail} maxWidth={maxWidth} />
-    </div>
-  );
-}
-
-/** Calm single-line footer — navigational essentials and legal only. */
-function PublicFooter({
+  maxWidth = "lg",
   officePhone,
   officeEmail,
-  maxWidth,
 }: {
+  current?: PublicNavPage;
+  children: ReactNode;
+  /** Runs edge to edge between the header and the page. */
+  hero?: ReactNode;
+  maxWidth?: keyof typeof WIDTH;
   officePhone?: string;
   officeEmail?: string;
-  maxWidth: "md" | "lg" | "xl";
 }) {
+  const linkClass = "underline hover:text-stone-700";
+
   return (
-    <footer className="relative z-10 border-t border-[var(--border)] bg-card">
-      <PageContainer maxWidth={maxWidth} className="py-6">
-        <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="text-caption text-[var(--muted-foreground)]">
-            First Love Center · Campus Services
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-            <Link href="/faq" className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
-              Help
-            </Link>
-            <Link href="/feedback" className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
-              Share feedback
-            </Link>
-            {officeEmail && (
-              <a
-                href={`mailto:${officeEmail}`}
-                className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-              >
-                Front Desk
-              </a>
-            )}
-            {officePhone && (
-              <a
-                href={`tel:${officePhone}`}
-                className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-              >
-                {officePhone}
-              </a>
-            )}
-          </div>
+    <div className="flex min-h-dvh flex-col bg-stone-50 text-stone-900">
+      <PublicSiteNav current={current} />
+      <main className="flex-1">
+        {hero}
+        <div className={cn("mx-auto w-full px-5 py-8 sm:py-12", WIDTH[maxWidth])}>{children}</div>
+      </main>
+      <footer className="border-t border-stone-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-6 text-center text-xs text-stone-500">
+          <span>First Love Center</span>
+          {officePhone && (
+            <a href={`tel:${officePhone}`} className={linkClass}>
+              {officePhone}
+            </a>
+          )}
+          {officeEmail && (
+            <a href={`mailto:${officeEmail}`} className={cn(linkClass, "break-all")}>
+              {officeEmail}
+            </a>
+          )}
+          <Link href="/feedback" className={linkClass}>
+            Share feedback
+          </Link>
+          <Link href="/login" className={linkClass}>
+            Staff access
+          </Link>
         </div>
-      </PageContainer>
-    </footer>
+      </footer>
+    </div>
   );
 }

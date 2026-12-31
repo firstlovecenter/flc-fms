@@ -62,9 +62,8 @@ export default async function DutyPage(
   const heroBtnOutline = buttonVariants({ variant: "outline", size: "sm" });
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6">
       <PageHeader
-        variant="hero"
         title={canManage ? "Duty Logs" : "My Duties"}
         description={
           <>
@@ -107,7 +106,6 @@ export default async function DutyPage(
                     templates={templateOptions}
                     staff={staffOptions}
                     defaultDate={dateStr}
-                    triggerVariant="brand"
                   />
                 )}
               </>

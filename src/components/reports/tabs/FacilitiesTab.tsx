@@ -82,13 +82,13 @@ export default function FacilitiesTab({ data, downloadUrl }: Props) {
           <thead>
             <tr className="border-b border-[var(--border)]">
               {["Facility", "Capacity", "Bookings", "Revenue", "Utilization", "Maintenance", "Status"].map((h) => (
-                <th key={h} className="text-left py-2 px-3 font-medium text-[var(--muted-foreground)]">{h}</th>
+                <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {data.map((f) => (
-              <tr key={f.id} className="border-t border-border/60 hover:bg-muted/40">
+              <tr key={f.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                 <td className="py-2 px-3 font-medium text-[var(--foreground)]">{f.name}</td>
                 <td className="py-2 px-3 text-[var(--slate)]">{f.capacity}</td>
                 <td className="py-2 px-3 text-[var(--slate)]">{f.bookings}</td>

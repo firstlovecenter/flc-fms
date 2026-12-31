@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { format } from "date-fns";
 import { requirePerm } from "@/lib/auth/guards";
@@ -42,16 +43,12 @@ export default async function CreateDutyPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in max-w-2xl">
-      <div>
-        <Link href="/duty" className="text-sm text-[var(--brand)] hover:underline">
-          ← Duty logs
-        </Link>
-        <h1 className="text-2xl font-bold text-[var(--foreground)] mt-2">Create duty</h1>
-        <p className="text-[var(--muted-foreground)] text-sm mt-1">
-          Assign a staff member to a duty form for a specific date.
-        </p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/duty", label: "Duty logs" }}
+        title="Create duty"
+        description="Assign a staff member to a duty form for a specific date."
+      />
 
       <AssignDutyForm
         templates={templates.map((t) => ({ id: t.id, name: t.name, type: t.type }))}

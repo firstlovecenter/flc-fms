@@ -49,7 +49,7 @@ export default async function PatronBookingsPage(props: { searchParams: Promise<
 			: statusCounts.find((c) => c.status === s)?._count._all ?? 0;
 
 	return (
-		<div className="space-y-5 animate-fade-in">
+		<div className="space-y-5">
 			<PageHeader
 				title="My bookings"
 				description="Every facility you've booked, newest first. Open one to see its details, request check-in or cancel it."

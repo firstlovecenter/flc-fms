@@ -34,17 +34,15 @@ export default async function InventoryItemsPage(
   ]);
 
   return (
-    <div className="space-y-5 animate-fade-in relative">
+    <div className="space-y-5">
       <PageHeader
-        variant="hero"
-        eyebrow="Inventory · Items"
-        title="All Items"
+        back={{ href: "/inventory", label: "Inventory" }}
+        title="Inventory items"
         description={`${total} item${total !== 1 ? "s" : ""} found`}
-        className="relative z-10"
         actions={
           canManage ? (
             <Link href="/inventory/items/new" className={cn(buttonVariants({ variant: "default" }), "gap-2 shrink-0")}>
-              + Add Item
+              Add item
             </Link>
           ) : undefined
         }
@@ -82,40 +80,40 @@ export default async function InventoryItemsPage(
       </Card></form>
 
       {/* Table */}
-      <Card className="overflow-hidden relative z-10 p-0 gap-0">
+      <Card className="overflow-hidden p-0 gap-0">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted/60">
+            <thead className="border-b bg-neutral-50">
               <tr>
                 {["Item", "Category", "Location", "Serial / Asset Tag", "Qty", "Condition", "Status", "Actions"].map((h) => (
-                  <th key={h} className="py-3 px-4 text-left text-xs tracking-[0.4px] text-[var(--muted-foreground)] whitespace-nowrap font-medium">{h}</th>
+                  <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-t border-border/60 hover:bg-muted/40">
-                  <td className="py-3 px-4">
+                <tr key={item.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
+                  <td className="py-3 px-5">
                     <Link href={`/inventory/items/${item.id}`} className="no-underline">
                       <p className="font-semibold text-[var(--foreground)] text-[0.875rem]">{item.name}</p>
                       {item.description && <p className="text-[0.72rem] text-[var(--muted-foreground)] mt-0.5">{item.description.slice(0, 55)}{item.description.length > 55 ? "…" : ""}</p>}
                     </Link>
                   </td>
-                  <td className="py-3 px-4 text-[var(--slate)] text-[0.85rem] whitespace-nowrap">{item.category?.name ?? "—"}</td>
-                  <td className="py-3 px-4 text-[var(--slate)] text-[0.85rem]">{item.location ?? "—"}</td>
-                  <td className="py-3 px-4">
+                  <td className="py-3 px-5 text-[var(--slate)] text-[0.85rem] whitespace-nowrap">{item.category?.name ?? "—"}</td>
+                  <td className="py-3 px-5 text-[var(--slate)] text-[0.85rem]">{item.location ?? "—"}</td>
+                  <td className="py-3 px-5">
                     {item.serialNumber && <p className="text-[0.78rem] text-[var(--slate)] font-mono">S/N: {item.serialNumber}</p>}
                     {item.assetTag    && <p className="text-[0.78rem] text-[var(--muted-foreground)] font-mono"># {item.assetTag}</p>}
                     {!item.serialNumber && !item.assetTag && <span className="text-[var(--muted-foreground)]">—</span>}
                   </td>
-                  <td className="py-3 px-4 text-center font-semibold text-[var(--foreground)]">{item.quantity}</td>
-                  <td className="py-3 px-4"><ConditionBadge condition={item.condition} /></td>
-                  <td className="py-3 px-4"><ItemStatusBadge status={item.status} /></td>
-                  <td className="py-3 px-4 whitespace-nowrap">
+                  <td className="py-3 px-5 text-center font-semibold text-[var(--foreground)]">{item.quantity}</td>
+                  <td className="py-3 px-5"><ConditionBadge condition={item.condition} /></td>
+                  <td className="py-3 px-5"><ItemStatusBadge status={item.status} /></td>
+                  <td className="py-3 px-5 whitespace-nowrap">
                     <div className="flex gap-2">
                       <Link href={`/inventory/items/${item.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>View</Link>
                       {canManage && (
-                        <Link href={`/inventory/items/${item.id}/edit`} className="text-[0.78rem] font-semibold text-[var(--brand)] py-0.5 px-2.5 rounded border border-[color-mix(in_oklab,var(--brand)_40%,transparent)] hover:border-[color-mix(in_oklab,var(--brand)_70%,transparent)] transition-colors">Edit</Link>
+                        <Link href={`/inventory/items/${item.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>Edit</Link>
                       )}
                     </div>
                   </td>
@@ -123,7 +121,7 @@ export default async function InventoryItemsPage(
               ))}
               {items.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-10 px-4 text-center text-[var(--muted-foreground)]">
+                  <td colSpan={8} className="py-10 px-5 text-center text-[var(--muted-foreground)]">
                     No items found.{" "}
                     {canManage && <Link href="/inventory/items/new" className="text-[var(--brand)] font-semibold">Add the first item →</Link>}
                   </td>
@@ -139,10 +137,10 @@ export default async function InventoryItemsPage(
             <span className="text-[0.8rem] text-[var(--muted-foreground)]">Page {page} of {pages}</span>
             <div className="flex gap-2">
               {page > 1 && (
-                <Link href={`?${new URLSearchParams({ ...searchParams, page: String(page - 1) })}`} className={buttonVariants({ variant: "outline", size: "sm" })}>← Prev</Link>
+                <Link href={`?${new URLSearchParams({ ...searchParams, page: String(page - 1) })}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Previous</Link>
               )}
               {page < pages && (
-                <Link href={`?${new URLSearchParams({ ...searchParams, page: String(page + 1) })}`} className={buttonVariants({ variant: "default", size: "sm" })}>Next →</Link>
+                <Link href={`?${new URLSearchParams({ ...searchParams, page: String(page + 1) })}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Next</Link>
               )}
             </div>
           </div>

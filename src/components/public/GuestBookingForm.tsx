@@ -784,7 +784,7 @@ export default function GuestBookingForm({
         {/* Booking type selector */}
         {showTypeSelector && (
           <div className="px-5 pt-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-2">
+            <p className="text-sm font-semibold text-[var(--foreground)] mb-2">
               What are you booking?
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -863,7 +863,7 @@ export default function GuestBookingForm({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {showCategorySelector && (
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-2">
+              <label className="block text-sm font-semibold text-[var(--foreground)] mb-2">
                 Event Category
               </label>
               <NativeSelect
@@ -893,7 +893,7 @@ export default function GuestBookingForm({
             )}
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-2">
+              <label className="block text-sm font-semibold text-[var(--foreground)] mb-2">
                 {isCeremonyBooking && (defaultFacilityId || validatedCodeId) ? "Venue" : "Select Venue"}
               </label>
               {isCeremonyBooking && (defaultFacilityId || validatedCodeId) ? (
@@ -932,7 +932,7 @@ export default function GuestBookingForm({
         {/* Service name (Calendly-style) */}
         {selectedFacility && (
           <div className="px-5 pt-5 pb-1">
-            <h2 className="font-display font-bold text-[var(--foreground)] text-2xl uppercase tracking-tight">
+            <h2 className="font-display font-bold text-[var(--foreground)] text-2xl tracking-tight">
               {selectedFacility.name}
             </h2>
             <p className="text-sm text-[var(--muted-foreground)] mt-1">Select a date and available time slot</p>
@@ -945,7 +945,7 @@ export default function GuestBookingForm({
 
             {/* LEFT — Calendar */}
             <div className="min-w-0 p-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-3">
+              <p className="text-sm font-semibold text-[var(--foreground)] mb-3">
                 Select a Date
               </p>
               <DayPicker
@@ -956,7 +956,7 @@ export default function GuestBookingForm({
                 fromDate={addDays(new Date(), 1)}
                 toDate={addDays(new Date(), isCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_DAYS : 90)}
                 modifiersStyles={{
-                  selected: { background: "var(--foreground)", color: "#ffffff", borderRadius: "50%" },
+                  selected: { background: "var(--brand)", color: "#ffffff", borderRadius: "50%" },
                   today: { color: "var(--brand)", fontWeight: "bold" },
                 }}
               />
@@ -981,7 +981,7 @@ export default function GuestBookingForm({
                 </div>
               ) : (
                 <>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-4">
+                  <p className="text-sm font-semibold text-[var(--foreground)] mb-4">
                     {format(selectedDate, "EEEE, MMMM d")}
                   </p>
 
@@ -1056,7 +1056,7 @@ export default function GuestBookingForm({
 
             {/* RIGHT — Venue Details */}
             <div className="min-w-0 p-5 bg-[#fafaf8] ">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-4">
+              <p className="text-sm font-semibold text-[var(--foreground)] mb-4">
                 Venue Details
               </p>
               {!selectedFacility ? (
@@ -1064,7 +1064,7 @@ export default function GuestBookingForm({
               ) : (
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-display font-bold text-[var(--foreground)] text-sm uppercase leading-snug">
+                  <h3 className="font-display font-bold text-[var(--foreground)] text-sm leading-snug">
                     {selectedFacility.name}
                   </h3>
                   {selectedFacility.description && (
@@ -1094,7 +1094,7 @@ export default function GuestBookingForm({
                 )}
                 {selectedDate && selectedSlot && (
                   <div className="pt-3 border-t border-[var(--border)]">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-2">
+                    <p className="text-sm font-semibold text-[var(--foreground)] mb-2">
                       Selected
                     </p>
                     <p className="text-sm font-semibold text-[var(--foreground)] ">
@@ -1206,7 +1206,7 @@ export default function GuestBookingForm({
       {/* Contact email — staff & patron regular bookings */}
       {(mode === "staff" || mode === "patron") && !isCeremonyBooking && (
         <Card className="p-5 gap-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] ">Contact Information</p>
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Contact Information</p>
           <div className={mode === "staff" ? "grid grid-cols-1 md:grid-cols-2 gap-4" : undefined}>
             <div>
               <label className="block text-sm font-medium text-[var(--slate)] mb-1">Email *</label>
@@ -1236,7 +1236,7 @@ export default function GuestBookingForm({
       {/* Pricing override — Facility Managers & Super Admins only */}
       {isPricingManager && (
         <Card className="p-5 gap-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] ">Pricing (Manager Override)</p>
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Pricing (Manager Override)</p>
           <label className="flex items-center gap-2 text-sm text-[var(--slate)] ">
             <input
               type="checkbox"
@@ -1264,7 +1264,7 @@ export default function GuestBookingForm({
       {/* Guest information */}
       {mode === "guest" && (
         <Card className="p-5 gap-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] ">Guest Information</p>
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Guest Information</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-[var(--slate)] mb-1">Full Name *</label>
@@ -1375,7 +1375,7 @@ export default function GuestBookingForm({
       {/* Payment code (ceremony) */}
       {isCeremonyBooking && !initialCeremonyCodeId && (
         <Card className="p-5 gap-3">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] ">
+          <p className="text-sm font-semibold text-[var(--foreground)] ">
             Payment Code{mode !== "staff" ? " *" : " (optional)"}
           </p>
           <p className="text-sm text-[var(--slate)] ">
@@ -1414,7 +1414,7 @@ export default function GuestBookingForm({
       {/* ── Ceremony details ─────────────────────────────────────────── */}
       {isCeremonyBooking && ceremonyType === "wedding" && (
         <Card className="p-5 gap-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Wedding Details</p>
+          <p className="text-sm font-semibold text-[var(--foreground)]">Wedding Details</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-[var(--slate)] mb-1">Bride&apos;s Name *</label>
@@ -1447,7 +1447,7 @@ export default function GuestBookingForm({
 
       {isCeremonyBooking && ceremonyType === "naming" && (
         <Card className="p-5 gap-5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">Naming Ceremony Details</p>
+          <p className="text-sm font-semibold text-[var(--foreground)]">Naming Ceremony Details</p>
 
           {/* Father */}
           <div>

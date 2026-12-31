@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, FileText, User, DollarSign, Clock, Zap } from "lucide-react";
@@ -35,21 +36,13 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
   const isLocked = isExpenseLocked(expense.createdAt, expense.status);
 
   return (
-    <div className="w-full max-w-2xl space-y-6">
-      <div className="flex items-start sm:items-center gap-3 flex-wrap">
-        <Link
-          href="/transactions?tab=expenses"
-          aria-label="Back to transactions"
-          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "text-[var(--muted-foreground)]")}
-        >
-          <ArrowLeft size={20} />
-        </Link>
-        <div className="flex-1">
-          <h1 className="page-title">{expense.title}</h1>
-          <p className="text-sm text-[var(--muted-foreground)] mt-0.5">#{expense.id.slice(-8).toUpperCase()}</p>
-        </div>
-        <StatusBadge status={expense.status} size="md" />
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/transactions?tab=expenses", label: "Transactions" }}
+        title={expense.title}
+        badges={<StatusBadge status={expense.status} size="md" />}
+        meta={`#${expense.id.slice(-8).toUpperCase()}`}
+      />
 
       {expense.isTransactionCharge && (
         <div className="bg-violet-50 border border-violet-200 rounded-xl p-4">

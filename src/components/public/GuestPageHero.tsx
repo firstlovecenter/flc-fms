@@ -1,40 +1,36 @@
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ArrowLeft } from "lucide-react";
 
-/**
- * Interior visitor-page header. Light panel with a pill eyebrow and charcoal
- * type, matching VisitorHero's `plain` variant — a dark block here would read
- * as a stray section on the sand canvas.
- */
+/** The heading of a visitor page that is a form or a task rather than a listing. */
 export default function GuestPageHero({
   eyebrow,
   title,
   description,
+  back,
   children,
-  className,
 }: {
   eyebrow: string;
   title: string;
-  description: React.ReactNode;
-  children?: React.ReactNode;
-  className?: string;
+  description: ReactNode;
+  back?: { href: string; label: string };
+  children?: ReactNode;
 }) {
   return (
-    <section
-      className={cn(
-        "rounded-xl border border-[var(--border)] bg-card p-6 shadow-sm md:p-8",
-        className
+    <div>
+      {back && (
+        <Link
+          href={back.href}
+          className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-stone-600 hover:text-red-700"
+        >
+          <ArrowLeft size={16} aria-hidden />
+          {back.label}
+        </Link>
       )}
-    >
-      <div className="inline-flex items-center gap-2 rounded-full bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-dark)]">
-        {eyebrow}
-      </div>
-      <h1 className="font-display mt-4 text-[clamp(1.6rem,3vw,2.25rem)] font-bold leading-[1.15] text-[var(--foreground)]">
-        {title}
-      </h1>
-      <p className="mt-2 max-w-[640px] leading-relaxed text-[var(--muted-foreground)]">
-        {description}
-      </p>
-      {children && <div className="mt-5 flex flex-wrap items-center gap-2">{children}</div>}
-    </section>
+      <p className="text-xs font-semibold uppercase tracking-widest text-red-700">{eyebrow}</p>
+      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h1>
+      <p className="mt-3 max-w-2xl text-stone-600">{description}</p>
+      {children && <div className="mt-4">{children}</div>}
+    </div>
   );
 }

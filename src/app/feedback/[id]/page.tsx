@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Building2, User, Clock, Mail, Phone } from "lucide-react";
@@ -37,23 +38,18 @@ export default async function FeedbackDetailPage(props: { params: Promise<{ id: 
 
   return (
     <StaffLayout>
-      <div className="w-full max-w-3xl space-y-6">
-        <div className="flex items-start sm:items-center gap-3 flex-wrap">
-          <Link
-            href="/feedback"
-            className="p-2 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] transition-colors"
-          >
-            <ArrowLeft size={20} />
-          </Link>
-          <div className="flex-1">
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="page-title">{item.subject}</h1>
+      <div className="page-narrow-lg space-y-6">
+        <PageHeader
+          back={{ href: "/feedback", label: "Complaints & feedback" }}
+          title={item.subject}
+          badges={
+            <>
               <StatusBadge status={item.type} size="sm" label={TYPE_LABELS[item.type] ?? item.type} />
               <StatusBadge status={item.status} size="sm" />
-            </div>
-            <p className="text-sm text-[var(--muted-foreground)] mt-0.5">#{item.id.slice(-8).toUpperCase()}</p>
-          </div>
-        </div>
+            </>
+          }
+          meta={`#${item.id.slice(-8).toUpperCase()}`}
+        />
 
         <Card className="p-5">
           <p className="text-sm font-semibold text-[var(--muted-foreground)] mb-2 uppercase tracking-wide text-xs">

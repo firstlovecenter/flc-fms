@@ -15,18 +15,12 @@ export default async function ReportSubscriptionsPage() {
   const subscriptions = await listReportSubscriptions();
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6">
       {/* Header */}
       <PageHeader
-        variant="hero"
-        eyebrow="Reports"
-        title="Scheduled Report Subscriptions"
-        description="Manage who receives automated report emails and at what cadence."
-        actions={
-          <Link href="/reports" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-2 shrink-0 text-[#fff]/80 hover:text-[#fff] border-white/20")}>
-            <ArrowLeft size={15} /> Back to Reports
-          </Link>
-        }
+        back={{ href: "/reports", label: "Reports" }}
+        title="Scheduled reports"
+        description="Manage who receives report emails, and how often."
       />
 
       {/* Info banner */}

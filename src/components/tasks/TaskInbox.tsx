@@ -40,6 +40,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import PageHeader from "@/components/layout/PageHeader";
+import { FilterPills } from "@/components/layout/ListControls";
 import StatCard from "@/components/ui/StatCard";
 import { Card } from "@/components/ui/card";
 
@@ -155,77 +156,54 @@ export default function TaskInbox({
   }
 
   return (
-    <div className="space-y-6 animate-fade-in relative pb-32">
+    <div className="space-y-6 pb-32">
 
-      {/* Hero header */}
       <PageHeader
-        variant="hero"
-        eyebrow="Facility Management"
         title="Tasks"
         description={`${openTasks.length} open task${openTasks.length !== 1 ? "s" : ""}`}
-        className="relative z-10"
       />
 
       {/* Summary stats */}
-      <div className="grid grid-cols-3 gap-4 relative z-10 stagger-children">
-        <StatCard label="To Do"     value={openTasks.length} color="brand" />
-        <StatCard label="Due Today" value={dueToday}         color="warning" />
-        <StatCard label="Overdue"   value={overdue}          color="danger" />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <StatCard label="To do" value={openTasks.length} />
+        <StatCard label="Due today" value={dueToday} />
+        <StatCard label="Overdue" value={overdue} attention={overdue > 0} />
       </div>
 
       {/* View + filter chips */}
-      <div className="flex items-center justify-between gap-3 flex-wrap relative z-10">
-        <div className="flex gap-2">
-          {(["OPEN", "COMPLETED"] as const).map((v) => (
-            <button
-              key={v}
-              onClick={() => setView(v)}
-              className={cn(
-                "px-4 py-2 rounded-full text-[0.8rem] font-semibold transition-all duration-150 border",
-                view === v
-                  ? "bg-brand text-brand-foreground border-[color-mix(in_oklab,var(--brand)_28%,transparent)] shadow-[0_4px_12px_color-mix(in_oklab,var(--brand)_18%,transparent)] -translate-y-0.5"
-                  : "bg-white/80 text-[var(--slate)] border-[color-mix(in_oklab,var(--brand)_14%,transparent)] hover:-translate-y-px hover:border-[color-mix(in_oklab,var(--brand)_28%,transparent)]"
-              )}
-            >
-              {v === "OPEN" ? "Open" : "Completed"}
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-1.5">
-          {(
-            [
-              ["ALL", "All"],
-              ["MINE", "Assigned to me"],
-              ["DELEGATED", "Delegated"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              onClick={() => setFilter(key)}
-              className={cn(
-                "px-3 py-1.5 rounded-full text-[0.72rem] font-semibold border transition-colors",
-                filter === key
-                  ? "border-[color-mix(in_oklab,var(--brand)_42%,transparent)] text-[var(--foreground)] bg-[color-mix(in_oklab,var(--brand)_10%,transparent)]"
-                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <FilterPills
+          label="Show"
+          value={view}
+          onChange={(value) => setView(value as typeof view)}
+          options={[
+            { value: "OPEN", label: "Open" },
+            { value: "COMPLETED", label: "Completed" },
+          ]}
+        />
+        <FilterPills
+          label="Whose tasks"
+          value={filter}
+          onChange={(value) => setFilter(value as typeof filter)}
+          options={[
+            { value: "ALL", label: "All" },
+            { value: "MINE", label: "Assigned to me" },
+            { value: "DELEGATED", label: "Delegated" },
+          ]}
+        />
       </div>
 
       {/* Task list */}
       {tasks.length === 0 ? (
-        <div className="empty-state card relative z-10">
+        <div className="empty-state card">
           <p>
             {view === "OPEN"
-              ? "Nothing here â€” add a task below to get started."
+              ? "Nothing here yet. Add a task below to get started."
               : "No completed tasks yet."}
           </p>
         </div>
       ) : (
-        <div className="grid gap-2 relative z-10">
+        <div className="grid gap-2">
           {tasks.map((task) => {
             const optimistic = pendingToggles.has(task.id);
             const done = optimistic ? !task.completedAt : !!task.completedAt;
@@ -244,7 +222,7 @@ export default function TaskInbox({
         </div>
       )}
 
-      {/* Quick add â€” fixed to the bottom like the Trello inbox */}
+      {/* Quick add — fixed to the bottom like the Trello inbox */}
       <QuickAddBar staff={staff} currentUserId={currentUserId} />
 
       {/* Edit dialog */}
@@ -426,11 +404,11 @@ function QuickAddBar({
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-8 md:w-[560px] z-30">
-      <Card className="shadow-lg border-[color-mix(in_oklab,var(--brand)_26%,transparent)] p-3 gap-2 backdrop-blur-md">
+      <Card className="shadow-lg p-3 gap-2">
         {showDetails && (
-          <div className="grid grid-cols-3 gap-2 animate-fade-in">
+          <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-[0.65rem] font-semibold text-[var(--muted-foreground)] mb-1 uppercase tracking-wide">Due</label>
+              <label className="mb-1 block text-xs font-medium text-neutral-600">Due</label>
               <Input
                 type="date"
                 value={dueDate}
@@ -439,7 +417,7 @@ function QuickAddBar({
               />
             </div>
             <div>
-              <label className="block text-[0.65rem] font-semibold text-[var(--muted-foreground)] mb-1 uppercase tracking-wide">Priority</label>
+              <label className="mb-1 block text-xs font-medium text-neutral-600">Priority</label>
               <NativeSelect
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as "" | TaskPriority)}
@@ -452,7 +430,7 @@ function QuickAddBar({
               </NativeSelect>
             </div>
             <div>
-              <label className="block text-[0.65rem] font-semibold text-[var(--muted-foreground)] mb-1 uppercase tracking-wide">Assign to</label>
+              <label className="mb-1 block text-xs font-medium text-neutral-600">Assign to</label>
               <NativeSelect
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
@@ -475,7 +453,7 @@ function QuickAddBar({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submit()}
-            placeholder="Add a taskâ€¦"
+            placeholder="Add a task…"
             className="flex-1"
             maxLength={300}
           />
@@ -603,7 +581,7 @@ function EditTaskDialog({
 
           <div className="flex gap-3 pt-1">
             <Button onClick={save} disabled={!title.trim() || isPending} className="flex-1">
-              {isPending ? "Savingâ€¦" : "Save"}
+              {isPending ? "Saving…" : "Save"}
             </Button>
             <Button onClick={onClose} variant="outline" className="flex-1">Cancel</Button>
           </div>

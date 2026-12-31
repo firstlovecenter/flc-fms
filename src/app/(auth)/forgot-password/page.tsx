@@ -1,206 +1,176 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
-import AuthShell, { AuthBrandLink } from "@/components/layout/AuthShell";
+import { useState } from "react";
+import { ArrowLeft, CheckCircle2, KeyRound, Mail } from "lucide-react";
+import AuthShell, { AuthError } from "@/components/layout/AuthShell";
+import { AuthField, PasswordField } from "@/components/layout/AuthField";
+import AuthSubmit from "@/components/layout/AuthSubmit";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-import { Card } from "@/components/ui/card";
+type Step = "email" | "reset" | "done";
+
+/** Posts to one of our own endpoints and returns what went wrong, if anything did. */
+async function post(url: string, body: Record<string, string>, fallback: string): Promise<string | null> {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return null;
+    const data: { error?: string } = await res.json().catch(() => ({}));
+    return data.error ?? fallback;
+  } catch {
+    return "We couldn't reach the server. Check your internet connection and try again.";
+  }
+}
 
 export default function ForgotPasswordPage() {
+  const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [step, setStep] = useState<"email" | "reset">("email");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
 
-  async function handleRequestOTP(e: React.FormEvent) {
-    e.preventDefault();
+  async function run(request: () => Promise<string | null>, next: Step) {
     setError(null);
     setLoading(true);
-
-    try {
-      const res = await fetch("/api/auth/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error ?? "We couldn't send a reset code. Confirm the email address and try again.");
-      } else {
-        setStep("reset");
-      }
-    } catch {
-      setError("We couldn't reach the server. Check your internet connection and try again.");
-    } finally {
-      setLoading(false);
-    }
+    const problem = await request();
+    setLoading(false);
+    if (problem) setError(problem);
+    else setStep(next);
   }
 
-  async function handleResetPassword(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
+  function requestCode(event: React.FormEvent) {
+    event.preventDefault();
+    void run(
+      () =>
+        post(
+          "/api/auth/forgot-password",
+          { email },
+          "We couldn't send a reset code. Confirm the email address and try again."
+        ),
+      "reset"
+    );
+  }
 
+  function resetPassword(event: React.FormEvent) {
+    event.preventDefault();
     if (password !== confirm) {
-      setError("Passwords do not match.");
+      setError("The two passwords do not match.");
       return;
     }
-
-    setLoading(true);
-
-    try {
-      const res = await fetch("/api/auth/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp, password }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error ?? "We couldn't reset the password. Check the code and password, then try again.");
-      } else {
-        setSuccess(true);
-      }
-    } catch {
-      setError("We couldn't reach the server. Check your internet connection and try again.");
-    } finally {
-      setLoading(false);
-    }
+    void run(
+      () =>
+        post(
+          "/api/auth/reset-password",
+          { email, otp, password },
+          "We couldn't reset the password. Check the code and password, then try again."
+        ),
+      "done"
+    );
   }
 
-  if (success) {
+  if (step === "done") {
     return (
-      <AuthShell>
-        <div className="text-center">
-          <div className="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
-            <CheckCircle size={26} className="text-emerald-700" />
-          </div>
-          <h2 className="text-[1.6rem] font-semibold tracking-tight text-[var(--foreground)] mb-2">
-            Password Reset
-          </h2>
-          <p className="text-[var(--muted-foreground)] text-[0.9rem] mb-6">
-            Your password has been reset successfully.
-          </p>
-          <Link href="/login" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
-            Sign In <ArrowRight size={15} />
-          </Link>
-        </div>
+      <AuthShell title="Password changed" description="You can now sign in with your new password.">
+        <CheckCircle2 className="mx-auto mb-6 size-12 text-emerald-600" aria-hidden />
+        <Link
+          href="/login"
+          className={cn(buttonVariants({ variant: "brand" }), "w-full bg-red-600 hover:bg-red-700")}
+        >
+          Sign in
+        </Link>
+      </AuthShell>
+    );
+  }
+
+  const backToLogin = (
+    <Link href="/login" className={cn(buttonVariants({ variant: "ghost" }), "w-full")}>
+      <ArrowLeft aria-hidden /> Back to sign in
+    </Link>
+  );
+
+  if (step === "email") {
+    return (
+      <AuthShell
+        title="Reset your password"
+        description="Enter your email address and we will send you a code"
+        footer={backToLogin}
+      >
+        <form onSubmit={requestCode} className="space-y-4">
+          <AuthError>{error}</AuthError>
+          <AuthField
+            label="Email"
+            icon={Mail}
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <AuthSubmit pending={loading} pendingLabel="Sending…">
+            Send reset code
+          </AuthSubmit>
+        </form>
       </AuthShell>
     );
   }
 
   return (
-    <AuthShell>
-        <AuthBrandLink />
-        <Card className="rounded-lg border p-6 sm:p-9">
-          <div className="text-center mb-7">
-            <h2 className="text-[1.6rem] font-semibold tracking-tight text-[var(--foreground)] mb-1.5">
-              {step === "email" ? "Forgot Password" : "Reset Password"}
-            </h2>
-            <p className="text-[0.85rem] text-[var(--muted-foreground)]">
-              {step === "email"
-                ? "Enter your email to receive a reset code."
-                : "Enter the code sent to your email and your new password."}
-            </p>
-          </div>
-
-          {error && <div className="alert alert-error mb-5">{error}</div>}
-
-          {step === "email" ? (
-            <form onSubmit={handleRequestOTP} className="flex flex-col gap-[18px]">
-              <div className="form-group">
-                <Label htmlFor="forgot-email">Email address</Label>
-                <Input
-                  id="forgot-email"
-                  type="email"
-                  required
-                  placeholder="you@organization.org"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  autoComplete="email"
-                />
-              </div>
-
-              <Button type="submit" disabled={loading} className="w-full">
-                {loading ? "Sending…" : <><span>Send Reset Code</span> <ArrowRight size={15} /></>}
-              </Button>
-            </form>
-          ) : (
-            <form onSubmit={handleResetPassword} className="flex flex-col gap-[18px]">
-              <div className="form-group">
-                <Label htmlFor="reset-otp">Reset Code</Label>
-                <Input
-                  id="reset-otp"
-                  type="text"
-                  required
-                  className="text-center text-[1.2rem] tracking-[0.3em]"
-                  placeholder="123456"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  autoComplete="one-time-code"
-                  inputMode="numeric"
-                  maxLength={6}
-                />
-              </div>
-
-              <div className="form-group">
-                <Label htmlFor="reset-password">New Password</Label>
-                <Input
-                  id="reset-password"
-                  type="password"
-                  required
-                  placeholder="Min. 8 characters"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="new-password"
-                  minLength={8}
-                />
-              </div>
-
-              <div className="form-group">
-                <Label htmlFor="reset-confirm">Confirm Password</Label>
-                <Input
-                  id="reset-confirm"
-                  type="password"
-                  required
-                  placeholder="Re-enter password"
-                  value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
-                  autoComplete="new-password"
-                  minLength={8}
-                />
-              </div>
-
-              <Button type="submit" disabled={loading} className="w-full">
-                {loading ? "Resetting…" : <><span>Reset Password</span> <ArrowRight size={15} /></>}
-              </Button>
-
-              <button
-                type="button"
-                onClick={() => { setStep("email"); setError(null); }}
-                className="flex items-center justify-center gap-1.5 text-[0.85rem] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors bg-transparent border-none cursor-pointer"
-              >
-                <ArrowLeft size={14} /> Request a new code
-              </button>
-            </form>
-          )}
-
-          <p className="text-center text-[0.85rem] mt-6">
-            <Link href="/login" className="link-brand inline-flex items-center gap-1">
-              <ArrowLeft size={14} /> Back to Sign In
-            </Link>
-          </p>
-        </Card>
+    <AuthShell
+      title="Choose a new password"
+      description="Enter the code we sent to your email, then your new password"
+      footer={backToLogin}
+    >
+      <form onSubmit={resetPassword} className="space-y-4">
+        <AuthError>{error}</AuthError>
+        <AuthField
+          label="Reset code"
+          icon={KeyRound}
+          placeholder="123456"
+          autoComplete="one-time-code"
+          inputMode="numeric"
+          maxLength={6}
+          className="tracking-[0.3em]"
+          value={otp}
+          onChange={(event) => setOtp(event.target.value)}
+        />
+        <PasswordField
+          label="New password"
+          placeholder="At least 8 characters"
+          autoComplete="new-password"
+          minLength={8}
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+        <PasswordField
+          label="Confirm new password"
+          autoComplete="new-password"
+          minLength={8}
+          value={confirm}
+          onChange={(event) => setConfirm(event.target.value)}
+        />
+        <AuthSubmit pending={loading} pendingLabel="Saving…">
+          Save new password
+        </AuthSubmit>
+        <Button
+          type="button"
+          variant="link"
+          className="w-full"
+          onClick={() => {
+            setStep("email");
+            setError(null);
+          }}
+        >
+          Ask for a new code
+        </Button>
+      </form>
     </AuthShell>
   );
 }

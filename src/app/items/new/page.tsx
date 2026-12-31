@@ -11,12 +11,11 @@ export default async function NewItemPage() {
     where: { isActive: true }, select: { id: true, name: true }, orderBy: { name: "asc" },
   });
   return (
-    <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
+    <div className="page-narrow space-y-6">
       <PageHeader
-        variant="hero"
-        eyebrow="Catalog Management"
-        title="Add Bookable Item"
-        description="Single items guests can rent for external events — chairs, tables, tents, audio equipment, etc."
+        back={{ href: "/items", label: "Items & packages" }}
+        title="Add bookable item"
+        description="Single items guests can rent for their events, such as chairs, tables, tents and audio equipment."
       />
       <Card className="p-6">
         <AddItemForm storerooms={storerooms} />

@@ -119,7 +119,7 @@ export default function FinancialTab({ data, downloadUrl }: Props) {
           <thead>
             <tr className="border-b border-[var(--border)]">
               {["Month", "Income", "Booking Rev.", "Expenses", "Net"].map((h) => (
-                <th key={h} className="text-left py-2 px-3 font-medium text-[var(--muted-foreground)]">{h}</th>
+                <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
               ))}
             </tr>
           </thead>
@@ -127,7 +127,7 @@ export default function FinancialTab({ data, downloadUrl }: Props) {
             {data.monthly.map((m) => {
               const net = m.income + m.bookingRevenue - m.expenses;
               return (
-                <tr key={m.label} className="border-t border-border/60 hover:bg-muted/40">
+                <tr key={m.label} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                   <td className="py-2 px-3 font-medium text-[var(--foreground)]">{m.label}</td>
                   <td className="py-2 px-3 text-emerald-700">{money(m.income)}</td>
                   <td className="py-2 px-3 text-blue-700">{money(m.bookingRevenue)}</td>

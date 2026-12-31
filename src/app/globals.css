@@ -52,13 +52,6 @@
   --shadow-lg: var(--elevation-lg);
   --font-display: var(--font-heading);
 
-  /* Staff navigation */
-  --sb-bg: #ffffff;
-  --sb-fg: var(--color-neutral-700);
-  --sb-fg-strong: var(--color-neutral-950);
-  --sb-muted: var(--color-neutral-500);
-  --sb-hover-bg: var(--color-neutral-100);
-  --sb-border: var(--border);
 }
 
 @theme inline {
@@ -110,14 +103,6 @@
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes splashBar {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-@keyframes slideInSidebar {
-  from { transform: translateX(-100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
 
 @layer base {
   /* The app handles pull-to-refresh itself; stop Chrome's from firing too. */
@@ -146,25 +131,6 @@
 
 /* ─── Shared component classes ───────────────────────────────────────────── */
 @layer components {
-  .page-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-  .page-title {
-    font-size: 1.875rem;
-    line-height: 1.2;
-    font-weight: 700;
-    color: var(--color-neutral-950);
-  }
-  .page-subtitle {
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-    color: var(--color-neutral-600);
-  }
   .section-eyebrow {
     font-size: 0.75rem;
     font-weight: 600;
@@ -178,14 +144,6 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
   }
-  .card-glass-dark {
-    background: rgba(34, 34, 34, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: var(--radius-xl);
-    backdrop-filter: blur(16px);
-    color: #ffffff;
-  }
-
   .form-group {
     display: flex;
     flex-direction: column;
@@ -202,6 +160,8 @@
     border-radius: var(--radius-xl);
     background: var(--card);
   }
+  /* A card already draws the frame. */
+  [data-slot='card'] .data-table { border: 0; border-radius: 0; }
   .data-table thead th {
     padding: 0.75rem 1.25rem;
     text-align: left;
@@ -281,30 +241,49 @@
 
   .scrollbar-thin { scrollbar-width: thin; }
 
-  /* Page content under the sticky staff header */
-  .staff-content { padding: 0.5rem 1rem 1.5rem; }
+  /* Page content. The page header owns the space at the top. */
+  .page-content { padding: 1.5rem 1.25rem 2.5rem; }
+  .page-content:has([data-page-header]) { padding-top: 0; }
+  @media (min-width: 1024px) {
+    .page-content { padding-inline: 2rem; }
+  }
+
+  /* A white strip across the whole workspace behind a page's header, however
+     narrow the page itself is. The scroll area clips what runs past it. */
+  .page-band {
+    position: relative;
+    isolation: isolate;
+    margin-bottom: 1.5rem;
+  }
+  .page-band::before {
+    content: '';
+    position: absolute;
+    inset: 0 -100vw;
+    z-index: -1;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* A form label sits a little above its field. A field with its own margin keeps it. */
+  div:not(.flex) > [data-slot='label']:not([class*='mb-']) + * { margin-top: 0.375rem; }
+
+  /* A form or record that reads better narrow. Its header still spans the page,
+     so the title and the buttons sit where they do everywhere else. */
+  .page-narrow > :not(.page-band) { max-width: 42rem; }
+  .page-narrow-lg > :not(.page-band) { max-width: 48rem; }
+
   .staff-main {
     overflow-x: clip;
     overflow-wrap: break-word;
     /* Scrolling stops at the edges instead of dragging the page; focused fields
-       and anchors land below the sticky header. */
+       and anchors keep a little room above them. */
     overscroll-behavior-y: contain;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1rem;
   }
   .staff-main pre {
     max-width: 100%;
     white-space: pre-wrap;
     word-break: break-word;
-  }
-  @media (min-width: 640px) {
-    .staff-content { padding: 0.75rem 1.5rem 2.5rem; }
-  }
-  @media (min-width: 1024px) {
-    .staff-content { padding: 0.75rem 2rem 3rem; }
-  }
-  /* Clear the mobile bottom bar (hidden at lg and up) */
-  @media (max-width: 1023px) {
-    .staff-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
 }
 
@@ -323,6 +302,23 @@
     max-height: calc(100dvh - 1.5rem);
     overflow-y: auto;
   }
+}
+
+/* The date picker's own stylesheet makes its arrows blue. */
+body .rdp-root { --rdp-accent-color: var(--brand); }
+
+/* On phones a table's rows are cards of their own, so a card that holds nothing
+   else drops its frame. */
+@media (max-width: 639px) {
+  .surface-cool main [data-slot='card']:has(> :is(.table-scroll-wrapper, .overflow-x-auto):only-child > table),
+  .surface-cool main [data-slot='card']:has(> table:only-child) {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+  }
+  .surface-cool main .data-table { border: 0; border-radius: 0; background: transparent; }
 }
 
 /* ─── Phone tables (staff + patron portals) ───────────────────────────────
@@ -487,7 +483,7 @@
     line-height: 1.25rem;
     color: var(--muted-foreground);
   }
-  :is(.surface-cool main, .surface-cool [role='dialog'], .surface-cool [role='alertdialog']) table:not([data-stack='off']) td[data-mobile='meta'] :is(div, p):not(.hidden) {
+  :is(.surface-cool main, .surface-cool [role='dialog'], .surface-cool [role='alertdialog']) table:not([data-stack='off']) td[data-mobile='meta'] :is(div, p, .block):not(.hidden) {
     display: inline;
   }
   :is(.surface-cool main, .surface-cool [role='dialog'], .surface-cool [role='alertdialog']) table:not([data-stack='off']) td[data-mobile='meta'] * {

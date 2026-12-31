@@ -1,65 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import AuthShell, { authLinkClass } from "@/components/layout/AuthShell";
 import { Button } from "@/components/ui/button";
-import { buttonVariants } from "@/components/ui/button-variants";
-import { cn } from "@/lib/utils";
 
-import { Card } from "@/components/ui/card";
+function subscribe(onChange: () => void) {
+  window.addEventListener("online", onChange);
+  window.addEventListener("offline", onChange);
+  return () => {
+    window.removeEventListener("online", onChange);
+    window.removeEventListener("offline", onChange);
+  };
+}
 
 export default function OfflinePage() {
-  const [isOnline, setIsOnline] = useState(false);
-
-  useEffect(() => {
-    setIsOnline(window.navigator.onLine);
-    function handleOnline() {
-      setIsOnline(true);
-    }
-    function handleOffline() {
-      setIsOnline(false);
-    }
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
-    return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
-    };
-  }, []);
+  const online = useSyncExternalStore(
+    subscribe,
+    () => window.navigator.onLine,
+    () => false
+  );
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--secondary)] flex items-center justify-center px-4 py-8">
-      <Card className="w-full max-w-md p-6 sm:p-7 text-center">
-        <img src="/fl-logo.webp" alt="First Love Center" width={80} height={80} className="mx-auto mb-5 block" />
-        <h1 className="text-2xl font-bold text-[var(--foreground)]">
-          You are offline
-        </h1>
-        <p className="mt-2 text-sm text-[var(--slate)] leading-relaxed">
-          We could not reach the network. You can retry now or continue with cached pages.
-        </p>
-
-        <div className={`mt-4 rounded-xl border px-3 py-2 text-sm font-medium ${isOnline ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-amber-50 border-amber-200 text-amber-700"}`}>
-          {isOnline ? "Connection restored" : "No internet connection"}
-        </div>
-
-        <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-          {isOnline ? (
-            <Link href="/pwa" className={cn(buttonVariants({ variant: "default" }), "w-full sm:w-auto")}>
-              Open PWA Hub
-            </Link>
-          ) : (
-            <Button onClick={() => window.location.reload()} className="w-full sm:w-auto">
-              Retry
-            </Button>
-          )}
-          <Link href="/login" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-            Open Login
-          </Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-            Open Catalog
-          </Link>
-        </div>
-      </Card>
-    </div>
+    <AuthShell
+      title={online ? "You are back online" : "You are offline"}
+      description={
+        online
+          ? "Your connection has returned. Load the page again to carry on."
+          : "We could not reach the network. Check your connection, then try again."
+      }
+      footer={
+        <Link href="/login" className={authLinkClass}>
+          Go to sign in
+        </Link>
+      }
+    >
+      <Button
+        type="button"
+        variant="brand"
+        onClick={() => window.location.reload()}
+        className="w-full bg-red-600 hover:bg-red-700"
+      >
+        Try again
+      </Button>
+    </AuthShell>
   );
 }

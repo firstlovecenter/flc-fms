@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import type { CeremonyCodeStatus, Prisma } from "@prisma/client";
 import { requirePerm } from "@/lib/auth/guards";
@@ -62,17 +63,15 @@ export default async function CeremonyCodesPage(props: {
 
   return (
     <div className="w-full space-y-5">
-      <div className="flex items-start justify-between gap-3 flex-wrap">
-        <div>
-          <h1 className="page-title">Ceremony Codes</h1>
-          <p className="page-subtitle mt-1">
-            Manage payment codes for wedding and naming ceremony bookings.
-          </p>
-        </div>
-        <Link href="/ceremony-codes/bishops" className={cn(buttonVariants({ variant: "outline" }))}>
-          Bishops
-        </Link>
-      </div>
+      <PageHeader
+        title="Ceremony Codes"
+        description="Manage payment codes for wedding and naming ceremony bookings."
+        actions={
+          <Link href="/ceremony-codes/bishops" className={cn(buttonVariants({ variant: "outline" }))}>
+            Bishops
+          </Link>
+        }
+      />
       <CeremonyCodesClient
         initialCodes={codes.map((c) => ({ ...c, amountPaid: c.amountPaid != null ? Number(c.amountPaid) : null }))}
         total={total}

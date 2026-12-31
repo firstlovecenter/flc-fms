@@ -62,7 +62,7 @@ export default async function MaintenancePage(
   const label = (s: string) => (s === "ALL" ? "All" : s.charAt(0) + s.slice(1).toLowerCase().replace("_", " "));
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Maintenance"
         description="Repair and upkeep requests for campus facilities, most urgent first."
@@ -73,10 +73,10 @@ export default async function MaintenancePage(
         }
       />
 
-      <div className="grid grid-cols-3 gap-3">
-        <StatCard label="Open"        value={open}       color="warning"     icon={<CircleDot size={16} />} href="/maintenance?status=OPEN" sub="Waiting to be picked up" trend={open > 0 ? "down" : undefined} />
-        <StatCard label="In progress" value={inProgress} color="maintenance" icon={<Wrench size={16} />} href="/maintenance?status=IN_PROGRESS" sub="Being worked on" />
-        <StatCard label="Resolved"    value={resolved + closed} color="success" icon={<CheckCircle2 size={16} />} href="/maintenance?status=RESOLVED" sub="Fixed or closed" />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <StatCard label="Open" value={open} icon={<CircleDot size={16} />} href="/maintenance?status=OPEN" sub="Waiting to be picked up" attention={open > 0} />
+        <StatCard label="In progress" value={inProgress} icon={<Wrench size={16} />} href="/maintenance?status=IN_PROGRESS" sub="Being worked on" />
+        <StatCard label="Resolved" value={resolved + closed} icon={<CheckCircle2 size={16} />} href="/maintenance?status=RESOLVED" sub="Fixed or closed" />
       </div>
 
       <FilterPills
@@ -105,7 +105,7 @@ export default async function MaintenancePage(
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
           <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted/60">
+            <thead className="border-b bg-neutral-50">
               <tr>
                 <th data-mobile="title" className={TH}>Request</th>
                 <th data-mobile="meta" className={TH}>Facility</th>

@@ -168,7 +168,7 @@ export default async function TransactionsPage(
       : expenseStatusCounts.find((c) => c.status === s)?._count._all ?? 0;
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Transactions"
         description={
@@ -204,28 +204,24 @@ export default async function TransactionsPage(
 
       {/* Balances */}
       {canApproveExpenses && (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-          <div className="col-span-2 lg:col-span-1">
-            <StatCard
-              hero
-              label="Available balance"
-              value={formatCurrency(availableBalance)}
-              icon={<Wallet size={16} />}
-              sub={availableBalance >= 0 ? "Operating account, after savings" : "Overdrawn — check approvals"}
-            />
-          </div>
-          <StatCard label="Total income" value={formatCurrency(totalIncome)} color="finance" icon={<ArrowDownLeft size={16} />} href={tabHref("income")} sub="Recorded + paid bookings" />
-          <StatCard label="Approved expenses" value={formatCurrency(totalApprovedExpenses)} color="danger" icon={<ArrowUpRight size={16} />} href={`${tabHref("expenses")}&status=APPROVED`} sub="All time" />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          <StatCard
+            label="Available balance"
+            value={formatCurrency(availableBalance)}
+            icon={<Wallet size={16} />}
+            sub={availableBalance >= 0 ? "Operating account, after savings" : "Overdrawn — check approvals"}
+          />
+          <StatCard label="Total income" value={formatCurrency(totalIncome)} icon={<ArrowDownLeft size={16} />} href={tabHref("income")} sub="Recorded + paid bookings" />
+          <StatCard label="Approved expenses" value={formatCurrency(totalApprovedExpenses)} icon={<ArrowUpRight size={16} />} href={`${tabHref("expenses")}&status=APPROVED`} sub="All time" />
           <StatCard
             label="Pending expenses"
             value={pendingExp?._count ?? 0}
-            color="warning"
             icon={<Clock size={16} />}
             href={`${tabHref("expenses")}&status=PENDING`}
             sub={`${formatCurrency(Number(pendingExp?._sum.amount ?? 0))} awaiting approval`}
-            trend={(pendingExp?._count ?? 0) > 0 ? "down" : undefined}
+            attention={(pendingExp?._count ?? 0) > 0}
           />
-          <StatCard label="Savings" value={formatCurrency(netSavings)} color="inventory" icon={<PiggyBank size={16} />} href={canSavings ? tabHref("savings") : undefined} sub="Separate savings account" />
+          <StatCard label="Savings" value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} href={canSavings ? tabHref("savings") : undefined} sub="Separate savings account" />
         </div>
       )}
 
@@ -359,7 +355,7 @@ export default async function TransactionsPage(
                   </thead>
                   <tbody>
                     {incomeRecords.map((r) => (
-                      <tr key={r.id} className="border-t border-border/60 hover:bg-muted/40">
+                      <tr key={r.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                         <td className={TD}>
                           <p className="font-medium text-[var(--foreground)]">{r.title}</p>
                           {r.narration && <p className="line-clamp-1 text-xs text-[var(--muted-foreground)]">{r.narration}</p>}
@@ -429,7 +425,7 @@ export default async function TransactionsPage(
                   </thead>
                   <tbody>
                     {expenses.map((e) => (
-                      <tr key={e.id} className="border-t border-border/60 hover:bg-muted/40">
+                      <tr key={e.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                         <td className={TD}>
                           <Link href={`/transactions/${e.id}`} className="font-medium text-[var(--foreground)] hover:underline">{e.title}</Link>
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -497,10 +493,10 @@ export default async function TransactionsPage(
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="col-span-2 sm:col-span-1">
-              <StatCard hero label="Savings balance" value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} sub="Held in the savings account" />
+              <StatCard label="Savings balance" value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} sub="Held in the savings account" />
             </div>
-            <StatCard label="Transferred in" value={formatCurrency(savingsDeposits)} color="finance" icon={<ArrowDownLeft size={16} />} sub="From operating, all time" />
-            <StatCard label="Transferred out" value={formatCurrency(savingsWithdrawals)} color="maintenance" icon={<ArrowUpRight size={16} />} sub="Back to operating, all time" />
+            <StatCard label="Transferred in" value={formatCurrency(savingsDeposits)} icon={<ArrowDownLeft size={16} />} sub="From operating, all time" />
+            <StatCard label="Transferred out" value={formatCurrency(savingsWithdrawals)} icon={<ArrowUpRight size={16} />} sub="Back to operating, all time" />
           </div>
 
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-xs lg:flex-row lg:items-end lg:justify-between">
@@ -570,7 +566,7 @@ export default async function TransactionsPage(
                     </thead>
                     <tbody>
                       {savingsStatement.rows.map((s) => (
-                        <tr key={s.id} className="border-t border-border/60 hover:bg-muted/40">
+                        <tr key={s.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                           <td className={TD}>
                             <span className="text-[var(--foreground)]">{s.narration}</span>
                             {s.accountName && (

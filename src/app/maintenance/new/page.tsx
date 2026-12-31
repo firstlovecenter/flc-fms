@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import MaintenanceForm from "@/components/maintenance/MaintenanceForm";
@@ -17,11 +18,12 @@ export default async function NewMaintenancePage(
   });
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="page-title">New Maintenance Request</h1>
-        <p className="text-sm page-subtitle">The facility will be locked from bookings until resolved.</p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/maintenance", label: "Maintenance" }}
+        title="New maintenance request"
+        description="The facility will be locked from bookings until this is resolved."
+      />
       <MaintenanceForm
         facilities={facilities}
         initialTitle={searchParams.title}

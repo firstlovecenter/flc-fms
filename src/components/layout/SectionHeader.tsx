@@ -2,8 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Header for a section *within* a page (an `<h2>`), as opposed to `PageHeader`
- * which owns the page-level `<h1>`. Standardizes the eyebrow + title + action
- * pattern that pages currently hand-roll with raw `.page-header`/`.page-title`.
+ * which owns the page-level `<h1>`.
  */
 export default function SectionHeader({
   eyebrow,
@@ -27,7 +26,7 @@ export default function SectionHeader({
     >
       <div className="min-w-0">
         {eyebrow && <p className="section-eyebrow mb-1">{eyebrow}</p>}
-        <h2 className="font-display text-lg font-semibold tracking-tight text-[var(--foreground)] ">
+        <h2 className="font-display text-lg font-semibold text-neutral-950">
           {title}
         </h2>
         {description && (

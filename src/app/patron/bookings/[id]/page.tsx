@@ -41,12 +41,8 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
     <div className="w-full space-y-5">
       <PageHeader
         back={{ href: "/patron/bookings", label: "My bookings" }}
-        title={
-          <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-            {booking.title}
-            <StatusBadge status={booking.status} size="md" />
-          </span>
-        }
+        title={booking.title}
+        badges={<StatusBadge status={booking.status} size="md" />}
         description={booking.description ?? undefined}
         meta={`${booking.facility?.name ?? "No facility"} · ${formatDateTime(booking.startTime)}`}
       />
@@ -130,7 +126,6 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
         {/* ── Side ───────────────────────────────────────────── */}
         <aside className="space-y-5">
           <StatCard
-            hero
             label="Booking amount"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}

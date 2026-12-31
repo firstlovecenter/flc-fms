@@ -21,14 +21,14 @@ export default async function StoreroomQrPage(props: { params: Promise<{ token: 
   if (!storeroom || !storeroom.isActive) notFound();
 
   return (
-    <PublicShell layout="top" current="checkin" maxWidth="md">
-      <div className="space-y-6">
+    <PublicShell maxWidth="sm">
+      <div className="space-y-8">
         <GuestPageHero
           eyebrow="Storeroom"
           title={storeroom.name}
           description={storeroom.description ?? "Collect or return the items you booked."}
         />
-        <Card className="p-5 md:p-8">
+        <Card className="rounded-2xl p-5 md:p-8">
           <StoreroomHandoverFlow qrToken={token} storeroomName={storeroom.name} />
         </Card>
       </div>

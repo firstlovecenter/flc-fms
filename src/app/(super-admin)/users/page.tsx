@@ -46,19 +46,16 @@ export default async function SuperAdminUsersPage(
   const total = await prisma.user.count({ where: { isPatron: true } });
 
   return (
-    <div className="space-y-6 animate-fade-in relative">
+    <div className="space-y-6">
 
       <PageHeader
-        variant="hero"
-        eyebrow="Administration"
         title="Manage Users"
         description={`${total} patron${total !== 1 ? "s" : ""} registered`}
         actions={<AddPatronModal />}
-        className="relative z-10"
       />
 
       {/* Filters */}
-      <Card className="p-5 relative z-10">
+      <Card className="p-5">
         <form method="get" className="flex flex-col sm:flex-row gap-2 items-start sm:items-center flex-wrap">
           <Input
             name="q"
@@ -86,7 +83,7 @@ export default async function SuperAdminUsersPage(
         )}
       </Card>
 
-      <Card className="overflow-hidden relative z-10 p-0 gap-0">
+      <Card className="overflow-hidden p-0 gap-0">
         {patrons.length === 0 ? (
           <DataTableEmpty><p>No patrons found</p></DataTableEmpty>
         ) : (

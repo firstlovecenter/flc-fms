@@ -2,8 +2,6 @@
 
 import { useBookingContent } from "@/hooks/use-booking-content";
 
-import { Card } from "@/components/ui/card";
-
 type BookingFaqProps = {
   title?: string;
 };
@@ -15,16 +13,16 @@ export default function BookingFaq({
   const sectionTitle = title ?? content.bookingFaqTitle;
 
   return (
-    <Card className="p-5 gap-4">
-      <h2 className="text-lg font-semibold text-[var(--foreground)]">{sectionTitle}</h2>
-
-      <ol className="list-decimal pl-5 space-y-2 text-sm text-[var(--slate)] leading-relaxed">
-        {content.bookingFaq.map((item, index) => (
-          <li key={`${item.question}-${index}`}>
-            <strong>{item.question}</strong> {item.answer}
-          </li>
+    <section className="rounded-2xl border border-stone-200 bg-white px-6 py-2">
+      <h2 className="border-b border-stone-200 py-4 text-lg font-bold">{sectionTitle}</h2>
+      <dl className="divide-y divide-stone-200">
+        {content.bookingFaq.map((item) => (
+          <div key={item.question} className="py-4">
+            <dt className="font-semibold text-stone-900">{item.question}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-stone-600">{item.answer}</dd>
+          </div>
         ))}
-      </ol>
-    </Card>
+      </dl>
+    </section>
   );
 }

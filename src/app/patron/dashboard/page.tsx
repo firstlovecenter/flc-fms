@@ -39,10 +39,10 @@ export default async function PatronDashboardPage() {
 	const total = statusCounts.reduce((n, c) => n + c._count._all, 0);
 
 	return (
-		<div className="space-y-6 animate-fade-in">
+		<div className="space-y-6">
 			<PageHeader
-				eyebrow={greeting()}
-				title={`Welcome back, ${session.name.split(" ")[0]}`}
+				eyebrow="Patron portal"
+				title={`Welcome, ${session.name.split(" ")[0]}`}
 				description="Your facility bookings at First Love Center, and what's coming up next."
 				actions={
 					<Link href="/patron/book" className={cn(buttonVariants({ variant: "brand" }), "gap-2")}>
@@ -51,18 +51,17 @@ export default async function PatronDashboardPage() {
 				}
 			/>
 
-			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+			<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 				<StatCard
-					hero
 					label="Next booking"
 					value={nextBooking ? formatDateTime(nextBooking.startTime) : "None yet"}
 					icon={<CalendarDays size={16} />}
 					sub={nextBooking ? nextBooking.facility?.name ?? nextBooking.title : "Approved bookings show here"}
 					href={nextBooking ? `/patron/bookings/${nextBooking.id}` : "/patron/book"}
 				/>
-				<StatCard label="All bookings" value={total} color="neutral" href="/patron/bookings" icon={<CalendarDays size={16} />} sub="Everything you've booked" />
-				<StatCard label="Approved" value={countOf("APPROVED")} color="finance" href="/patron/bookings?status=APPROVED" icon={<CheckCircle2 size={16} />} sub="Confirmed by the office" />
-				<StatCard label="Pending" value={countOf("PENDING")} color="warning" href="/patron/bookings?status=PENDING" icon={<Clock size={16} />} sub="Waiting for approval" trend={countOf("PENDING") > 0 ? "down" : undefined} />
+				<StatCard label="All bookings" value={total} href="/patron/bookings" icon={<CalendarDays size={16} />} sub="Everything you've booked" />
+				<StatCard label="Approved" value={countOf("APPROVED")} href="/patron/bookings?status=APPROVED" icon={<CheckCircle2 size={16} />} sub="Confirmed by the office" />
+				<StatCard label="Pending" value={countOf("PENDING")} href="/patron/bookings?status=PENDING" icon={<Clock size={16} />} sub="Waiting for approval" attention={countOf("PENDING") > 0} />
 			</div>
 
 			<section>
@@ -119,13 +118,4 @@ export default async function PatronDashboardPage() {
 			</div>
 		</div>
 	);
-}
-
-function greeting() {
-	const hour = Number(
-		new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Africa/Accra" }).format(new Date()),
-	);
-	if (hour < 12) return "Good morning";
-	if (hour < 17) return "Good afternoon";
-	return "Good evening";
 }

@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
@@ -34,11 +35,12 @@ export default async function EditFacilityPage(props: { params: Promise<{ id: st
   }));
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="page-title">Edit Facility</h1>
-        <p className="text-sm page-subtitle">{facility.name}</p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: `/facilities/${facility.id}`, label: "Facility" }}
+        title="Edit facility"
+        description={facility.name}
+      />
       <FacilityForm
         facility={{ ...facility, acUsageFee: Number(facility.acUsageFee), pricing }}
         categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}

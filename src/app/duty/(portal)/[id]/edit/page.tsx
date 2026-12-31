@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { format } from "date-fns";
 import { notFound } from "next/navigation";
@@ -22,16 +23,12 @@ export default async function EditDutyAssignmentPage(
   const staff = await getActiveStaffForDuty();
 
   return (
-    <div className="space-y-6 animate-fade-in max-w-2xl">
-      <div>
-        <Link href={`/duty/${log.id}`} className="text-sm text-[var(--brand)] hover:underline">
-          ← Back to duty log
-        </Link>
-        <h1 className="text-2xl font-bold text-[var(--foreground)] mt-2">Edit assignment</h1>
-        <p className="text-[var(--muted-foreground)] text-sm mt-1">
-          Change the date or staff member for this duty.
-        </p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: `/duty/${log.id}`, label: "Duty log" }}
+        title="Edit assignment"
+        description="Change the date or staff member for this duty."
+      />
 
       <EditDutyAssignmentForm
         dutyLogId={log.id}

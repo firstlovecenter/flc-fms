@@ -50,7 +50,7 @@ export default async function PatronBookPage(props: { searchParams: Promise<{ fa
   }));
 
   return (
-    <div className="max-w-4xl space-y-5 animate-fade-in">
+    <div className="max-w-4xl space-y-5">
       <PageHeader
         back={{ href: "/patron/dashboard", label: "Home" }}
         title="Book a facility"

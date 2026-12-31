@@ -4,8 +4,8 @@
   "description": "First Love Center — Facility Management",
   "start_url": "/login",
   "display": "standalone",
-  "background_color": "#FAF8F3",
-  "theme_color": "#1e3a5f",
+  "background_color": "#fafaf9",
+  "theme_color": "#ffffff",
   "orientation": "portrait-primary",
   "icons": [
     { "src": "/icons/icon-72x72.png",   "sizes": "72x72",   "type": "image/png" },

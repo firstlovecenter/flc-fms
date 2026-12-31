@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { requirePerm } from "@/lib/auth/guards";
@@ -46,19 +47,12 @@ export default async function BulkSlotsPage() {
   ];
 
   return (
-    <div className="space-y-6 max-w-3xl">
-      <div className="flex items-center gap-4">
-        <Link href="/facilities" className="p-2 rounded-lg hover:bg-muted text-[var(--muted-foreground)]">
-          <ArrowLeft size={20} />
-        </Link>
-        <div>
-          <h1 className="page-title">Bulk Time Slots</h1>
-          <p className="page-subtitle mt-0.5">
-            Create time slots across multiple facilities at once, or copy an existing
-            facility&apos;s slot configuration to other venues.
-          </p>
-        </div>
-      </div>
+    <div className="page-narrow-lg space-y-6">
+      <PageHeader
+        back={{ href: "/facilities", label: "Facilities" }}
+        title="Bulk time slots"
+        description="Create time slots across several facilities at once, or copy one facility's slots to other venues."
+      />
 
       <BulkSlotClient facilities={facilityOptions} bookingCategories={bookingCategories} />
     </div>

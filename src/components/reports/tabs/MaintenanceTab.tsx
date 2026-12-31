@@ -34,7 +34,7 @@ export default function MaintenanceTab({ data, downloadUrl }: Props) {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { label: "Total Requests",       value: total,                             cls: "text-[var(--foreground)]" },
           { label: "Resolved in Period",   value: data.resolvedCount,               cls: "text-emerald-700" },

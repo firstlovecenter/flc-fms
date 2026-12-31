@@ -45,7 +45,7 @@ export default async function ReportsPage(
     ]);
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
 
       {/* Header */}
       <PageHeader

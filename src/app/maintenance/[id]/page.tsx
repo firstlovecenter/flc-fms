@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Building2, User, Clock, DollarSign, AlertTriangle, Receipt } from "lucide-react";
@@ -28,21 +29,18 @@ export default async function MaintenanceDetailPage(props: { params: Promise<{ i
   const isOpen    = ["OPEN", "IN_PROGRESS"].includes(req.status);
 
   return (
-    <div className="w-full max-w-3xl space-y-6">
-      {/* Back + title */}
-      <div className="flex items-start sm:items-center gap-3 flex-wrap">
-        <Link href="/maintenance" className="p-2 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] transition-colors">
-          <ArrowLeft size={20} />
-        </Link>
-        <div className="flex-1">
-          <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="page-title">{req.title}</h1>
+    <div className="page-narrow-lg space-y-6">
+      <PageHeader
+        back={{ href: "/maintenance", label: "Maintenance" }}
+        title={req.title}
+        badges={
+          <>
             <StatusBadge status={req.status} size="sm" />
             <StatusBadge status={req.priority} size="sm" />
-          </div>
-          <p className="text-sm text-[var(--muted-foreground)] mt-0.5">#{req.id.slice(-8).toUpperCase()}</p>
-        </div>
-      </div>
+          </>
+        }
+        meta={`#${req.id.slice(-8).toUpperCase()}`}
+      />
 
       {/* Description */}
       {req.description && (

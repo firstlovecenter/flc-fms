@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Shield, Key } from "lucide-react";
@@ -42,26 +43,19 @@ export default async function StaffDetailPage(props: Props) {
   });
 
   return (
-    <div className="max-w-3xl space-y-6">
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-3">
-        <Link
-          href="/staff"
-          aria-label="Back to staff"
-          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "text-[var(--muted-foreground)]")}
-        >
-          <ArrowLeft size={20} />
-        </Link>
-        <div className="flex-1">
-          <h1 className="text-xl font-bold text-[var(--foreground)]">{member.name}</h1>
-          <p className="text-sm text-[var(--muted-foreground)]">{ROLE_LABELS[member.role] ?? member.role}</p>
-        </div>
-        <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${
-          member.isActive ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-red-50 text-red-700 border-red-200"
-        }`}>
-          {member.isActive ? "Active" : "Inactive"}
-        </span>
-      </div>
+    <div className="page-narrow-lg space-y-6">
+      <PageHeader
+        back={{ href: "/staff", label: "Staff" }}
+        title={member.name}
+        badges={
+          <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+            member.isActive ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-red-200 bg-red-50 text-red-700"
+          }`}>
+            {member.isActive ? "Active" : "Inactive"}
+          </span>
+        }
+        description={ROLE_LABELS[member.role] ?? member.role}
+      />
 
       {/* Profile card */}
       <div className="bg-white rounded-xl border border-border shadow-sm p-6 grid sm:grid-cols-2 gap-4 text-sm">

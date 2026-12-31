@@ -26,7 +26,7 @@ export default function PageShell({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto w-full space-y-6 animate-fade-in", widths[width], className)}>
+    <div className={cn("mx-auto w-full space-y-6", widths[width], className)}>
       {children}
     </div>
   );

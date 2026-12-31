@@ -9,12 +9,11 @@ export default async function NewInventoryItemPage() {
   const categories = await getInventoryCategories();
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
+    <div className="page-narrow space-y-6">
       <PageHeader
-        variant="hero"
-        eyebrow="Inventory · Items"
-        title="Add Item"
-        description="Register a new inventory item — equipment, furniture, or other trackable assets."
+        back={{ href: "/inventory/items", label: "Inventory items" }}
+        title="Add item"
+        description="Register a new inventory item: equipment, furniture or anything else you keep track of."
       />
       <Card className="p-6">
         <InventoryItemForm categories={categories} />

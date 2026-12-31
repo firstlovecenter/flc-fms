@@ -104,7 +104,14 @@ export async function getCheckInQueue() {
       startTime: { lte: todayEnd },
       endTime: { gte: todayStart },
     },
-    include: {
+    // Only what the queue shows; prices are Decimals, which can't reach the browser.
+    select: {
+      id: true,
+      title: true,
+      startTime: true,
+      endTime: true,
+      checkInRequested: true,
+      checkInRequestedAt: true,
       facility: { select: { id: true, name: true } },
       patron: { select: { id: true, name: true, phone: true, email: true } },
       user: { select: { id: true, name: true, phone: true, email: true } },

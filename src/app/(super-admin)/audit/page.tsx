@@ -1,10 +1,10 @@
 import { requireRole } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
-import { cn, formatDateTime } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button-variants";
+import { formatDateTime } from "@/lib/utils";
 import { DataTable } from "@/components/layout/DataTable";
+import { ListPagination } from "@/components/layout/ListControls";
+import { roleLabel } from "@/components/staff-shell/nav";
 import PageHeader from "@/components/layout/PageHeader";
-import Link from "next/link";
 
 import { Card } from "@/components/ui/card";
 
@@ -28,33 +28,16 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
     prisma.auditLog.count({ where }),
   ]);
 
-  const pages = Math.ceil(total / take);
-
   return (
-    <div className="space-y-6 animate-fade-in relative">
+    <div className="space-y-6">
 
-      {/* Hero header */}
       <PageHeader
-        variant="hero"
-        eyebrow="System Auditing"
         title="Audit Logs"
-        description={`${total.toLocaleString()} total entries • Immutable record of all system actions`}
-        className="relative z-10"
+        description={`${total.toLocaleString()} entries. Nobody can change or remove them.`}
       />
 
-      {/* Count info */}
-      {logs.length > 0 && (
-        <Card className="p-5 relative z-10">
-          <p className="text-[0.85rem] text-[var(--muted-foreground)] font-semibold">
-            Showing <strong className="text-[var(--foreground)]">{(page - 1) * take + 1}</strong> to{" "}
-            <strong className="text-[var(--foreground)]">{Math.min(page * take, total)}</strong> of{" "}
-            <strong className="text-[var(--foreground)]">{total.toLocaleString()}</strong> entries
-          </p>
-        </Card>
-      )}
-
       {/* Table */}
-      <Card className="overflow-hidden relative z-10 p-0 gap-0">
+      <Card className="overflow-hidden p-0 gap-0">
         {logs.length === 0 ? (
           <div className="empty-state py-16">
             <p>No audit log entries.</p>
@@ -80,12 +63,12 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
                       </span>
                       {l.user?.role && (
                         <span className="text-[var(--muted-foreground)] ml-2 text-[0.75rem]">
-                          ({l.user.role})
+                          ({roleLabel(l.user.role)})
                         </span>
                       )}
                     </td>
                     <td>
-                      <span className="bg-[rgba(10,22,40,0.06)] px-2 py-0.5 rounded font-mono text-[var(--foreground)] text-[0.8rem]">
+                      <span className="bg-[var(--color-neutral-100)] px-2 py-0.5 rounded font-mono text-[var(--foreground)] text-[0.8rem]">
                         {l.action}
                       </span>
                     </td>
@@ -103,14 +86,7 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
         )}
       </Card>
 
-      {/* Pagination */}
-      {pages > 1 && (
-        <div className="flex justify-end items-center gap-2 text-[0.85rem] relative z-10">
-          {page > 1 && <Link href={`/audit?page=${page - 1}`} className={cn(buttonVariants({ variant: "outline" }))}>← Previous</Link>}
-          <span className="text-[var(--muted-foreground)] px-3">Page {page} of {pages}</span>
-          {page < pages && <Link href={`/audit?page=${page + 1}`} className={cn(buttonVariants({ variant: "outline" }))}>Next →</Link>}
-        </div>
-      )}
+      <ListPagination page={page} pageSize={take} total={total} hrefFor={(p) => `/audit?page=${p}`} />
     </div>
   );
 }

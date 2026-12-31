@@ -127,7 +127,7 @@ export default function FacilityAvailabilityCalendar({
   ];
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-4">
       {/* Calendar */}
       <div className="rounded-xl border bg-white p-6 shadow-sm">
         <h3 className="mb-4 flex items-center gap-2 font-sans text-base font-semibold">

@@ -77,7 +77,7 @@ export default async function StoreroomsPage() {
   const overdue = itemsOut.filter((o) => o.dueAt < now).length;
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Storerooms"
         description="Self-service collection and return of booked items. Bookers scan the QR code on the door; staff check every return."
@@ -88,15 +88,15 @@ export default async function StoreroomsPage() {
         ) : undefined}
       />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Returns to check" value={toCheck.length} color="brand" icon={<ClipboardCheck size={16} />} sub="Awaiting staff" />
-        <StatCard label="Open problems" value={issues.length} color="danger" icon={<AlertTriangle size={16} />} sub="Damaged or incomplete" />
-        <StatCard label="Items out" value={itemsOut.length} color="inventory" icon={<PackageOpen size={16} />} sub="Collected, not returned" />
-        <StatCard label="Overdue" value={overdue} color={overdue ? "danger" : "neutral"} icon={<Clock size={16} />} sub="Past return time" />
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Returns to check" value={toCheck.length} attention={toCheck.length > 0} icon={<ClipboardCheck size={16} />} sub="Awaiting staff" />
+        <StatCard label="Open problems" value={issues.length} attention={issues.length > 0} icon={<AlertTriangle size={16} />} sub="Damaged or incomplete" />
+        <StatCard label="Items out" value={itemsOut.length} icon={<PackageOpen size={16} />} sub="Collected, not returned" />
+        <StatCard label="Overdue" value={overdue} attention={overdue > 0} icon={<Clock size={16} />} sub="Past return time" />
       </div>
 
       {/* Returns awaiting staff check */}
-      <Section title="Returns to check" icon={<ClipboardCheck size={16} />} empty={toCheck.length === 0 ? "No returns waiting. 🎉" : undefined}>
+      <Section title="Returns to check" icon={<ClipboardCheck size={16} />} empty={toCheck.length === 0 ? "No returns waiting." : undefined}>
         <div className="grid gap-4 lg:grid-cols-2">
           {toCheck.map((h) => (
             <VerifyReturnCard

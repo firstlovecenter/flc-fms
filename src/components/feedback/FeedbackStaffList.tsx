@@ -1,11 +1,18 @@
-import Link from "next/link";
+import { MessageSquare } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import FeedbackCard from "@/components/feedback/FeedbackCard";
-import { cn } from "@/lib/utils";
+import { FilterPills } from "@/components/layout/ListControls";
+import { EmptyState } from "@/components/ui/empty";
 import PageHeader from "@/components/layout/PageHeader";
 import StatCard from "@/components/ui/StatCard";
 
-const STATUS_FILTERS = ["ALL", "OPEN", "IN_REVIEW", "RESOLVED", "CLOSED"] as const;
+const STATUS_FILTERS = [
+  { value: "ALL", label: "All" },
+  { value: "OPEN", label: "Open" },
+  { value: "IN_REVIEW", label: "In review" },
+  { value: "RESOLVED", label: "Resolved" },
+  { value: "CLOSED", label: "Closed" },
+].map((option) => ({ ...option, href: `/feedback?status=${option.value}` }));
 
 export default async function FeedbackStaffList({
   searchParams,
@@ -39,44 +46,28 @@ export default async function FeedbackStaffList({
   const activeStatus = searchParams.status ?? "ALL";
 
   return (
-    <div className="space-y-6 animate-fade-in relative">
+    <div className="space-y-6">
       <PageHeader
-        variant="hero"
-        eyebrow="Public Submissions"
-        title="Complaints & Feedback"
+        title="Complaints & feedback"
         description={`${items.length} submission${items.length !== 1 ? "s" : ""} to review`}
-        className="relative z-10"
       />
 
-      <div className="grid grid-cols-3 gap-4 relative z-10 stagger-children">
-        <StatCard label="Open" value={open} color="warning" />
-        <StatCard label="In Review" value={inReview} color="maintenance" />
-        <StatCard label="Resolved" value={resolved} color="success" />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <StatCard label="Open" value={open} attention={open > 0} />
+        <StatCard label="In review" value={inReview} />
+        <StatCard label="Resolved" value={resolved} />
       </div>
 
-      <div className="flex gap-2 flex-wrap relative z-10">
-        {STATUS_FILTERS.map((s) => (
-          <Link
-            key={s}
-            href={`/feedback?status=${s}`}
-            className={cn(
-              "inline-flex h-9 items-center rounded-lg border px-3 text-sm font-medium transition-colors",
-              activeStatus === s
-                ? "border-red-600 bg-red-50 text-red-700"
-                : "bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950",
-            )}
-          >
-            {s.replace("_", " ")}
-          </Link>
-        ))}
-      </div>
+      <FilterPills label="Status" options={STATUS_FILTERS} value={activeStatus} />
 
       {items.length === 0 ? (
-        <div className="empty-state rounded-xl border bg-white relative z-10">
-          <p>No feedback submissions found.</p>
-        </div>
+        <EmptyState
+          icon={<MessageSquare />}
+          title="No feedback here"
+          description="Messages from visitors and patrons will show in this list."
+        />
       ) : (
-        <div className="grid gap-3 relative z-10">
+        <div className="grid gap-3">
           {items.map((item, idx) => (
             <FeedbackCard key={item.id} item={item} canManage={canManage} index={idx} />
           ))}

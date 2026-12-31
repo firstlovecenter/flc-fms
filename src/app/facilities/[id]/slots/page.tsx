@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -57,19 +58,12 @@ export default async function FacilitySlotsPage(props: { params: Promise<{ id: s
   }));
 
   return (
-    <div className="space-y-6 max-w-3xl">
-      <div className="flex items-center gap-4">
-        <Link href={`/facilities/${params.id}`} className="p-2 rounded-lg hover:bg-muted text-[var(--muted-foreground)]">
-          <ArrowLeft size={20} />
-        </Link>
-        <div>
-          <h1 className="page-title">Time Slots — {facility.name}</h1>
-          <p className="page-subtitle mt-0.5">
-            Configure when this venue is available for bookings. You can set fixed slots (e.g. 8 AM – 10 AM)
-            or flexible windows that bookers can subdivide.
-          </p>
-        </div>
-      </div>
+    <div className="page-narrow-lg space-y-6">
+      <PageHeader
+        back={{ href: `/facilities/${params.id}`, label: "Facility" }}
+        title={`Time slots: ${facility.name}`}
+        description="Set when this venue can be booked: fixed slots such as 8 AM – 10 AM, or flexible windows that bookers can divide up."
+      />
 
       <TimeSlotManager facilityId={params.id} initialSlots={slots} bookingCategories={bookingCategories} />
     </div>

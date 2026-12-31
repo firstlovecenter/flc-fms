@@ -104,7 +104,7 @@ export default function PatronProfilePage() {
 
   if (loading) {
     return (
-      <div className="max-w-2xl space-y-5" aria-busy="true" aria-label="Loading profile">
+      <div className="page-narrow space-y-5" aria-busy="true" aria-label="Loading profile">
         <div className="h-9 w-48 animate-pulse rounded-full bg-muted" />
         {[0, 1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-xl bg-card" />)}
       </div>
@@ -112,7 +112,7 @@ export default function PatronProfilePage() {
   }
 
   return (
-    <div className="max-w-2xl space-y-5">
+    <div className="page-narrow space-y-5">
       <PageHeader
         title="Profile"
         description="Your name, contact details and password. The office uses your phone number to reach you about bookings."

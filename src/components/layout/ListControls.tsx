@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button-variants";
 
 /*
  * Controls that sit above and below a list, shared by server and client pages:
@@ -139,38 +140,31 @@ export function ListPagination({
   if (total <= pageSize && page <= 1) return null;
   const start = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const end = Math.min(page * pageSize, total);
-  const btn =
-    "inline-flex h-10 items-center rounded-lg border bg-background px-4 font-medium transition-colors hover:bg-muted/60";
-  const disabled = "pointer-events-none opacity-50";
+  const step = (target: number, label: string) =>
+    target >= 1 && target <= totalPages ? (
+      <Link href={hrefFor(target)} className={buttonVariants({ variant: "outline" })}>
+        {label}
+      </Link>
+    ) : (
+      <span aria-disabled="true" className={cn(buttonVariants({ variant: "outline" }), "pointer-events-none opacity-50")}>
+        {label}
+      </span>
+    );
+
   return (
-    <nav aria-label="Pagination" className={cn("flex flex-wrap items-center justify-between gap-3 text-sm", className)}>
-      <p className="text-muted-foreground">
-        Showing{" "}
-        <span className="font-medium tabular-nums text-foreground">
-          {start.toLocaleString()}–{end.toLocaleString()}
-        </span>{" "}
-        of <span className="font-medium tabular-nums text-foreground">{total.toLocaleString()}</span>
+    <nav
+      aria-label="Pagination"
+      className={cn("flex flex-wrap items-center justify-between gap-3 text-sm", className)}
+    >
+      <p className="tabular-nums text-neutral-500">
+        Showing {start.toLocaleString()}–{end.toLocaleString()} of {total.toLocaleString()}
       </p>
-      <div className="flex items-center gap-2">
-        <span className="hidden text-muted-foreground sm:inline">
+      <div className="flex items-center gap-3">
+        {step(page - 1, "Previous")}
+        <span className="tabular-nums text-neutral-600">
           Page {page} of {totalPages}
         </span>
-        <Link
-          href={hrefFor(page - 1)}
-          aria-disabled={page <= 1}
-          tabIndex={page <= 1 ? -1 : undefined}
-          className={cn(btn, page <= 1 && disabled)}
-        >
-          Previous
-        </Link>
-        <Link
-          href={hrefFor(page + 1)}
-          aria-disabled={page >= totalPages}
-          tabIndex={page >= totalPages ? -1 : undefined}
-          className={cn(btn, page >= totalPages && disabled)}
-        >
-          Next
-        </Link>
+        {step(page + 1, "Next")}
       </div>
     </nav>
   );

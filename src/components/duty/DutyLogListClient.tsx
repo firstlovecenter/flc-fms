@@ -8,7 +8,7 @@ import { useTransition } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteDutyLog } from "@/actions/duty.actions";
-import { formatDutyDate } from "@/lib/duty/format";
+import { DUTY_STATUS_LABELS, formatDutyDate } from "@/lib/duty/format";
 import type { SerializedDutyLog } from "./types";
 
 import { Card } from "@/components/ui/card";
@@ -51,7 +51,7 @@ export default function DutyLogListClient({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <form method="get" className="flex items-center gap-2">
-          <Label htmlFor="date" className="text-sm text-[var(--muted-foreground)]">
+          <Label htmlFor="date" className="shrink-0 text-sm text-[var(--muted-foreground)]">
             Date
           </Label>
           <Input
@@ -86,14 +86,14 @@ export default function DutyLogListClient({
         <Card className="overflow-hidden p-0 gap-0">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--accent)]">
-                <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Form</th>
+              <tr className="border-b bg-neutral-50">
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Form</th>
                 {canManage && (
-                  <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Assigned to</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Assigned to</th>
                 )}
-                <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Progress</th>
-                <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Status</th>
-                <th className="px-4 py-3 font-medium" />
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Progress</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500" />
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
@@ -101,28 +101,28 @@ export default function DutyLogListClient({
                 const done = log.items.filter((i) => i.isDone).length;
                 const total = log.items.length;
                 return (
-                  <tr key={log.id} className="hover:bg-[var(--accent)]/80">
-                    <td className="px-4 py-3 font-medium text-[var(--foreground)]">
+                  <tr key={log.id} className="transition-colors hover:bg-neutral-50">
+                    <td className="px-5 py-3 font-medium text-[var(--foreground)]">
                       <Link href={`/duty/${log.id}`} className="hover:text-[var(--brand)]">
                         {log.template.name}
                       </Link>
                     </td>
                     {canManage && (
-                      <td className="px-4 py-3">{log.assignedTo.name}</td>
+                      <td className="px-5 py-3">{log.assignedTo.name}</td>
                     )}
-                    <td className="px-4 py-3 text-[var(--muted-foreground)]">
+                    <td className="px-5 py-3 text-[var(--muted-foreground)]">
                       {done}/{total} tasks
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-3">
                       <span
                         className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
                           STATUS_STYLES[log.status] ?? ""
                         }`}
                       >
-                        {log.status.replace("_", " ")}
+                        {DUTY_STATUS_LABELS[log.status] ?? log.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-5 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/duty/${log.id}`}

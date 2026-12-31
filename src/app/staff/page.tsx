@@ -58,7 +58,7 @@ export default async function StaffPage() {
     canManage && m.id !== session.sub && (isSuperAdmin || (m.role !== "FACILITY_MANAGER" && m.role !== "SUPER_ADMIN"));
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Staff"
         description="Everyone who can sign in to the staff portal. Open a person's menu to edit their details, permissions or password."

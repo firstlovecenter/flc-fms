@@ -199,7 +199,6 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
         {/* ── Side ───────────────────────────────────────────── */}
         <aside className="space-y-5">
           <StatCard
-            hero
             label="Booking amount"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}

@@ -34,7 +34,7 @@ export default async function FacilitiesPage() {
   const inMaintenance = facilities.filter((f) => f.isActive && f.underMaintenance).length;
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Facilities"
         description="Halls, rooms and spaces on campus that can be booked. Open one to set its pricing, time slots and access code."
@@ -71,7 +71,7 @@ export default async function FacilitiesPage() {
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
           <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted/60">
+            <thead className="border-b bg-neutral-50">
               <tr>
                 <th data-mobile="title" className={TH}>Facility</th>
                 <th data-mobile="meta" className={cn(TH, "text-right")}>Capacity</th>

@@ -105,7 +105,7 @@ export default async function BookingsPage(
     });
 
     return (
-      <div className="space-y-5 animate-fade-in">
+      <div className="space-y-5">
         <BookingsHeader canManage={canManage} />
         <ListControls tab="ceremony" status={searchParams.status} counts={statusCounts} />
 
@@ -217,7 +217,7 @@ export default async function BookingsPage(
   }));
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <BookingsHeader canManage={canManage} />
       <ListControls tab="regular" status={searchParams.status} counts={statusCounts} />
 

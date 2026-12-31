@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/layout/PageHeader";
 import { useState, useEffect, useRef } from "react";
 import { User, KeyRound, Save, Eye, EyeOff, Camera, Loader2 } from "lucide-react";
 import Image from "next/image";
@@ -104,7 +105,7 @@ export default function StaffProfilePage() {
 
   return (
     <div className="max-w-lg space-y-8">
-      <h1 className="page-title">My Profile</h1>
+      <PageHeader title="My profile" description="Your photo, contact details and password." />
 
       {/* Profile picture */}
       <Card className="p-6">

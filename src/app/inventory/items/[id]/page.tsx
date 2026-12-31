@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -23,24 +24,22 @@ export default async function InventoryItemDetailPage(props: { params: Promise<{
   if (!item) notFound();
 
   return (
-    <div className="max-w-3xl space-y-5 animate-fade-in">
-      <div className="flex items-start justify-between gap-3 flex-wrap">
-        <div>
-          <Link href="/inventory/items" className="flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-1">
-            <ArrowLeft size={14} /> Back to Items
-          </Link>
-          <h1 className="page-title">{item.name}</h1>
-          <p className="page-subtitle mt-1">{item.category?.name ?? "Uncategorized"}</p>
-        </div>
-        {canManage && (
-          <div className="flex gap-2">
-            <Link href={`/inventory/items/${item.id}/edit`} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-              Edit
-            </Link>
-            <DeactivateItemButton id={item.id} name={item.name} redirectTo="/inventory/items" />
-          </div>
-        )}
-      </div>
+    <div className="page-narrow-lg space-y-5">
+      <PageHeader
+        back={{ href: "/inventory/items", label: "Inventory items" }}
+        title={item.name}
+        description={item.category?.name ?? "Uncategorized"}
+        actions={
+          canManage && (
+            <>
+              <Link href={`/inventory/items/${item.id}/edit`} className={cn(buttonVariants({ variant: "outline" }))}>
+                Edit
+              </Link>
+              <DeactivateItemButton id={item.id} name={item.name} redirectTo="/inventory/items" />
+            </>
+          )
+        }
+      />
       <Card className="p-5 gap-4">
         <div className="flex flex-wrap gap-2">
           <ItemStatusBadge status={item.status} />
@@ -114,21 +113,21 @@ export default async function InventoryItemDetailPage(props: { params: Promise<{
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-muted border-b border-border">
+              <thead className="border-b bg-neutral-50">
                 <tr>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Checked Out</th>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">By</th>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Purpose</th>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Returned</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Checked Out</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">By</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Purpose</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Returned</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {item.checkouts.map((c) => (
                   <tr key={c.id}>
-                    <td className="px-4 py-2.5 text-xs text-[var(--muted-foreground)]">{fmt(c.checkedOutAt)}</td>
-                    <td className="px-4 py-2.5 text-xs">{c.checkedOutBy.name}</td>
-                    <td className="px-4 py-2.5 text-xs">{c.purpose}</td>
-                    <td className="px-4 py-2.5 text-xs text-[var(--muted-foreground)]">{c.returnedAt ? fmt(c.returnedAt) : "—"}</td>
+                    <td className="px-5 py-3 text-xs text-[var(--muted-foreground)]">{fmt(c.checkedOutAt)}</td>
+                    <td className="px-5 py-3 text-xs">{c.checkedOutBy.name}</td>
+                    <td className="px-5 py-3 text-xs">{c.purpose}</td>
+                    <td className="px-5 py-3 text-xs text-[var(--muted-foreground)]">{c.returnedAt ? fmt(c.returnedAt) : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -145,21 +144,21 @@ export default async function InventoryItemDetailPage(props: { params: Promise<{
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-muted border-b border-border">
+              <thead className="border-b bg-neutral-50">
                 <tr>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Title</th>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Priority</th>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Status</th>
-                  <th className="px-4 py-2.5 text-left text-xs text-[var(--muted-foreground)] font-medium">Requested</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Title</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Priority</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Requested</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {item.maintenanceLogs.map((m) => (
                   <tr key={m.id}>
-                    <td className="px-4 py-2.5 text-xs">{m.title}</td>
-                    <td className="px-4 py-2.5 text-xs">{m.priority}</td>
-                    <td className="px-4 py-2.5 text-xs">{m.status}</td>
-                    <td className="px-4 py-2.5 text-xs text-[var(--muted-foreground)]">{fmt(m.createdAt)}</td>
+                    <td className="px-5 py-3 text-xs">{m.title}</td>
+                    <td className="px-5 py-3 text-xs">{m.priority}</td>
+                    <td className="px-5 py-3 text-xs">{m.status}</td>
+                    <td className="px-5 py-3 text-xs text-[var(--muted-foreground)]">{fmt(m.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>

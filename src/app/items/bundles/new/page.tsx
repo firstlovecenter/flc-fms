@@ -10,11 +10,10 @@ export default async function NewBundlePage() {
   const items = await getBookableItems();
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
+    <div className="page-narrow space-y-6">
       <PageHeader
-        variant="hero"
-        eyebrow="Catalog Management"
-        title="Create Package / Bouquet"
+        back={{ href: "/items", label: "Items & packages" }}
+        title="Create package"
         description="Combine multiple items into a single curated package with a flat rate price."
       />
       <Card className="p-6">

@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { requirePerm } from "@/lib/auth/guards";
@@ -10,11 +11,12 @@ export default async function NewExpensePage() {
   const blocking = await getBlockingReceiptExpense(session.sub);
 
   return (
-    <div className="w-full max-w-2xl space-y-6">
-      <div>
-        <h1 className="page-title">Submit Expense Request</h1>
-        <p className="text-sm page-subtitle">Facility Managers can approve your request.</p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/transactions?tab=expenses", label: "Transactions" }}
+        title="Submit expense request"
+        description="Facility managers can approve your request."
+      />
 
       {blocking ? (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex gap-3">

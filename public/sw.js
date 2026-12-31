@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const STATIC_CACHE  = `cfms-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `cfms-runtime-${CACHE_VERSION}`;
 const DATA_CACHE    = `cfms-data-${CACHE_VERSION}`;
@@ -14,7 +14,6 @@ const PRECACHE_URLS = [
   "/login",
   "/forgot-password",
   "/change-password",
-  "/patron/login",
   "/patron/register",
   // Public catalog
   "/",

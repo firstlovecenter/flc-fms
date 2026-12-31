@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
+import { logout } from "@/actions/auth.actions";
+import StaffMobileHeader from "@/components/staff-shell/StaffMobileHeader";
 import StaffSidebar from "@/components/staff-shell/StaffSidebar";
-import MobileBottomNav from "@/components/staff-shell/MobileBottomNav";
-import Topbar from "@/components/ui/Topbar";
-import CommandSearch from "@/components/ui/CommandSearch";
 import OfflineQueueBanner from "@/components/layout/OfflineQueueBanner";
 import ImpersonationBanner from "@/components/ImpersonationBanner";
 import BodyScope from "@/components/layout/BodyScope";
@@ -20,7 +21,6 @@ export default function StaffShell({
   children,
   name,
   role,
-  profilePicture,
   canUsePatronContext,
   permissions,
   impersonatedBy,
@@ -28,7 +28,6 @@ export default function StaffShell({
   children: React.ReactNode;
   name: string;
   role: string;
-  profilePicture?: string;
   canUsePatronContext?: boolean;
   permissions?: PermissionSet;
   impersonatedBy?: ImpersonatedBy;
@@ -36,69 +35,53 @@ export default function StaffShell({
   // Tables become labelled cards on phones (see "Phone tables" in globals.css).
   useStackedTables(".staff-main");
 
-  // Phones and tablets navigate with the bottom bar's launcher sheet; the
-  // header's menu button opens the same sheet.
-  const [launcherOpen, setLauncherOpen] = useState(false);
-  const openLauncher = useCallback(() => setLauncherOpen(true), []);
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const sidebarSearch = useRef<HTMLInputElement>(null);
+  const menuSearch = useRef<HTMLInputElement>(null);
 
-  const [searchOpen, setSearchOpen] = useState(false);
-  const openSearch = useCallback(() => setSearchOpen(true), []);
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const handleLogout = useCallback(async () => {
+    await logout();
+    router.push("/login");
+  }, [router]);
 
-  const [collapsed, setCollapsed] = useState(false);
+  // Ctrl K (⌘K on a Mac) goes to the menu's search box.
   useEffect(() => {
-    setCollapsed(localStorage.getItem("sidebar-collapsed") === "1");
-  }, []);
-  const toggleCollapse = useCallback(() => {
-    setCollapsed((c) => {
-      const next = !c;
-      localStorage.setItem("sidebar-collapsed", next ? "1" : "0");
-      return next;
-    });
-  }, []);
-
-  // ⌘K / Ctrl+K opens search
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen(true);
+    function onKeyDown(event: KeyboardEvent) {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      event.preventDefault();
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        sidebarSearch.current?.focus();
+        return;
       }
+      flushSync(() => setMenuOpen(true));
+      menuSearch.current?.focus();
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const menu = { role, permissions, canUsePatronContext, onLogout: handleLogout };
+
   return (
-    <div className="surface-cool flex h-[100dvh] overflow-hidden bg-secondary">
+    <div className="surface-cool flex h-[100dvh] overflow-hidden bg-secondary print:h-auto print:overflow-visible">
       <BodyScope className="surface-cool" />
-      <StaffSidebar role={role} name={name} profilePicture={profilePicture} permissions={permissions} canUsePatronContext={canUsePatronContext} collapsed={collapsed} onToggleCollapse={toggleCollapse} onSearch={openSearch} />
-      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
+      <StaffSidebar {...menu} searchRef={sidebarSearch} />
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden print:overflow-visible">
         {impersonatedBy && (
-          <ImpersonationBanner
-            adminName={impersonatedBy.name}
-            targetName={name}
-            targetRole={role}
-          />
+          <ImpersonationBanner adminName={impersonatedBy.name} targetName={name} targetRole={role} />
         )}
         <OfflineQueueBanner />
-        <main className="staff-main flex-1 overflow-y-auto">
-          <Topbar name={name} role={role} profilePicture={profilePicture} permissions={permissions} onMenuToggle={openLauncher} onSearch={openSearch} />
-          <div className="staff-content mx-auto w-full max-w-screen-2xl">
-            {children}
-          </div>
+        <StaffMobileHeader
+          {...menu}
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
+          searchRef={menuSearch}
+        />
+        <main className="staff-main flex-1 overflow-y-auto print:overflow-visible">
+          <div className="page-content">{children}</div>
         </main>
       </div>
-      <MobileBottomNav
-        role={role}
-        name={name}
-        permissions={permissions}
-        canUsePatronContext={canUsePatronContext}
-        launcherOpen={launcherOpen}
-        onLauncherChange={setLauncherOpen}
-        onSearch={openSearch}
-      />
-      {searchOpen && <CommandSearch onClose={closeSearch} role={role} permissions={permissions} />}
     </div>
   );
 }

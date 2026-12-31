@@ -131,9 +131,9 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)]">
-                  <th className="px-2 py-2 text-left text-xs text-[var(--muted-foreground)] font-medium">Venue</th>
-                  <th className="px-2 py-2 text-right text-xs text-[var(--muted-foreground)] font-medium">Codes</th>
-                  <th className="px-2 py-2 text-right text-xs text-[var(--muted-foreground)] font-medium">Amount Paid</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Venue</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Codes</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Amount Paid</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

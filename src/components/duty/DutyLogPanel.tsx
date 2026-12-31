@@ -10,7 +10,7 @@ import {
   signDutyAsAssignee,
   signDutyAsSupervisor,
 } from "@/actions/duty.actions";
-import { formatDutyDate, formatDutyTime } from "@/lib/duty/format";
+import { DUTY_STATUS_LABELS, formatDutyDate, formatDutyTime } from "@/lib/duty/format";
 import type { SerializedDutyLog } from "./types";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
@@ -22,12 +22,6 @@ type DutyLogPanelProps = {
   currentUserId?: string;
   canManage?: boolean;
   compact?: boolean;
-};
-
-const STATUS_LABELS: Record<string, string> = {
-  ACTIVE: "In progress",
-  COMPLETED: "All tasks done",
-  SIGNED_OFF: "Signed off",
 };
 
 export default function DutyLogPanel({
@@ -102,26 +96,19 @@ export default function DutyLogPanel({
   return (
     <Card
       className={cn(
-        "rounded-xl overflow-hidden shadow-sm",
+        "gap-0 overflow-hidden rounded-xl p-0 shadow-sm",
         compact && "text-sm",
       )}
     >
-      <header
-        className="px-4 py-3"
-        style={{
-          background: "var(--foreground)",
-          color: "var(--card)",
-        }}
-      >
-        <h2 className={cn("font-bold", compact ? "text-base" : "text-lg")}>
-          {log.template.name}
-        </h2>
-        <p className="text-sm mt-0.5 opacity-80">
+      <header className="border-b px-5 py-3">
+        {/* The duty's own page already carries the form's name. */}
+        {compact && <h2 className="font-semibold">{log.template.name}</h2>}
+        <p className={cn("text-sm", compact ? "text-neutral-500" : "font-semibold")}>
           {formatDutyDate(new Date(log.date))}
         </p>
       </header>
 
-      <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--accent)]">
+      <div className="border-b bg-neutral-50 px-5 py-3">
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <p>
             <span className="text-[var(--muted-foreground)]">{assigneeLabel}:</span>{" "}
@@ -130,7 +117,7 @@ export default function DutyLogPanel({
           <p>
             <span className="text-[var(--muted-foreground)]">Status:</span>{" "}
             <strong className="text-[var(--foreground)]">
-              {STATUS_LABELS[log.status] ?? log.status}
+              {DUTY_STATUS_LABELS[log.status] ?? log.status}
             </strong>
           </p>
         </div>
@@ -139,7 +126,7 @@ export default function DutyLogPanel({
       {isChecklist ? (
         <ul className="divide-y divide-[var(--border)]">
           {log.items.map((item) => (
-            <li key={item.id} className="flex items-start gap-3 px-4 py-3">
+            <li key={item.id} className="flex items-start gap-3 px-5 py-3">
               {canEditItems ? (
                 <button
                   type="button"
@@ -190,17 +177,17 @@ export default function DutyLogPanel({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--accent)]">
-                <th className="text-left px-4 py-2 text-[var(--muted-foreground)] w-28 font-medium">
+              <tr className="border-b bg-neutral-50">
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 w-28">
                   Time
                 </th>
-                <th className="text-left px-4 py-2 text-[var(--muted-foreground)] font-medium">
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">
                   Task
                 </th>
-                <th className="text-center px-2 py-2 text-[var(--muted-foreground)] w-16 font-medium">
+                <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-center w-16">
                   Done
                 </th>
-                <th className="text-left px-4 py-2 text-[var(--muted-foreground)] w-36 font-medium">
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 w-36">
                   Signature
                 </th>
               </tr>
@@ -208,13 +195,13 @@ export default function DutyLogPanel({
             <tbody className="divide-y divide-[var(--border)]">
               {log.items.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-2.5 text-[var(--muted-foreground)] whitespace-nowrap">
+                  <td className="px-5 py-3 text-[var(--muted-foreground)] whitespace-nowrap">
                     {formatDutyTime(item.timeType, item.scheduledTime)}
                   </td>
-                  <td className="px-4 py-2.5 text-[var(--foreground)]">
+                  <td className="px-5 py-3 text-[var(--foreground)]">
                     {item.description}
                   </td>
-                  <td className="px-2 py-2.5 text-center">
+                  <td className="px-2 py-3 text-center">
                     {canEditItems ? (
                       <button
                         type="button"
@@ -242,7 +229,7 @@ export default function DutyLogPanel({
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
+                  <td className="px-5 py-3 text-xs text-[var(--muted-foreground)]">
                     {item.isDone && item.signedBy ? (
                       <>
                         <span className="font-medium text-[var(--foreground)]">
@@ -265,7 +252,7 @@ export default function DutyLogPanel({
         </div>
       )}
 
-      <footer className="px-4 py-3 border-t border-[var(--border)] bg-[var(--accent)] space-y-3">
+      <footer className="space-y-3 border-t bg-neutral-50 px-5 py-3">
         {isChecklist && (
           <div className="grid sm:grid-cols-2 gap-4 text-sm">
             <div>

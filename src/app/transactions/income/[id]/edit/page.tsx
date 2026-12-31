@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
@@ -30,8 +31,8 @@ export default async function EditIncomePage(props: { params: Promise<{ id: stri
 
   if (isTransactionLocked(income.createdAt)) {
     return (
-      <div className="w-full max-w-2xl space-y-4">
-        <h1 className="page-title">Edit Income</h1>
+      <div className="page-narrow space-y-6">
+        <PageHeader back={{ href: "/transactions?tab=income", label: "Transactions" }} title="Edit income" />
         <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
           This transaction is locked because it is older than one week.
         </p>
@@ -40,11 +41,12 @@ export default async function EditIncomePage(props: { params: Promise<{ id: stri
   }
 
   return (
-    <div className="w-full max-w-2xl space-y-6">
-      <div>
-        <h1 className="page-title">Edit Income</h1>
-        <p className="text-sm page-subtitle">Update the selected income record.</p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/transactions?tab=income", label: "Transactions" }}
+        title="Edit income"
+        description="Update the selected income record."
+      />
       <IncomeEditForm
         income={{
           ...income,
