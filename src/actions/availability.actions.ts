@@ -99,14 +99,14 @@ export async function getFacilityAvailability(
     const allowMonday = options?.allowMonday ?? false;
     const leadTimeHours = options?.leadTimeHours ?? DEFAULT_LEAD_TIME_HOURS;
 
-    // Mondays are office off-days (Sabbath) — no availability
+    // Mondays are office off-days — no availability
     if (dayOfWeek === 1 && !allowMonday) {
       return {
         success: true,
         slots: [],
         maintenanceWindow: null,
         emergencyMaintenance: false,
-        message: "The office is closed on Mondays (Sabbath day). No bookings available.",
+        message: "The office is closed on Mondays. No bookings available.",
       };
     }
 
@@ -317,7 +317,7 @@ export async function getCeremonyAvailability(
     const leadTimeHours = options?.leadTimeHours ?? DEFAULT_LEAD_TIME_HOURS;
 
     if (dayOfWeek === 1 && !allowMonday) {
-      return { success: true, slots: [], message: "The office is closed on Mondays (Sabbath day)." };
+      return { success: true, slots: [], message: "The office is closed on Mondays." };
     }
 
     if (!(await isCeremonyDay(prisma, date))) {
@@ -704,7 +704,7 @@ export async function getBookableFacilitiesByCategoryDate(
       return {
         success: true,
         facilities: [],
-        message: "The office is closed on Mondays (Sabbath day).",
+        message: "The office is closed on Mondays.",
       };
     }
 

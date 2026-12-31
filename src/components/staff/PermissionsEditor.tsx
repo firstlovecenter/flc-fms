@@ -60,7 +60,7 @@ export default function PermissionsEditor({ staffId, staffName, currentPermissio
       <Card className="p-4 gap-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2 text-sm text-[var(--slate)]">
-            <Shield size={16} className="text-[var(--gold)]" />
+            <Shield size={16} className="text-[var(--brand)]" />
             <span>
               <strong>{enabledCount}</strong> of <strong>{totalCount}</strong> permissions enabled for{" "}
               <strong>{staffName}</strong>
@@ -68,7 +68,7 @@ export default function PermissionsEditor({ staffId, staffName, currentPermissio
           </div>
         </div>
         <div>
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
             Apply a preset
           </p>
           <div className="flex flex-wrap gap-2">
@@ -78,32 +78,32 @@ export default function PermissionsEditor({ staffId, staffName, currentPermissio
                 type="button"
                 onClick={() => applyPreset(preset.value)}
                 title={preset.description}
-                className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--slate)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--slate)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
               >
                 {preset.label}
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-[var(--muted)]">
+          <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
             Presets fill the toggles below as a starting point — fine-tune any individual permission afterwards.
           </p>
         </div>
       </Card>
 
       {error && (
-        <div className="rounded-lg border border-danger/25 bg-danger/10 p-3 text-sm text-danger">{error}</div>
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>
       )}
 
       {/* Permission groups */}
       {PERMISSION_GROUPS.map((group) => (
         <Card key={group.title} className="p-5">
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{group.title}</h3>
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{group.title}</h3>
           <div className="space-y-3">
             {group.permissions.map(({ key, label, description }) => (
               <label key={key} className="group flex cursor-pointer items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-medium text-[var(--navy)] group-hover:text-[var(--gold)]">{label}</p>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">{description}</p>
+                  <p className="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--brand)]">{label}</p>
+                  <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">{description}</p>
                 </div>
                 <button
                   type="button"
@@ -111,7 +111,7 @@ export default function PermissionsEditor({ staffId, staffName, currentPermissio
                   aria-checked={perms[key]}
                   onClick={() => toggle(key)}
                   className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                    perms[key] ? "bg-[var(--gold)]" : "bg-[var(--border-dark)]"
+                    perms[key] ? "bg-[var(--brand)]" : "bg-[var(--border-dark)]"
                   }`}
                 >
                   <span
@@ -131,7 +131,7 @@ export default function PermissionsEditor({ staffId, staffName, currentPermissio
           <Save size={16} />
           {saving ? "Saving…" : saved ? "✓ Saved" : "Save Permissions"}
         </Button>
-        {saved && <p className="text-sm text-success font-medium">Changes saved.</p>}
+        {saved && <p className="text-sm text-emerald-700 font-medium">Changes saved.</p>}
       </div>
     </div>
   );

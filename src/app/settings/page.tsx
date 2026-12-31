@@ -8,11 +8,10 @@ export default async function SettingsPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="max-w-2xl space-y-5">
+    <div className="page-narrow space-y-5">
       <PageHeader
         title="Site settings"
         description="The office contact details shown to visitors on the public site and in notifications."
-        className="mb-0"
       />
       <SiteSettingsClient initialSettings={settings} canEdit />
     </div>

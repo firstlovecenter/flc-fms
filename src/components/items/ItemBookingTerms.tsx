@@ -17,8 +17,8 @@ export default function ItemBookingTerms({
     <Card className="p-4">
       <details open={false}>
         <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-        <span className="text-sm font-semibold text-[var(--navy)]">{sectionTitle}</span>
-        <span className="text-xs text-[var(--muted)]">Click to expand</span>
+        <span className="text-sm font-semibold text-[var(--foreground)]">{sectionTitle}</span>
+        <span className="text-xs text-[var(--muted-foreground)]">Click to expand</span>
       </summary>
 
       <div className="mt-4 space-y-3 text-sm text-[var(--slate)] leading-relaxed">

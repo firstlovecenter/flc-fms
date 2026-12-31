@@ -36,14 +36,14 @@ export default function MaintenanceRequestCard({ request: r, canManage }: Mainte
   return (
     <tr className="border-t border-border/60 transition-colors hover:bg-muted/40">
       <td className={cn(TD, "min-w-[15rem]")}>
-        <Link href={`/maintenance/${r.id}`} className="font-medium text-[var(--navy)] hover:underline">{r.title}</Link>
-        {r.description && <span className="mt-0.5 line-clamp-1 block text-xs text-[var(--muted)]">{r.description}</span>}
+        <Link href={`/maintenance/${r.id}`} className="font-medium text-[var(--foreground)] hover:underline">{r.title}</Link>
+        {r.description && <span className="mt-0.5 line-clamp-1 block text-xs text-[var(--muted-foreground)]">{r.description}</span>}
       </td>
       <td className={cn(TD, "text-[var(--slate)]")}>{r.facility?.name ?? "—"}</td>
       <td className={cn(TD, "sm:max-lg:hidden")}><StatusBadge status={r.priority} size="xs" /></td>
       <td className={cn(TD, "text-[var(--slate)]")}>
         <span className="block whitespace-nowrap">{formatDate(r.createdAt)}</span>
-        <span className="block text-xs text-[var(--muted)]">
+        <span className="block text-xs text-[var(--muted-foreground)]">
           {r.assignedTo ? `Assigned to ${r.assignedTo.name}` : `By ${r.requestedBy.name}`}
         </span>
       </td>
@@ -51,7 +51,7 @@ export default function MaintenanceRequestCard({ request: r, canManage }: Mainte
         {cost != null ? (
           <>
             {formatCurrency(cost)}
-            <span className="block text-xs text-[var(--muted)]">{r.actualCost != null ? "Actual" : "Estimate"}</span>
+            <span className="block text-xs text-[var(--muted-foreground)]">{r.actualCost != null ? "Actual" : "Estimate"}</span>
           </>
         ) : "—"}
       </td>
@@ -62,7 +62,7 @@ export default function MaintenanceRequestCard({ request: r, canManage }: Mainte
           <Link
             href={`/maintenance/${r.id}`}
             aria-label={`Open ${r.title}`}
-            className="flex size-8 items-center justify-center rounded-full text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+            className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
           >
             <ChevronRight size={16} />
           </Link>

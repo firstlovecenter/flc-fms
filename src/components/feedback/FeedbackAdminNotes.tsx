@@ -36,7 +36,7 @@ export default function FeedbackAdminNotes({
     return initialNotes ? (
       <p className="text-sm text-[var(--slate)] whitespace-pre-wrap leading-relaxed">{initialNotes}</p>
     ) : (
-      <p className="text-sm text-[var(--muted)]">No internal notes yet.</p>
+      <p className="text-sm text-[var(--muted-foreground)]">No internal notes yet.</p>
     );
   }
 
@@ -56,7 +56,7 @@ export default function FeedbackAdminNotes({
         <Button type="button" size="sm" onClick={handleSave} disabled={loading}>
           {loading ? "Saving…" : "Save notes"}
         </Button>
-        {saved && <span className="text-xs text-success font-medium">Saved</span>}
+        {saved && <span className="text-xs text-emerald-700 font-medium">Saved</span>}
       </div>
     </div>
   );

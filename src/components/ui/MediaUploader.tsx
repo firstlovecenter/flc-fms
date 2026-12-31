@@ -83,7 +83,7 @@ export default function MediaUploader({
               className="relative w-20 h-20 rounded-xl overflow-hidden border-2"
               style={{
                 borderColor:
-                  showMain && i === 0 ? "var(--gold)" : "var(--border)",
+                  showMain && i === 0 ? "var(--brand)" : "var(--border)",
               }}
             >
               <Image
@@ -129,7 +129,7 @@ export default function MediaUploader({
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="flex items-center gap-2 text-sm px-3 py-2 rounded-lg border border-dashed border-[var(--border)] text-[var(--muted)] hover:border-[var(--navy)] hover:text-[var(--navy)] transition-colors disabled:opacity-50"
+          className="flex items-center gap-2 text-sm px-3 py-2 rounded-lg border border-dashed border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)] transition-colors disabled:opacity-50"
         >
           {uploading ? (
             <Loader2 size={14} className="animate-spin" />

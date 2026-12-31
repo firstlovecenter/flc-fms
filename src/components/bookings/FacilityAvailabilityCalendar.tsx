@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { DayPicker } from "react-day-picker";
 import { format, addDays, startOfDay } from "date-fns";
 import { getFacilityAvailability, getFacilityPricing } from "@/actions/availability.actions";
-import { formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency } from "@/lib/utils";
 import { MAX_BOOKING_ADVANCE_DAYS } from "@/lib/booking-window";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -122,33 +122,19 @@ export default function FacilityAvailabilityCalendar({
   const disabledDays = [
     { before: addDays(new Date(), 1) }, // Can't book today or past
     { after: addDays(new Date(), MAX_BOOKING_ADVANCE_DAYS) },
-    { dayOfWeek: [1] }, // Mondays are off-days (Sabbath)
+    { dayOfWeek: [1] }, // Mondays are off-days
     (date: Date) => !availableDays.includes(date.getDay()),
   ];
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-4">
       {/* Calendar */}
-      <div style={{
-        background: "rgba(255, 255, 255, 0.12)",
-        backdropFilter: "blur(12px)",
-        border: "1px solid rgba(200, 163, 90, 0.2)",
-        borderRadius: "var(--r-md)",
-        padding: "24px",
-      }}>
-        <h3 style={{
-          fontSize: "0.95rem",
-          fontWeight: 600,
-          color: "var(--navy)",
-          marginBottom: "16px",
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-        }}>
-          📅 Select a Date
+      <div className="rounded-xl border bg-white p-6 shadow-sm">
+        <h3 className="mb-4 flex items-center gap-2 font-sans text-base font-semibold">
+          Select a Date
         </h3>
         {!category && (
-          <p style={{ fontSize: "0.8rem", color: "var(--muted)", marginBottom: "10px" }}>
+          <p style={{ fontSize: "0.8rem", color: "var(--muted-foreground)", marginBottom: "10px" }}>
             Select an event category first.
           </p>
         )}
@@ -160,8 +146,8 @@ export default function FacilityAvailabilityCalendar({
             disabled={[() => !category, ...disabledDays]}
             className="border rounded-lg p-2"
             modifiersClassNames={{
-              selected: "bg-gold text-[#fff]",
-              today: "border-2 border-gold",
+              selected: "bg-brand text-[#fff]",
+              today: "border-2 border-brand",
             }}
             fromDate={addDays(new Date(), 1)}
             toDate={addDays(new Date(), 90)}
@@ -171,24 +157,9 @@ export default function FacilityAvailabilityCalendar({
 
       {/* Time Slots */}
       {selectedDate && (
-        <div style={{
-          background: "rgba(255, 255, 255, 0.12)",
-          backdropFilter: "blur(12px)",
-          border: "1px solid rgba(200, 163, 90, 0.2)",
-          borderRadius: "var(--r-md)",
-          padding: "24px",
-          animation: "slide-in-up 0.4s ease-out",
-        }}>
-          <h3 style={{
-            fontSize: "0.95rem",
-            fontWeight: 600,
-            color: "var(--navy)",
-            marginBottom: "16px",
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-          }}>
-            ⏰ Available Times - {format(selectedDate, "MMMM d, yyyy")}
+        <div className="rounded-xl border bg-white p-6 shadow-sm">
+          <h3 className="mb-4 flex items-center gap-2 font-sans text-base font-semibold">
+            Available Times - {format(selectedDate, "MMMM d, yyyy")}
           </h3>
 
           {loading ? (
@@ -206,55 +177,24 @@ export default function FacilityAvailabilityCalendar({
                   key={slot.id}
                   onClick={() => handleSlotSelect(slot)}
                   disabled={!slot.isAvailable}
-                  style={{
-                    textAlign: "left",
-                    padding: "16px",
-                    borderRadius: "var(--r-sm)",
-                    border: selectedSlot?.id === slot.id 
-                      ? "2px solid var(--gold)" 
-                      : slot.isAvailable 
-                      ? "1.5px solid rgba(200, 163, 90, 0.15)"
-                      : "1.5px solid rgba(200, 163, 90, 0.08)",
-                    background: selectedSlot?.id === slot.id
-                      ? "rgba(200, 163, 90, 0.15)"
-                      : slot.isAvailable
-                      ? "rgba(255, 255, 255, 0.08)"
-                      : "rgba(255, 255, 255, 0.04)",
-                    color: slot.isAvailable ? "var(--navy)" : "var(--muted)",
-                    cursor: slot.isAvailable ? "pointer" : "not-allowed",
-                    opacity: slot.isAvailable ? 1 : 0.6,
-                    transition: "all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)",
-                    transform: selectedSlot?.id === slot.id ? "translateY(-2px)" : "translateY(0)",
-                    boxShadow: selectedSlot?.id === slot.id 
-                      ? "0 4px 12px rgba(200, 163, 90, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
-                      : slot.isAvailable
-                      ? "0 2px 8px rgba(10, 22, 40, 0.08)"
-                      : "none",
-                    animation: `fade-in 0.3s ease-out ${idx * 0.05}s backwards`,
-                  }}
-                  onMouseEnter={(e) => {
-                    if (slot.isAvailable && selectedSlot?.id !== slot.id) {
-                      (e.currentTarget as HTMLElement).style.background = "rgba(255, 255, 255, 0.12)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 12px rgba(200, 163, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1)";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (selectedSlot?.id !== slot.id) {
-                      (e.currentTarget as HTMLElement).style.background = slot.isAvailable ? "rgba(255, 255, 255, 0.08)" : "rgba(255, 255, 255, 0.04)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = slot.isAvailable ? "0 2px 8px rgba(10, 22, 40, 0.08)" : "none";
-                    }
-                  }}
+                  aria-pressed={selectedSlot?.id === slot.id}
+                  className={cn(
+                    "rounded-lg border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+                    selectedSlot?.id === slot.id
+                      ? "border-red-600 bg-red-50"
+                      : "bg-white enabled:hover:border-red-200 enabled:hover:bg-neutral-50"
+                  )}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px" }}>
                     <div>
-                      <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--navy)" }}>{slot.label}</div>
+                      <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--foreground)" }}>{slot.label}</div>
                       <div style={{ fontSize: "0.85rem", color: "var(--slate)", marginTop: "4px" }}>
                         {slot.startTime} - {slot.endTime}
                       </div>
                       <div style={{ display: "flex", gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
                         {slot.isFree ? (
                           <span
-                            className="bg-success/15 text-success border border-success/30"
+                            className="bg-emerald-50 text-emerald-700 border border-emerald-200"
                             style={{
                             display: "inline-block",
                             padding: "4px 10px",
@@ -265,24 +205,24 @@ export default function FacilityAvailabilityCalendar({
                             ✓ FREE
                           </span>
                         ) : (
-                          <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--gold)" }}>
-                            ⚡ {formatCurrency(slot.effectivePricePerHour)}
+                          <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--brand)" }}>
+                            {formatCurrency(slot.effectivePricePerHour)}
                           </span>
                         )}
                         {slot.isFlexible && (
-                          <span style={{ fontSize: "0.75rem", color: "var(--gold)", fontWeight: 500 }}>
-                            🎯 Flexible
+                          <span style={{ fontSize: "0.75rem", color: "var(--brand)", fontWeight: 500 }}>
+                            Flexible
                           </span>
                         )}
                       </div>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       {slot.isAvailable ? (
-                        <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--success)" }}>✓ Available</span>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--tone-success)" }}>✓ Available</span>
                       ) : slot.unavailableReason === "lead_time" ? (
-                        <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--muted)" }}>Too soon</span>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--muted-foreground)" }}>Too soon</span>
                       ) : (
-                        <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--danger)" }}>✗ Booked</span>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--tone-danger)" }}>✗ Booked</span>
                       )}
                       <div style={{ fontSize: "0.75rem", color: "var(--slate)", marginTop: "4px" }}>
                         {slot.currentBookings}/{slot.maxBookings}
@@ -298,24 +238,17 @@ export default function FacilityAvailabilityCalendar({
 
       {/* Custom Time Selection for Flexible Slots */}
       {selectedSlot?.isFlexible && (
-        <div style={{
-          background: "linear-gradient(135deg, rgba(200, 163, 90, 0.15) 0%, rgba(200, 163, 90, 0.08) 100%)",
-          backdropFilter: "blur(12px)",
-          border: "1.5px solid rgba(200, 163, 90, 0.3)",
-          borderRadius: "var(--r-md)",
-          padding: "24px",
-          animation: "scale-in 0.3s ease-out",
-        }}>
+        <div className="rounded-xl border border-red-200 bg-red-50 p-6">
           <h4 style={{
             fontSize: "0.95rem",
             fontWeight: 600,
-            color: "var(--navy)",
+            color: "var(--foreground)",
             marginBottom: "16px",
             display: "flex",
             alignItems: "center",
             gap: "8px",
           }}>
-            🎯 Choose Your Booking Time
+            Choose Your Booking Time
           </h4>
           <div style={{ display: "grid", gap: "16px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
@@ -361,16 +294,16 @@ export default function FacilityAvailabilityCalendar({
 
             {estimatedCost() !== null && (
               <div
-                className={selectedSlot?.isFree ? "bg-success/10 border border-success/20" : "bg-gold/10 border border-gold/20"}
+                className={selectedSlot?.isFree ? "bg-emerald-50 border border-emerald-200" : "bg-brand/10 border border-brand/20"}
                 style={{
                 fontSize: "0.95rem",
                 fontWeight: 600,
-                color: selectedSlot?.isFree ? "var(--success)" : "var(--navy)",
+                color: selectedSlot?.isFree ? "var(--tone-success)" : "var(--foreground)",
                 padding: "12px 16px",
                 borderRadius: "var(--r-sm)",
               }}>
                 {selectedSlot?.isFree ? (
-                  <div style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--success)" }}>
+                  <div style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--tone-success)" }}>
                     ✓ This booking is FREE
                   </div>
                 ) : (

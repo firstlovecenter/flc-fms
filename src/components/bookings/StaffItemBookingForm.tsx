@@ -66,11 +66,11 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Label htmlFor="ib-title">What are the items for? *</Label>
-          <Input id="ib-title" name="title" required minLength={2} placeholder="e.g. Christmas decoration setup" />
+          <Input id="ib-title" name="title" required minLength={2} placeholder="e.g. Conference room setup" />
         </div>
         <div>
           <Label htmlFor="ib-dept">Department / office</Label>
-          <Input id="ib-dept" name="department" placeholder="e.g. Lead Pastor's Office" />
+          <Input id="ib-dept" name="department" placeholder="e.g. Events, Media, Administration" />
         </div>
         <div />
         <div>
@@ -80,7 +80,7 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
         <div>
           <Label htmlFor="ib-phone">Their phone number *</Label>
           <Input id="ib-phone" name="contactPhone" type="tel" required minLength={9} placeholder="0201234567" />
-          <p className="mt-1 text-xs text-[var(--muted)]">They enter this number at the storeroom QR code.</p>
+          <p className="mt-1 text-xs text-[var(--muted-foreground)]">They enter this number at the storeroom QR code.</p>
         </div>
         <div>
           <Label htmlFor="ib-start">Needed from *</Label>
@@ -94,21 +94,21 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold text-[var(--navy)]">Items {selected.length > 0 && <span className="text-sm font-normal text-[var(--muted)]">· {selected.length} selected</span>}</h3>
+          <h3 className="font-semibold text-[var(--foreground)]">Items {selected.length > 0 && <span className="text-sm font-normal text-[var(--muted-foreground)]">· {selected.length} selected</span>}</h3>
           <div className="relative w-full sm:w-64">
-            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search items" className="pl-8" />
           </div>
         </div>
         <div className="max-h-[420px] divide-y divide-[var(--border)] overflow-y-auto rounded-xl border border-[var(--border)]">
-          {visible.length === 0 && <p className="px-4 py-6 text-center text-sm text-[var(--muted)]">No items match.</p>}
+          {visible.length === 0 && <p className="px-4 py-6 text-center text-sm text-[var(--muted-foreground)]">No items match.</p>}
           {visible.map((i) => {
             const n = qty[i.id] ?? 0;
             return (
-              <div key={i.id} className={cn("flex items-center justify-between gap-3 px-4 py-2.5", n > 0 && "bg-[var(--cream)]")}>
+              <div key={i.id} className={cn("flex items-center justify-between gap-3 px-4 py-2.5", n > 0 && "bg-[var(--secondary)]")}>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[var(--navy)]">{i.name}</p>
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="truncate text-sm font-medium text-[var(--foreground)]">{i.name}</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">
                     {i.storeroom ?? "No storeroom"} · {i.stock} {i.unit} in stock{i.staffOnly ? " · staff only" : ""}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
                   <Button type="button" size="icon" variant="outline" className="h-8 w-8" onClick={() => change(i.id, -1, i.stock)} disabled={n === 0} aria-label={`Fewer ${i.name}`}>
                     <Minus size={13} />
                   </Button>
-                  <span className="w-7 text-center text-sm font-semibold tabular-nums text-[var(--navy)]">{n}</span>
+                  <span className="w-7 text-center text-sm font-semibold tabular-nums text-[var(--foreground)]">{n}</span>
                   <Button type="button" size="icon" variant="outline" className="h-8 w-8" onClick={() => change(i.id, 1, i.stock)} disabled={n >= i.stock} aria-label={`More ${i.name}`}>
                     <Plus size={13} />
                   </Button>
@@ -125,7 +125,7 @@ export default function StaffItemBookingForm({ items }: { items: StaffBookableIt
             );
           })}
         </div>
-        <p className="text-xs text-[var(--muted)]">Availability for your dates is checked when you submit.</p>
+        <p className="text-xs text-[var(--muted-foreground)]">Availability for your dates is checked when you submit.</p>
       </section>
 
       <div>

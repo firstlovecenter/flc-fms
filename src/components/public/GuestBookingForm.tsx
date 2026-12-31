@@ -1,5 +1,6 @@
 "use client";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createGuestBooking, createPatronBooking, createStaffBooking } from "@/actions/booking.actions";
@@ -123,45 +124,45 @@ function BishopPicker({
   const selectedBishop = bishops.find((b) => b.id === bishopId) ?? null;
   const isOther = bishopId === OTHER_BISHOP;
   const labelClass = compact
-    ? "block text-xs font-medium text-[var(--muted)] mb-1"
+    ? "block text-xs font-medium text-[var(--muted-foreground)] mb-1"
     : "block text-sm font-medium text-[var(--slate)] mb-1";
   const inputClass = compact ? "text-sm" : undefined;
 
   return (
     <>
       <div>
-        <label className={labelClass}>Officiating Bishop *</label>
+        <label className={labelClass}>Officiant *</label>
         <NativeSelect
           value={bishopId}
           onChange={(e) => onBishopIdChange(e.target.value)}
           className="w-full"
           required
         >
-          <option value="">Select your Bishop…</option>
+          <option value="">Select an officiant…</option>
           {bishops.map((b) => (
             <option key={b.id} value={b.id}>{b.name}</option>
           ))}
           <option value={OTHER_BISHOP}>Other (not listed)</option>
         </NativeSelect>
         {selectedBishop && (
-          <p className="text-xs text-[var(--muted)] mt-1">{selectedBishop.phone}</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">{selectedBishop.phone}</p>
         )}
       </div>
 
       {isOther && (
         <>
           <div>
-            <label className={labelClass}>Bishop&apos;s Name *</label>
+            <label className={labelClass}>Officiant&apos;s Name *</label>
             <Input
               value={customName}
               onChange={(e) => onCustomNameChange(e.target.value)}
               className={inputClass}
-              placeholder="Full name of the officiating Bishop"
+              placeholder="Full name of the officiant"
               required
             />
           </div>
           <div>
-            <label className={labelClass}>Bishop&apos;s Contact Number *</label>
+            <label className={labelClass}>Officiant&apos;s Contact Number *</label>
             <Input
               value={customPhone}
               onChange={(e) => onCustomPhoneChange(e.target.value)}
@@ -362,7 +363,7 @@ export default function GuestBookingForm({
     if (bishops.length === 0) {
       getActiveBishops().then(setBishops).catch(() => {
         setBishops([]);
-        setSetupError("We couldn't load the list of bishops. Please refresh the page and try again.");
+        setSetupError("We couldn't load the list of officiants. Please refresh the page and try again.");
       });
     }
   }, [bookingType, isCeremonyBooking, ceremonyDays.length, bishops.length]);
@@ -656,7 +657,7 @@ export default function GuestBookingForm({
     }
     if (isCeremonyBooking && !bishopComplete) {
       setError(
-        "Please select the officiating Bishop — or choose “Other” and enter the Bishop's name and contact number.",
+        "Please select the officiant — or choose “Other” and enter the officiant's name and contact number.",
       );
       return;
     }
@@ -751,7 +752,7 @@ export default function GuestBookingForm({
       setError(
         submissionError instanceof TypeError
           ? "We couldn't reach the booking service. Check your internet connection and try again."
-          : "We couldn't submit this booking. Refresh the page and try again; if the issue continues, contact the church office.",
+          : "We couldn't submit this booking. Refresh the page and try again; if the issue continues, contact the Front Office.",
       );
     } finally {
       setSubmitting(false);
@@ -760,14 +761,14 @@ export default function GuestBookingForm({
 
   if (successMessage) {
     return (
-      <Card className="p-8 text-center space-y-4">
-        <div className="w-14 h-14 mx-auto rounded-full flex items-center justify-center bg-[hsl(var(--success-hsl)/0.14)]">
-          <Check size={28} className="text-success" />
+      <Card className="p-8 text-center gap-4">
+        <div className="w-14 h-14 mx-auto rounded-full flex items-center justify-center bg-[color-mix(in_oklab,var(--tone-success)_14%,transparent)]">
+          <Check size={28} className="text-emerald-700" />
         </div>
-        <h2 className="font-display font-bold text-[var(--navy)] text-xl">
+        <h2 className="font-display font-bold text-[var(--foreground)] text-xl">
           Your visit has been planned
         </h2>
-        <p className="text-sm text-[var(--text-muted)]">{successMessage}</p>
+        <p className="text-sm text-[var(--muted-foreground)]">{successMessage}</p>
       </Card>
     );
   }
@@ -775,23 +776,23 @@ export default function GuestBookingForm({
   // ─── STEP 1: Calendly-style picker ───────────────────────────────────────
   if (step === 1) {
     return (
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden p-0 gap-0">
         {setupError && (
-          <div className="mx-5 mt-5 bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">
+          <div className="mx-5 mt-5 bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
             {setupError}
           </div>
         )}
         {/* Booking type selector */}
         {showTypeSelector && (
           <div className="px-5 pt-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-2">
+            <p className="text-sm font-semibold text-[var(--foreground)] mb-2">
               What are you booking?
             </p>
             <div className="grid grid-cols-3 gap-2">
               {([
                 { key: "regular", label: "Regular", icon: CalendarDays, hint: "Events & meetings" },
                 { key: "wedding", label: "Wedding", icon: Heart, hint: "Saturdays only" },
-                { key: "naming", label: "Naming", icon: Baby, hint: "Saturdays only" },
+                { key: "naming", label: ceremonyLabel("naming"), icon: Baby, hint: "Saturdays only" },
               ] as const).map(({ key, label, icon: Icon, hint }) => {
                 const active = bookingType === key;
                 return (
@@ -802,13 +803,13 @@ export default function GuestBookingForm({
                     className={cn(
                       "flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-center transition-colors",
                       active
-                        ? "border-[var(--gold)] bg-[var(--gold)]/10"
-                        : "border-[var(--border)] bg-white dark:bg-[rgba(15,26,43,0.4)] hover:border-[var(--gold)]/40",
+                        ? "border-[var(--brand)] bg-[var(--brand)]/10"
+                        : "border-[var(--border)] bg-white hover:border-[var(--brand)]/40",
                     )}
                   >
-                    <Icon size={18} className={active ? "text-[var(--gold)]" : "text-[var(--muted)] dark:text-gray-400"} />
-                    <span className="text-sm font-semibold text-[var(--navy)] dark:text-gray-100">{label}</span>
-                    <span className="hidden sm:block text-[10px] text-[var(--muted)] dark:text-gray-400">{hint}</span>
+                    <Icon size={18} className={active ? "text-[var(--brand)]" : "text-[var(--muted-foreground)] "} />
+                    <span className="text-sm font-semibold text-[var(--foreground)] ">{label}</span>
+                    <span className="hidden sm:block text-[10px] text-[var(--muted-foreground)] ">{hint}</span>
                   </button>
                 );
               })}
@@ -819,31 +820,31 @@ export default function GuestBookingForm({
         {/* Ceremony payment explainer — surfaced up front */}
         {isCeremonyBooking && mode !== "staff" && (
           <div className="px-5 pt-4">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-xl bg-[var(--gold)]/10 border border-[var(--gold)]/25 px-4 py-3">
-              <Info size={16} className="text-[var(--gold)] shrink-0" aria-hidden />
-              <p className="text-sm text-[var(--slate)] dark:text-gray-300 min-w-0 flex-1">
-                {ceremonyType === "wedding" ? "Wedding" : "Naming"} bookings are held on ceremony Saturdays and require a <strong>payment code</strong>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand)]/25 px-4 py-3">
+              <Info size={16} className="text-[var(--brand)] shrink-0" aria-hidden />
+              <p className="text-sm text-[var(--slate)] min-w-0 flex-1">
+                {ceremonyLabel(ceremonyType ?? "naming")} bookings are held on ceremony Saturdays and require a <strong>payment code</strong>
                 {estimatedCost != null ? <> — this venue is <strong>{formatCurrency(estimatedCost)}</strong></> : null}. Contact our office to arrange payment and receive your code.
               </p>
               <ContactOfficeLink
                 officePhone={officePhone}
                 officeEmail={officeEmail}
                 label="Call our office"
-                className="text-xs font-semibold text-[var(--gold)] hover:underline whitespace-nowrap shrink-0"
+                className="text-xs font-semibold text-[var(--brand)] hover:underline whitespace-nowrap shrink-0"
               />
             </div>
           </div>
         )}
 
         {/* Booking mode + selectors */}
-        <div className="px-5 py-4 border-b border-[var(--border)] bg-[var(--cream)] dark:bg-[rgba(15,26,43,0.4)]">
+        <div className="px-5 py-4 border-b border-[var(--border)] bg-[var(--secondary)] ">
           {showModeToggle && (
           <div className="mb-3 inline-flex rounded-lg border border-[var(--border)] bg-white p-1">
             <button
               type="button"
               onClick={() => setBookingMode("facility-first")}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
-                bookingMode === "facility-first" ? "bg-primary text-primary-foreground" : "text-[var(--slate)]"
+                bookingMode === "facility-first" ? "bg-brand text-brand-foreground" : "text-[var(--slate)]"
               }`}
             >
               Venue -&gt; Category
@@ -852,7 +853,7 @@ export default function GuestBookingForm({
               type="button"
               onClick={() => setBookingMode("category-first")}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
-                bookingMode === "category-first" ? "bg-primary text-primary-foreground" : "text-[var(--slate)]"
+                bookingMode === "category-first" ? "bg-brand text-brand-foreground" : "text-[var(--slate)]"
               }`}
             >
               Category -&gt; Venue
@@ -863,7 +864,7 @@ export default function GuestBookingForm({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {showCategorySelector && (
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-2">
+              <label className="block text-sm font-semibold text-[var(--foreground)] mb-2">
                 Event Category
               </label>
               <NativeSelect
@@ -893,16 +894,16 @@ export default function GuestBookingForm({
             )}
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-2">
+              <label className="block text-sm font-semibold text-[var(--foreground)] mb-2">
                 {isCeremonyBooking && (defaultFacilityId || validatedCodeId) ? "Venue" : "Select Venue"}
               </label>
               {isCeremonyBooking && (defaultFacilityId || validatedCodeId) ? (
-                <div className={cn("flex min-h-11 w-full items-center justify-between rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--field-bg,var(--surface))] px-3 py-2 cursor-default select-none opacity-80")}>
-                  <span className="font-medium text-[var(--navy)] dark:text-gray-100">
+                <div className={cn("flex min-h-11 w-full items-center justify-between rounded-sm border border-[var(--border)] bg-[var(--field-bg,var(--surface))] px-3 py-2 cursor-default select-none opacity-80")}>
+                  <span className="font-medium text-[var(--foreground)] ">
                     {selectedFacility?.name ?? "Loading…"}
                   </span>
                   {selectedFacility && (
-                    <span className="text-xs text-[var(--muted)] ml-2 shrink-0">
+                    <span className="text-xs text-[var(--muted-foreground)] ml-2 shrink-0">
                       Up to {selectedFacility.capacity} guests
                     </span>
                   )}
@@ -932,10 +933,10 @@ export default function GuestBookingForm({
         {/* Service name (Calendly-style) */}
         {selectedFacility && (
           <div className="px-5 pt-5 pb-1">
-            <h2 className="font-display font-bold text-[var(--navy)] dark:text-gray-100 text-2xl uppercase tracking-tight">
+            <h2 className="font-display font-bold text-[var(--foreground)] text-2xl tracking-tight">
               {selectedFacility.name}
             </h2>
-            <p className="text-sm text-[var(--muted)] dark:text-gray-400 mt-1">Select a date and available time slot</p>
+            <p className="text-sm text-[var(--muted-foreground)] mt-1">Select a date and available time slot</p>
           </div>
         )}
 
@@ -945,7 +946,7 @@ export default function GuestBookingForm({
 
             {/* LEFT — Calendar */}
             <div className="min-w-0 p-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-3">
+              <p className="text-sm font-semibold text-[var(--foreground)] mb-3">
                 Select a Date
               </p>
               <DayPicker
@@ -956,8 +957,8 @@ export default function GuestBookingForm({
                 fromDate={addDays(new Date(), 1)}
                 toDate={addDays(new Date(), isCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_DAYS : 90)}
                 modifiersStyles={{
-                  selected: { background: "var(--navy)", color: "#ffffff", borderRadius: "50%" },
-                  today: { color: "var(--gold)", fontWeight: "bold" },
+                  selected: { background: "var(--brand)", color: "#ffffff", borderRadius: "50%" },
+                  today: { color: "var(--brand)", fontWeight: "bold" },
                 }}
               />
             </div>
@@ -966,34 +967,34 @@ export default function GuestBookingForm({
             <div className="min-w-0 p-5">
               {!selectedFacility ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
-                  <Clock size={30} className="mb-3 text-[var(--muted)] dark:text-gray-400 opacity-25" />
-                  <p className="text-sm text-[var(--muted)] dark:text-gray-400">Select a venue to load available slots</p>
+                  <Clock size={30} className="mb-3 text-[var(--muted-foreground)] opacity-25" />
+                  <p className="text-sm text-[var(--muted-foreground)] ">Select a venue to load available slots</p>
                 </div>
               ) : showCategorySelector && !category ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
-                  <Clock size={30} className="mb-3 text-[var(--muted)] dark:text-gray-400 opacity-25" />
-                  <p className="text-sm text-[var(--muted)] dark:text-gray-400">Select an event category first</p>
+                  <Clock size={30} className="mb-3 text-[var(--muted-foreground)] opacity-25" />
+                  <p className="text-sm text-[var(--muted-foreground)] ">Select an event category first</p>
                 </div>
               ) : !selectedDate ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
-                  <Clock size={30} className="mb-3 text-[var(--muted)] dark:text-gray-400 opacity-25" />
-                  <p className="text-sm text-[var(--muted)] dark:text-gray-400">Select a date to see available times</p>
+                  <Clock size={30} className="mb-3 text-[var(--muted-foreground)] opacity-25" />
+                  <p className="text-sm text-[var(--muted-foreground)] ">Select a date to see available times</p>
                 </div>
               ) : (
                 <>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-4">
+                  <p className="text-sm font-semibold text-[var(--foreground)] mb-4">
                     {format(selectedDate, "EEEE, MMMM d")}
                   </p>
 
                   {slotsLoading ? (
                     <div className="space-y-2">
                       {[...Array(5)].map((_, i) => (
-                        <div key={i} className="h-12 rounded-xl animate-pulse bg-[#f3f4f6] dark:bg-[rgba(255,255,255,0.05)]" />
+                        <div key={i} className="h-12 rounded-xl animate-pulse bg-[#f3f4f6] " />
                       ))}
                     </div>
                   ) : slots.length === 0 ? (
                     <div className="text-center py-10">
-                      <p className="text-sm text-[var(--muted)] dark:text-gray-400">No slots available for this day.</p>
+                      <p className="text-sm text-[var(--muted-foreground)] ">No slots available for this day.</p>
                     </div>
                   ) : (
                     <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
@@ -1007,10 +1008,10 @@ export default function GuestBookingForm({
                             onClick={() => setSelectedSlot(isSelected ? null : slot)}
                             className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-150 border-2 ${
                               isSelected 
-                                ? "bg-[var(--navy)] dark:bg-[rgba(15,26,43,0.8)] border-[var(--navy)] dark:border-white" 
+                                ? "bg-[var(--foreground)] border-[var(--foreground)] " 
                                 : slot.isAvailable 
-                                ? "bg-white dark:bg-[rgba(15,26,43,0.4)] border-transparent dark:border-[rgba(255,255,255,0.1)] hover:border-gray-200 dark:hover:border-[rgba(255,255,255,0.2)]" 
-                                : "bg-gray-50 dark:bg-[rgba(15,26,43,0.2)] border-transparent text-gray-400 dark:text-gray-500"
+                                ? "bg-white border-transparent hover:border-gray-200 " 
+                                : "bg-gray-50 border-transparent text-gray-400 "
                             }`}
                             style={{
                               opacity: slot.isAvailable ? 1 : 0.42,
@@ -1019,7 +1020,7 @@ export default function GuestBookingForm({
                           >
                             <div className="flex items-center gap-2 sm:gap-5">
                               <span
-                                className={`text-sm font-semibold tabular-nums min-w-[150px] sm:min-w-[170px] text-left ${isSelected ? "text-[#fff]" : "text-[var(--navy)] dark:text-gray-100"}`}
+                                className={`text-sm font-semibold tabular-nums min-w-[150px] sm:min-w-[170px] text-left ${isSelected ? "text-[#fff]" : "text-[var(--foreground)] "}`}
                               >
                                 {formatTime(slot.startTime)} to {formatTime(slot.endTime)}
                               </span>
@@ -1027,20 +1028,20 @@ export default function GuestBookingForm({
                             <div className="flex items-center gap-2">
                               {isCeremonyBooking ? null : slot.isFree ? (
                                 <span
-                                  className={`text-xs font-bold px-2 py-0.5 rounded-full ${isSelected ? "bg-white/15 text-[#fff]/90" : "bg-green-500/12 text-green-600 dark:bg-[rgba(34,197,94,0.2)] dark:text-green-400"}`}
+                                  className={`text-xs font-bold px-2 py-0.5 rounded-full ${isSelected ? "bg-white/15 text-[#fff]/90" : "bg-green-500/12 text-green-600 "}`}
                                 >
                                   FREE
                                 </span>
                               ) : (
                                 <span
-                                  className={`text-xs ${isSelected ? "text-[#fff]/65" : "text-[var(--slate)] dark:text-gray-400"}`}
+                                  className={`text-xs ${isSelected ? "text-[#fff]/65" : "text-[var(--slate)] "}`}
                                 >
                                   {formatCurrency(slot.effectivePricePerHour)}
                                 </span>
                               )}
                               {isSelected && <Check size={14} color="#fff" />}
                               {!slot.isAvailable && (
-                                <span className="text-xs text-[var(--muted)] dark:text-gray-400">
+                                <span className="text-xs text-[var(--muted-foreground)] ">
                                   {slot.unavailableReason === "lead_time" ? "Too soon" : "Full"}
                                 </span>
                               )}
@@ -1055,36 +1056,36 @@ export default function GuestBookingForm({
             </div>
 
             {/* RIGHT — Venue Details */}
-            <div className="min-w-0 p-5 bg-[#fafaf8] dark:bg-[rgba(15,26,43,0.4)]">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-4">
+            <div className="min-w-0 p-5 bg-[#fafaf8] ">
+              <p className="text-sm font-semibold text-[var(--foreground)] mb-4">
                 Venue Details
               </p>
               {!selectedFacility ? (
-                <p className="text-sm text-[var(--muted)] dark:text-gray-400">Select a venue to see details and finalize slot selection.</p>
+                <p className="text-sm text-[var(--muted-foreground)] ">Select a venue to see details and finalize slot selection.</p>
               ) : (
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-display font-bold text-[var(--navy)] dark:text-gray-100 text-sm uppercase leading-snug">
+                  <h3 className="font-display font-bold text-[var(--foreground)] text-sm leading-snug">
                     {selectedFacility.name}
                   </h3>
                   {selectedFacility.description && (
-                    <p className="text-xs text-[var(--slate)] dark:text-gray-300 mt-1 leading-relaxed line-clamp-4">
+                    <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-4">
                       {selectedFacility.description}
                     </p>
                   )}
                 </div>
-                <div className="flex items-center gap-2 text-xs text-[var(--slate)] dark:text-gray-300">
+                <div className="flex items-center gap-2 text-xs text-[var(--slate)] ">
                   <Users size={12} />
                   <span>Up to {selectedFacility.capacity.toLocaleString()} guests</span>
                 </div>
                 {selectedFacility.amenities.length > 0 && (
                   <div>
-                    <p className="text-xs font-medium text-[var(--muted)] dark:text-gray-400 mb-1.5">Amenities</p>
+                    <p className="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Amenities</p>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedFacility.amenities.map((a) => (
                         <span
                           key={a}
-                          className="text-xs rounded-full px-2.5 py-0.5 bg-white dark:bg-[rgba(15,26,43,0.4)] border border-[var(--border)] dark:border-[rgba(255,255,255,0.1)] text-[var(--navy)] dark:text-gray-200"
+                          className="text-xs rounded-full px-2.5 py-0.5 bg-white border border-[var(--border)] text-[var(--foreground)] "
                         >
                           {a}
                         </span>
@@ -1094,17 +1095,17 @@ export default function GuestBookingForm({
                 )}
                 {selectedDate && selectedSlot && (
                   <div className="pt-3 border-t border-[var(--border)]">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400 mb-2">
+                    <p className="text-sm font-semibold text-[var(--foreground)] mb-2">
                       Selected
                     </p>
-                    <p className="text-sm font-semibold text-[var(--navy)] dark:text-gray-100">
+                    <p className="text-sm font-semibold text-[var(--foreground)] ">
                       {format(selectedDate, "MMMM d, yyyy")}
                     </p>
-                    <p className="text-xs text-[var(--slate)] dark:text-gray-300 mt-0.5">
+                    <p className="text-xs text-[var(--slate)] mt-0.5">
                       {formatTime(selectedSlot.startTime)} to {formatTime(selectedSlot.endTime)}
                     </p>
                     {estimatedCost !== null && (
-                      <p className={`text-sm font-bold mt-1.5 ${estimatedCost === 0 ? "text-green-600" : "text-[var(--navy)] dark:text-gray-100"}`}>
+                      <p className={`text-sm font-bold mt-1.5 ${estimatedCost === 0 ? "text-green-600" : "text-[var(--foreground)] "}`}>
                         {estimatedCost === 0 ? "FREE" : formatCurrency(estimatedCost)}
                       </p>
                     )}
@@ -1118,8 +1119,8 @@ export default function GuestBookingForm({
 
         {/* Footer — Continue button */}
         {selectedFacility && (
-          <div className="px-5 py-3.5 border-t border-[var(--border)] dark:border-[rgba(255,255,255,0.1)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-transparent">
-            <p className="text-sm text-[var(--muted)] dark:text-gray-400">
+          <div className="px-5 py-3.5 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white ">
+            <p className="text-sm text-[var(--muted-foreground)] ">
               {showCategorySelector && !category
                 ? "Pick an event category"
                 : !selectedDate
@@ -1156,7 +1157,7 @@ export default function GuestBookingForm({
       className="max-w-2xl space-y-5"
     >
       {/* Summary card */}
-      <div className="rounded-xl p-4 text-[#fff] bg-[var(--navy)] dark:bg-[rgba(15,26,43,0.8)] border border-transparent dark:border-[rgba(255,255,255,0.08)]">
+      <div className="rounded-xl p-4 text-[#fff] bg-[var(--foreground)] border border-transparent ">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest mb-1 text-[#fff]/50">
@@ -1173,7 +1174,7 @@ export default function GuestBookingForm({
           {estimatedCost !== null && (
             <div className="text-right shrink-0">
               <p className="text-xs mb-0.5 text-[#fff]/50">Estimated</p>
-              <p className={`text-xl font-bold ${estimatedCost === 0 ? "text-success" : "text-[var(--gold)]"}`}>
+              <p className={`text-xl font-bold ${estimatedCost === 0 ? "text-emerald-700" : "text-[var(--brand)]"}`}>
                 {estimatedCost === 0 ? "FREE" : formatCurrency(estimatedCost)}
               </p>
             </div>
@@ -1182,16 +1183,16 @@ export default function GuestBookingForm({
       </div>
 
       {error && (
-        <div ref={errorRef} className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+        <div ref={errorRef} className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
       )}
 
       {usesStaffOwnEmail && (
-        <Card className="p-4 border-warning/40 bg-warning/10 space-y-2">
-          <p className="text-sm font-semibold text-[var(--navy)] dark:text-gray-100">You entered your own staff email</p>
-          <p className="text-xs text-[var(--slate)] dark:text-gray-300">
+        <Card className="p-4 border-amber-200 bg-amber-50 gap-2">
+          <p className="text-sm font-semibold text-[var(--foreground)] ">You entered your own staff email</p>
+          <p className="text-xs text-[var(--slate)] ">
             This will remain a staff-created booking. Staff ceremony-code bypass and approval privileges will apply, and notifications will be sent to you instead of the customer.
           </p>
-          <label className="flex items-start gap-2 text-sm text-[var(--slate)] dark:text-gray-300">
+          <label className="flex items-start gap-2 text-sm text-[var(--slate)] ">
             <input
               type="checkbox"
               checked={confirmedOwnContactEmail}
@@ -1205,11 +1206,11 @@ export default function GuestBookingForm({
 
       {/* Contact email — staff & patron regular bookings */}
       {(mode === "staff" || mode === "patron") && !isCeremonyBooking && (
-        <Card className="p-5 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400">Contact Information</p>
+        <Card className="p-5 gap-4">
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Contact Information</p>
           <div className={mode === "staff" ? "grid grid-cols-1 md:grid-cols-2 gap-4" : undefined}>
             <div>
-              <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Email *</label>
+              <label className="block text-sm font-medium text-[var(--slate)] mb-1">Email *</label>
               <Input
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
@@ -1220,7 +1221,7 @@ export default function GuestBookingForm({
             </div>
             {mode === "staff" && (
               <div>
-                <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Phone *</label>
+                <label className="block text-sm font-medium text-[var(--slate)] mb-1">Phone *</label>
                 <Input
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
@@ -1235,9 +1236,9 @@ export default function GuestBookingForm({
 
       {/* Pricing override — Facility Managers & Super Admins only */}
       {isPricingManager && (
-        <Card className="p-5 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400">Pricing (Manager Override)</p>
-          <label className="flex items-center gap-2 text-sm text-[var(--slate)] dark:text-gray-300">
+        <Card className="p-5 gap-4">
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Pricing (Manager Override)</p>
+          <label className="flex items-center gap-2 text-sm text-[var(--slate)] ">
             <input
               type="checkbox"
               checked={waiveBilling}
@@ -1247,7 +1248,7 @@ export default function GuestBookingForm({
           </label>
           {!waiveBilling && (
             <div>
-              <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Custom Amount (optional)</label>
+              <label className="block text-sm font-medium text-[var(--slate)] mb-1">Custom Amount (optional)</label>
               <Input
                 type="number"
                 min="0"
@@ -1263,11 +1264,11 @@ export default function GuestBookingForm({
 
       {/* Guest information */}
       {mode === "guest" && (
-        <Card className="p-5 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400">Guest Information</p>
+        <Card className="p-5 gap-4">
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Guest Information</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Full Name *</label>
+              <label className="block text-sm font-medium text-[var(--slate)] mb-1">Full Name *</label>
               <Input
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
@@ -1276,7 +1277,7 @@ export default function GuestBookingForm({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Email *</label>
+              <label className="block text-sm font-medium text-[var(--slate)] mb-1">Email *</label>
               <Input
                 value={guestEmail}
                 onChange={(e) => setGuestEmail(e.target.value)}
@@ -1287,7 +1288,7 @@ export default function GuestBookingForm({
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Phone *</label>
+            <label className="block text-sm font-medium text-[var(--slate)] mb-1">Phone *</label>
             <Input
               value={guestPhone}
               onChange={(e) => setGuestPhone(e.target.value)}
@@ -1301,7 +1302,7 @@ export default function GuestBookingForm({
       {/* Event type — never for ceremonies, whose category is fixed by the booking type */}
       {!isCeremonyBooking && categories.length > 1 && (
         <div>
-          <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Event Type *</label>
+          <label className="block text-sm font-medium text-[var(--slate)] mb-1">Event Type *</label>
           <NativeSelect
             value={category}
             onChange={(e) => setCategory(e.target.value)}
@@ -1320,7 +1321,7 @@ export default function GuestBookingForm({
 
       {/* Booking title */}
       <div>
-        <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Booking Title *</label>
+        <label className="block text-sm font-medium text-[var(--slate)] mb-1">Booking Title *</label>
         <Input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -1330,12 +1331,12 @@ export default function GuestBookingForm({
       </div>
 
       {selectedFacility && (
-        <Card className="p-4 space-y-3">
-          <p className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300">
+        <Card className="p-4 gap-3">
+          <p className="block text-sm font-medium text-[var(--slate)] ">
             Will you require the use of air conditioning (AC) during your booking? *
           </p>
           <div className="flex flex-wrap gap-4">
-            <label className="flex items-center gap-2 text-sm text-[var(--slate)] dark:text-gray-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-sm text-[var(--slate)] cursor-pointer">
               <input
                 type="radio"
                 name="useAirConditioner"
@@ -1346,7 +1347,7 @@ export default function GuestBookingForm({
               />
               Yes
             </label>
-            <label className="flex items-center gap-2 text-sm text-[var(--slate)] dark:text-gray-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-sm text-[var(--slate)] cursor-pointer">
               <input
                 type="radio"
                 name="useAirConditioner"
@@ -1363,7 +1364,7 @@ export default function GuestBookingForm({
 
       {/* Description */}
       <div>
-        <label className="block text-sm font-medium text-[var(--slate)] dark:text-gray-300 mb-1">Description</label>
+        <label className="block text-sm font-medium text-[var(--slate)] mb-1">Description</label>
         <Textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -1374,12 +1375,12 @@ export default function GuestBookingForm({
 
       {/* Payment code (ceremony) */}
       {isCeremonyBooking && !initialCeremonyCodeId && (
-        <Card className="p-5 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] dark:text-gray-400">
+        <Card className="p-5 gap-3">
+          <p className="text-sm font-semibold text-[var(--foreground)] ">
             Payment Code{mode !== "staff" ? " *" : " (optional)"}
           </p>
-          <p className="text-sm text-[var(--slate)] dark:text-gray-300">
-            {ceremonyType === "wedding" ? "Wedding" : "Naming"} bookings require a payment code issued after your payment is confirmed.
+          <p className="text-sm text-[var(--slate)] ">
+            {ceremonyLabel(ceremonyType ?? "naming")} bookings require a payment code issued after your payment is confirmed.
           </p>
           {validatedCodeId ? (
             <p className="flex items-center gap-1 text-sm font-semibold text-green-600">
@@ -1399,13 +1400,13 @@ export default function GuestBookingForm({
               </Button>
             </div>
           )}
-          {codeError && <p className="text-sm text-danger">{codeError}</p>}
+          {codeError && <p className="text-sm text-red-700">{codeError}</p>}
           {mode !== "staff" && (
             <ContactOfficeLink
               officePhone={officePhone}
               officeEmail={officeEmail}
               label="Don't have a code? Call our office"
-              className="inline-block text-xs text-[var(--gold)] underline"
+              className="inline-block text-xs text-[var(--brand)] underline"
             />
           )}
         </Card>
@@ -1413,8 +1414,8 @@ export default function GuestBookingForm({
 
       {/* ── Ceremony details ─────────────────────────────────────────── */}
       {isCeremonyBooking && ceremonyType === "wedding" && (
-        <Card className="p-5 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">Wedding Details</p>
+        <Card className="p-5 gap-4">
+          <p className="text-sm font-semibold text-[var(--foreground)]">Wedding Details</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-[var(--slate)] mb-1">Bride&apos;s Name *</label>
@@ -1446,23 +1447,23 @@ export default function GuestBookingForm({
       )}
 
       {isCeremonyBooking && ceremonyType === "naming" && (
-        <Card className="p-5 space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">Naming Ceremony Details</p>
+        <Card className="p-5 gap-5">
+          <p className="text-sm font-semibold text-[var(--foreground)]">Baby Naming Ceremony Details</p>
 
           {/* Father */}
           <div>
             <p className="text-xs font-semibold text-[var(--slate)] mb-3">Father</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Full Name *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Full Name *</label>
                 <Input value={fatherName} onChange={(e) => setFatherName(e.target.value)} className="text-sm" placeholder="Father's name" required />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Contact Number *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Contact Number *</label>
                 <Input value={fatherPhone} onChange={(e) => setFatherPhone(e.target.value)} className="text-sm" placeholder="Phone" required />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">WhatsApp Number *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">WhatsApp Number *</label>
                 <Input value={fatherWhatsApp} onChange={(e) => setFatherWhatsApp(e.target.value)} className="text-sm" placeholder="WhatsApp" required />
               </div>
             </div>
@@ -1473,11 +1474,11 @@ export default function GuestBookingForm({
             <p className="text-xs font-semibold text-[var(--slate)] mb-3">Child</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Name(s) *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Name(s) *</label>
                 <Input value={childrenNames} onChange={(e) => setChildrenNames(e.target.value)} className="text-sm" placeholder="Child's full name(s)" required />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Date of Birth (DD/MM/YYYY) *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Date of Birth (DD/MM/YYYY) *</label>
                 <Input value={childBirthday} onChange={(e) => setChildBirthday(e.target.value)} className="text-sm" placeholder="DD/MM/YYYY" required />
               </div>
             </div>
@@ -1488,15 +1489,15 @@ export default function GuestBookingForm({
             <p className="text-xs font-semibold text-[var(--slate)] mb-3">Mother</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Full Name *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Full Name *</label>
                 <Input value={motherName} onChange={(e) => setMotherName(e.target.value)} className="text-sm" placeholder="Mother's name" required />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Contact Number *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Contact Number *</label>
                 <Input value={motherPhone} onChange={(e) => setMotherPhone(e.target.value)} className="text-sm" placeholder="Phone" required />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[var(--muted)] mb-1">Email *</label>
+                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Email *</label>
                 <Input type="email" value={namingEmail} onChange={(e) => setNamingEmail(e.target.value)} className="text-sm" placeholder="family@email.com" required />
               </div>
             </div>
@@ -1525,7 +1526,7 @@ export default function GuestBookingForm({
       {requiresItemTerms && <ItemBookingTerms />}
 
       {termsRequired && (
-        <label className="flex items-start gap-2 text-sm text-[var(--slate)] dark:text-gray-300 cursor-pointer">
+        <label className="flex items-start gap-2 text-sm text-[var(--slate)] cursor-pointer">
           <input
             type="checkbox"
             checked={agreedToTerms}

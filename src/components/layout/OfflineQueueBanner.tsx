@@ -51,7 +51,7 @@ export default function OfflineQueueBanner() {
     return (
       <div
         role="status"
-        className="flex items-center gap-2 px-4 py-2 text-xs font-medium bg-warning/90 border-b border-warning/60 text-warning dark:text-warning"
+        className="flex items-center gap-2 px-4 py-2 text-xs font-medium bg-amber-600/90 border-b border-amber-200 text-amber-700 "
       >
         <WifiOff size={13} />
         <span>You&apos;re offline. Any expense requests will be saved and submitted automatically when you reconnect.</span>
@@ -67,8 +67,8 @@ export default function OfflineQueueBanner() {
       className={cn(
         "flex items-center gap-3 px-4 py-2 text-xs font-medium flex-wrap border-b",
         syncResult
-          ? "bg-success/10 dark:bg-success/90 border-success/30 dark:border-success/60 text-success dark:text-success"
-          : "bg-info/10 dark:bg-info/90 border-info/30 dark:border-info/60 text-[var(--navy)] dark:text-info"
+          ? "bg-emerald-50 border-emerald-200 text-emerald-700 "
+          : "bg-blue-50 border-blue-200 text-[var(--foreground)] "
       )}
     >
       <UploadCloud size={13} />
@@ -83,7 +83,7 @@ export default function OfflineQueueBanner() {
           <button
             onClick={handleSync}
             disabled={syncing}
-            className="rounded-md px-3 py-1 text-xs font-semibold bg-info/15 dark:bg-info/90 border border-info/30 dark:border-info/60 text-[var(--navy)] dark:text-info disabled:cursor-not-allowed disabled:opacity-60 hover:bg-info/25 dark:hover:bg-info/90 transition-colors"
+            className="rounded-md px-3 py-1 text-xs font-semibold bg-blue-50 border border-blue-200 text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60 hover:bg-blue-100 transition-colors"
           >
             {syncing ? "Submitting…" : "Submit now"}
           </button>

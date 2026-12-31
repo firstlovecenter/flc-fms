@@ -54,7 +54,7 @@ export default function BookingActions({ bookingId }: { bookingId: string }) {
   if (showReject) {
     return (
       <div className="flex flex-col gap-2">
-        {error && <p className="text-xs text-danger">{error}</p>}
+        {error && <p className="text-xs text-red-700">{error}</p>}
         <div className="flex flex-wrap items-center gap-2">
           <Input
             value={reason}
@@ -82,7 +82,7 @@ export default function BookingActions({ bookingId }: { bookingId: string }) {
 
   return (
     <div className="flex flex-col gap-2">
-      {error && <p className="text-xs text-danger">{error}</p>}
+      {error && <p className="text-xs text-red-700">{error}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={handleApprove} disabled={loading === "approve"} className="gap-2">
           <Check size={16} /> {loading === "approve" ? "Approving…" : "Approve"}
@@ -90,7 +90,7 @@ export default function BookingActions({ bookingId }: { bookingId: string }) {
         <Button type="button" variant="destructive" onClick={() => setShowReject(true)} className="gap-2">
           <X size={16} /> Reject
         </Button>
-        <label className="ml-1 flex items-center gap-1.5 text-xs text-[var(--muted)] cursor-pointer">
+        <label className="ml-1 flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer">
           <input
             type="checkbox"
             checked={waiveBilling}

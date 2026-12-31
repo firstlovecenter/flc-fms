@@ -41,7 +41,7 @@ export function RecordSheet({
           wide ? "data-[side=right]:sm:max-w-2xl" : "data-[side=right]:sm:max-w-lg"
         )}
       >
-        <SheetHeader className="gap-1.5 border-b border-border/70 px-5 pb-4 pr-14 pt-5 text-left">
+        <SheetHeader className="gap-1.5 border-b border-border px-5 pb-4 pr-14 pt-5 text-left">
           <SheetTitle className="flex flex-wrap items-center gap-2 text-lg font-medium tracking-tight">
             {title}
             {badges}
@@ -54,7 +54,7 @@ export function RecordSheet({
         </SheetHeader>
         <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5">{children}</div>
         {actions && (
-          <div className="flex flex-wrap gap-2 border-t border-border/70 bg-muted/40 px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          <div className="flex flex-wrap gap-2 border-t border-border bg-muted/40 px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
             {actions}
           </div>
         )}
@@ -78,7 +78,7 @@ export function SheetSection({
   return (
     <section className={cn("space-y-2.5", className)}>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
+        <h3 className="text-xs font-semibold text-muted-foreground">{title}</h3>
         {action}
       </div>
       {children}

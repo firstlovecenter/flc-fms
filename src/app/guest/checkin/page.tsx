@@ -1,23 +1,24 @@
 import PublicShell from "@/components/public/PublicShell";
 import GuestCheckInFlow from "@/components/public/GuestCheckInFlow";
 import GuestPageHero from "@/components/public/GuestPageHero";
-import { Card } from "@/components/ui/card";
+
+import { Card } from "@/components/ui/card";
 
 export const metadata = {
-  title: "Guest Check-In — FLC FMS",
-  description: "Request check-in for your booking",
+  title: "Check in",
+  description: "Check in for your booking at First Love Center",
 };
 
 export default function GuestCheckInPage() {
   return (
-    <PublicShell layout="top" current="checkin" maxWidth="md">
-      <div className="space-y-6">
+    <PublicShell current="checkin" maxWidth="sm">
+      <div className="space-y-8">
         <GuestPageHero
-          eyebrow="Facility Check-In"
-          title="Guest Check-In"
-          description="Look up your booking by phone number and request check-in. Staff will confirm your arrival."
+          eyebrow="On the day"
+          title="Check in for your booking"
+          description="Find your booking with the phone number you booked with, then ask to be checked in. Our team will confirm you have arrived."
         />
-        <Card className="p-6 md:p-8">
+        <Card className="rounded-2xl p-6 md:p-8">
           <GuestCheckInFlow />
         </Card>
       </div>

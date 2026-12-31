@@ -1,5 +1,8 @@
 "use client";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { FilterPills } from "@/components/layout/ListControls";
+import { cn } from "@/lib/utils";
 import { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -83,6 +86,19 @@ const EMPTY_FORM: FormState = {
 type CeremonyVenue = { id: string; name: string; flatPrice: number };
 
 const STATUS_TABS = ["ALL", "PENDING", "ACTIVE", "USED", "EXPIRED"] as const;
+const STATUS_TAB_LABELS: Record<(typeof STATUS_TABS)[number], string> = {
+  ALL: "All",
+  PENDING: "Pending",
+  ACTIVE: "Active",
+  USED: "Used",
+  EXPIRED: "Expired",
+};
+
+const pageTabClass = (active: boolean) =>
+  cn(
+    "inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-medium transition-colors",
+    active ? "bg-red-50 text-red-700" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+  );
 
 const CEREMONY_STATUS_MAP: Record<string, { status: string; label?: string }> = {
   PENDING: { status: "PENDING" },
@@ -104,9 +120,9 @@ function fmt(d: Date) {
 function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain p-4 bg-black/40" onClick={onClose}>
-      <Card className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 space-y-4 rounded-[1.5rem]" onClick={(e) => e.stopPropagation()}>
+      <Card className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 gap-4 rounded-lg border" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-[var(--navy)]">{title}</h2>
+          <h2 className="font-semibold text-[var(--foreground)]">{title}</h2>
           <button onClick={onClose} className="p-1 rounded hover:bg-muted"><X size={16} /></button>
         </div>
         {children}
@@ -155,7 +171,7 @@ function CodeForm({
         <Label className="text-xs">Ceremony Type</Label>
         <NativeSelect value={f.ceremonyType} onChange={(e) => set("ceremonyType", e.target.value as "WEDDING" | "NAMING")} className="w-full text-sm">
           <option value="WEDDING">Wedding</option>
-          <option value="NAMING">Naming Ceremony</option>
+          <option value="NAMING">{ceremonyLabel("NAMING")}</option>
         </NativeSelect>
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -199,7 +215,7 @@ function CodeForm({
         <Label className="text-xs">Notes (optional)</Label>
         <Textarea value={f.notes} onChange={(e) => set("notes", e.target.value)} className="text-sm" rows={2} />
       </div>
-      {error && <p className="text-xs text-danger">{error}</p>}
+      {error && <p className="text-xs text-red-700">{error}</p>}
       <Button
         onClick={() => onSubmit(f)}
         disabled={loading || !f.name.trim() || !f.phone.trim() || !f.email.trim() || !f.facilityId || !f.amountPaid.trim()}
@@ -221,8 +237,8 @@ function CopyButton({ value }: { value: string }) {
     });
   }
   return (
-    <button onClick={copy} title="Copy code" className="ml-1 p-0.5 rounded hover:bg-muted text-[var(--muted)] hover:text-[var(--navy)]">
-      {copied ? <CheckCheck size={12} className="text-success" /> : <Copy size={12} />}
+    <button onClick={copy} title="Copy code" className="ml-1 p-0.5 rounded hover:bg-muted text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+      {copied ? <CheckCheck size={12} className="text-emerald-700" /> : <Copy size={12} />}
     </button>
   );
 }
@@ -412,26 +428,22 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
     <div className="space-y-4">
 
       {/* Page-level tab: Codes | Ceremony Dates */}
-      <div className="flex gap-2 border-b border-[var(--border)] pb-0">
+      <div role="group" aria-label="Ceremony codes view" className="flex w-fit gap-1 rounded-xl border bg-white p-1">
         <button
+          type="button"
+          aria-pressed={pageTab === "codes"}
           onClick={() => setPageTab("codes")}
-          className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
-            pageTab === "codes"
-              ? "border-[var(--navy)] text-[var(--navy)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--navy)]"
-          }`}
+          className={pageTabClass(pageTab === "codes")}
         >
           <Receipt size={14} /> Codes
         </button>
         <button
+          type="button"
+          aria-pressed={pageTab === "dates"}
           onClick={() => setPageTab("dates")}
-          className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
-            pageTab === "dates"
-              ? "border-[var(--navy)] text-[var(--navy)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--navy)]"
-          }`}
+          className={pageTabClass(pageTab === "dates")}
         >
-          <CalendarDays size={14} /> Ceremony Dates
+          <CalendarDays size={14} /> Ceremony dates
         </button>
       </div>
 
@@ -439,13 +451,13 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
       {pageTab === "dates" && (
         <div className="space-y-6">
           {dateError && (
-            <div className="bg-danger/10 border border-danger/30 rounded-lg p-3 text-sm text-danger">{dateError}</div>
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">{dateError}</div>
           )}
 
           <Card className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-semibold text-[var(--navy)] text-sm">Manage Ceremony Dates</h3>
-              <p className="text-xs text-[var(--muted)] mt-1">
+              <h3 className="font-semibold text-[var(--foreground)] text-sm">Manage Ceremony Dates</h3>
+              <p className="text-xs text-[var(--muted-foreground)] mt-1">
                 Add another ceremony day, or exclude an automatic first Saturday from its row below.
               </p>
             </div>
@@ -465,22 +477,22 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
           </Card>
 
           {/* Auto first Saturdays */}
-          <Card className="overflow-hidden">
+          <Card className="overflow-hidden p-0 gap-0">
             <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-[var(--navy)] text-sm">Automatic Ceremony Days</h3>
-                <p className="text-xs text-[var(--muted)] mt-0.5">First Saturday of every month — blocked for general bookings unless excluded below</p>
+                <h3 className="font-semibold text-[var(--foreground)] text-sm">Automatic Ceremony Days</h3>
+                <p className="text-xs text-[var(--muted-foreground)] mt-0.5">First Saturday of every month — blocked for general bookings unless excluded below</p>
               </div>
-              <Calendar size={16} className="text-[var(--muted)]" />
+              <Calendar size={16} className="text-[var(--muted-foreground)]" />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-muted border-b border-border">
+                <thead className="border-b bg-neutral-50">
                   <tr>
-                    <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] font-medium">Date</th>
-                    <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] font-medium">Day</th>
-                    <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] font-medium">Status</th>
-                    <th className="px-4 py-2.5 text-right text-xs text-[var(--muted)] font-medium">Action</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Date</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Day</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
+                    <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -490,34 +502,34 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                     const excludeOverride = excludedOverrides.find((o) => toDateStr(new Date(o.date)) === dateStr);
                     return (
                       <tr key={dateStr} className="hover:bg-muted">
-                        <td className="px-4 py-2.5 font-medium text-[var(--navy)]">
+                        <td className="px-5 py-3 font-medium text-[var(--foreground)]">
                           {d.toLocaleDateString("en-GH", { day: "numeric", month: "long", year: "numeric" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--muted)]">Saturday</td>
-                        <td className="px-4 py-2.5">
+                        <td className="px-5 py-3 text-[var(--muted-foreground)]">Saturday</td>
+                        <td className="px-5 py-3">
                           {isExcluded ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-muted text-[var(--muted)]">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-muted text-[var(--muted-foreground)]">
                               <X size={10} /> Blocked
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-success/15 text-success">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
                               <Check size={10} /> Ceremony Day
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-2.5 text-right">
+                        <td className="px-5 py-3 text-right">
                           {isExcluded ? (
                             <button
                               onClick={() => excludeOverride && handleRemoveDate(excludeOverride.id)}
                               disabled={!excludeOverride || dateActionLoading === excludeOverride.id}
-                              className="text-xs font-semibold text-[var(--gold)] hover:underline disabled:opacity-50"
+                              className="text-xs font-semibold text-[var(--brand)] hover:underline disabled:opacity-50"
                             >
                               Restore
                             </button>
                           ) : (
                             <button
                               onClick={() => openExcludeModal(dateStr)}
-                              className="text-xs font-semibold text-danger hover:underline"
+                              className="text-xs font-semibold text-red-700 hover:underline"
                             >
                               Exclude
                             </button>
@@ -532,46 +544,46 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
           </Card>
 
           {/* Extra ceremony days added by staff */}
-          <Card className="overflow-hidden">
+          <Card className="overflow-hidden p-0 gap-0">
             <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-[var(--navy)] text-sm">Extra Ceremony Days</h3>
-                <p className="text-xs text-[var(--muted)] mt-0.5">Additional days designated as ceremony-only days</p>
+                <h3 className="font-semibold text-[var(--foreground)] text-sm">Extra Ceremony Days</h3>
+                <p className="text-xs text-[var(--muted-foreground)] mt-0.5">Additional days designated as ceremony-only days</p>
               </div>
-              <Calendar size={16} className="text-[var(--muted)]" />
+              <Calendar size={16} className="text-[var(--muted-foreground)]" />
             </div>
             {addedOverrides.length === 0 ? (
-              <div className="px-5 py-8 text-center text-sm text-[var(--muted)]">
+              <div className="px-5 py-8 text-center text-sm text-[var(--muted-foreground)]">
                 No extra ceremony days added yet.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-muted border-b border-border">
+                  <thead className="border-b bg-neutral-50">
                     <tr>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] font-medium">Date</th>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] font-medium">Day</th>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] hidden md:table-cell font-medium">Note</th>
-                      <th className="px-4 py-2.5 text-left text-xs text-[var(--muted)] hidden md:table-cell font-medium">Added By</th>
-                      <th className="px-4 py-2.5 text-right text-xs text-[var(--muted)] font-medium">Action</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Date</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Day</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Note</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Added By</th>
+                      <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {addedOverrides.map((o) => (
                       <tr key={o.id} className="hover:bg-muted">
-                        <td className="px-4 py-2.5 font-medium text-[var(--navy)]">
+                        <td className="px-5 py-3 font-medium text-[var(--foreground)]">
                           {new Date(o.date).toLocaleDateString("en-GH", { day: "numeric", month: "long", year: "numeric" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--muted)]">
+                        <td className="px-5 py-3 text-[var(--muted-foreground)]">
                           {new Date(o.date).toLocaleDateString("en-GH", { weekday: "long" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--muted)] hidden md:table-cell text-xs">{o.note ?? "—"}</td>
-                        <td className="px-4 py-2.5 text-[var(--muted)] hidden md:table-cell text-xs">{o.createdBy.name}</td>
-                        <td className="px-4 py-2.5 text-right">
+                        <td className="px-5 py-3 text-[var(--muted-foreground)] hidden md:table-cell text-xs">{o.note ?? "—"}</td>
+                        <td className="px-5 py-3 text-[var(--muted-foreground)] hidden md:table-cell text-xs">{o.createdBy.name}</td>
+                        <td className="px-5 py-3 text-right">
                           <button
                             onClick={() => handleRemoveDate(o.id)}
                             disabled={dateActionLoading === o.id}
-                            className="p-1.5 rounded bg-danger/10 text-danger hover:bg-danger/15 disabled:opacity-50"
+                            className="p-1.5 rounded bg-red-50 text-red-700 hover:bg-red-50 disabled:opacity-50"
                             title="Remove"
                           >
                             <Trash2 size={13} />
@@ -591,7 +603,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
               title={addDateMode === "EXCLUDE" ? "Exclude Automatic Ceremony Day" : "Add Extra Ceremony Day"}
               onClose={() => setShowAddDate(false)}
             >
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted-foreground)]">
                 {addDateMode === "EXCLUDE"
                   ? "This automatic first Saturday will no longer be a ceremony day — it becomes bookable for regular events instead."
                   : "This day will be blocked for general bookings and available for ceremony bookings."}
@@ -607,7 +619,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                     className="text-sm"
                   />
                   {addDateMode === "EXCLUDE" && (
-                    <p className="text-[11px] text-[var(--muted)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       To exclude a different automatic date, close this window and choose Exclude beside that date.
                     </p>
                   )}
@@ -621,7 +633,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                     placeholder={addDateMode === "EXCLUDE" ? "e.g. Public holiday" : "e.g. Special event date"}
                   />
                 </div>
-                {dateError && <p className="text-xs text-danger">{dateError}</p>}
+                {dateError && <p className="text-xs text-red-700">{dateError}</p>}
                 <Button
                   onClick={handleAddDate}
                   disabled={!newDate || dateActionLoading === "add"}
@@ -645,19 +657,13 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
 
       {/* Header row */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="flex gap-1 overflow-x-auto pb-1 flex-1">
-          {STATUS_TABS.map((t) => (
-            <button
-              key={t}
-              onClick={() => setActiveTab(t)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
-                activeTab === t ? "bg-[var(--navy)] text-white" : "bg-muted text-[var(--muted)] hover:bg-muted"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <FilterPills
+          label="Status"
+          className="flex-1"
+          options={STATUS_TABS.map((status) => ({ value: status, label: STATUS_TAB_LABELS[status] }))}
+          value={activeTab}
+          onChange={(value) => setActiveTab(value as typeof activeTab)}
+        />
         <div className="flex gap-2">
           <Input
             value={search}
@@ -676,39 +682,39 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
       </div>
 
       {globalError && (
-        <div className="bg-danger/10 border border-danger/30 rounded-lg p-3 text-sm text-danger">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
           {globalError}
         </div>
       )}
 
       {globalWarning && (
-        <div className="bg-warning/10 border border-warning/30 rounded-lg p-3 text-sm text-warning">
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-700">
           {globalWarning}
         </div>
       )}
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden p-0 gap-0">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted border-b border-border">
+            <thead className="border-b bg-neutral-50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] w-5 font-medium"></th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] font-medium">Name</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] hidden md:table-cell font-medium">Contact</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] font-medium">Type</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] hidden md:table-cell font-medium">Venue</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] font-medium">Amount</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] font-medium">Status</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] hidden lg:table-cell font-medium">Requested</th>
-                <th className="px-4 py-3 text-left text-xs text-[var(--muted)] hidden lg:table-cell font-medium">Expires</th>
-                <th className="px-4 py-3 text-right text-xs text-[var(--muted)] font-medium">Actions</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 w-5"></th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Name</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Contact</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Type</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Venue</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Amount</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden lg:table-cell">Requested</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden lg:table-cell">Expires</th>
+                <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={10} className="px-4 py-8 text-center text-[var(--muted)] text-sm">
+                  <td colSpan={10} className="px-5 py-8 text-center text-[var(--muted-foreground)] text-sm">
                     No codes found.
                   </td>
                 </tr>
@@ -720,46 +726,46 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                     <td className="px-3 py-3">
                       <button
                         onClick={() => toggleExpand(c.id)}
-                        className="p-0.5 rounded text-[var(--muted)] hover:text-[var(--navy)]"
+                        className="p-0.5 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                         title={expanded.has(c.id) ? "Collapse" : "Expand"}
                       >
                         {expanded.has(c.id) ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                       </button>
                     </td>
-                    <td className="px-4 py-3">
-                      <p className="font-medium text-[var(--navy)]">{c.requesterName}</p>
-                      <p className="text-xs text-[var(--muted)] md:hidden">{c.requesterPhone}</p>
+                    <td className="px-5 py-3">
+                      <p className="font-medium text-[var(--foreground)]">{c.requesterName}</p>
+                      <p className="text-xs text-[var(--muted-foreground)] md:hidden">{c.requesterPhone}</p>
                     </td>
-                    <td className="px-4 py-3 hidden md:table-cell">
+                    <td className="px-5 py-3 hidden md:table-cell">
                       <p className="text-xs">{c.requesterEmail}</p>
-                      <p className="text-xs text-[var(--muted)]">{c.requesterPhone}</p>
+                      <p className="text-xs text-[var(--muted-foreground)]">{c.requesterPhone}</p>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-3">
                       <span className="text-xs font-medium">
-                        {c.ceremonyType === "WEDDING" ? "Wedding" : "Naming"}
+                        {ceremonyLabel(c.ceremonyType)}
                       </span>
                     </td>
-                    <td className="px-4 py-3 hidden md:table-cell text-xs">
+                    <td className="px-5 py-3 hidden md:table-cell text-xs">
                       {c.facility?.name ?? "—"}
                     </td>
-                    <td className="px-4 py-3 text-xs font-medium">
+                    <td className="px-5 py-3 text-xs font-medium">
                       {c.amountPaid != null ? formatCurrency(c.amountPaid) : "—"}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-5 py-3">
                       <CeremonyCodeStatus status={c.status} />
                     </td>
-                    <td className="px-4 py-3 hidden lg:table-cell text-xs text-[var(--muted)]">
+                    <td className="px-5 py-3 hidden lg:table-cell text-xs text-[var(--muted-foreground)]">
                       {fmt(c.createdAt)}
                     </td>
-                    <td className="px-4 py-3 hidden lg:table-cell text-xs text-[var(--muted)]">
+                    <td className="px-5 py-3 hidden lg:table-cell text-xs text-[var(--muted-foreground)]">
                       {c.expiresAt ? fmt(c.expiresAt) : "—"}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-5 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         {/* Receipt */}
                         {c.receiptUrl && (
                           <a href={c.receiptUrl} target="_blank" rel="noopener noreferrer" title="View receipt"
-                            className="p-1.5 rounded bg-warning/10 text-warning hover:bg-warning/15">
+                            className="p-1.5 rounded bg-amber-50 text-amber-700 hover:bg-amber-50">
                             <Receipt size={13} />
                           </a>
                         )}
@@ -768,7 +774,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                           <button
                             onClick={() => { setEditTarget(c); setEditError(null); }}
                             title="Edit details"
-                            className="p-1.5 rounded bg-muted text-[var(--muted)] hover:bg-muted"
+                            className="p-1.5 rounded bg-muted text-[var(--muted-foreground)] hover:bg-muted"
                           >
                             <Pencil size={13} />
                           </button>
@@ -779,7 +785,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                             onClick={() => doRegenerate(c.id)}
                             disabled={actionLoading === c.id + "regen"}
                             title="Regenerate code"
-                            className="p-1.5 rounded bg-inventory/10 text-inventory hover:bg-inventory/15 disabled:opacity-50"
+                            className="p-1.5 rounded bg-violet-50 text-violet-700 hover:bg-violet-50 disabled:opacity-50"
                           >
                             <RotateCcw size={13} />
                           </button>
@@ -787,32 +793,32 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                         {/* Status actions */}
                         {c.status === "PENDING" && (
                           <button onClick={() => doAction(c.id, "activate")} disabled={actionLoading === c.id + "activate"}
-                            title="Activate" className="p-1.5 rounded bg-success/15 text-success hover:bg-success/25 disabled:opacity-50">
+                            title="Activate" className="p-1.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-50">
                             <Check size={13} />
                           </button>
                         )}
                         {c.status === "ACTIVE" && (
                           <>
                             <button onClick={() => doAction(c.id, "resend")} disabled={actionLoading === c.id + "resend"}
-                              title="Resend" className="p-1.5 rounded bg-info/15 text-info hover:bg-info/25 disabled:opacity-50">
+                              title="Resend" className="p-1.5 rounded bg-blue-50 text-blue-700 hover:bg-blue-100 disabled:opacity-50">
                               <RefreshCw size={13} />
                             </button>
                             <button onClick={() => doAction(c.id, "revoke")} disabled={actionLoading === c.id + "revoke"}
-                              title="Revoke" className="p-1.5 rounded bg-danger/15 text-danger hover:bg-danger/25 disabled:opacity-50">
+                              title="Revoke" className="p-1.5 rounded bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50">
                               <X size={13} />
                             </button>
                           </>
                         )}
                         {c.status === "USED" && c.bookingId && (
                           <Link href={`/bookings/${c.bookingId}`}
-                            className="text-xs text-[var(--gold)] hover:underline whitespace-nowrap">
+                            className="text-xs text-[var(--brand)] hover:underline whitespace-nowrap">
                             View booking →
                           </Link>
                         )}
                         {/* Delete — not for USED */}
                         {c.status !== "USED" && (
                           <button onClick={() => setDeleteTarget(c)} title="Delete"
-                            className="p-1.5 rounded bg-danger/10 text-danger hover:bg-danger/15">
+                            className="p-1.5 rounded bg-red-50 text-red-700 hover:bg-red-50">
                             <Trash2 size={13} />
                           </button>
                         )}
@@ -826,37 +832,37 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                       <td colSpan={10} className="px-6 py-3">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 text-xs">
                           <div>
-                            <span className="text-[var(--muted)] font-medium uppercase tracking-wide">Code</span>
+                            <span className="text-[var(--muted-foreground)] font-medium uppercase tracking-wide">Code</span>
                             <div className="flex items-center mt-0.5">
-                              <span className="font-mono font-medium text-[var(--navy)] tracking-widest">{c.code}</span>
+                              <span className="font-mono font-medium text-[var(--foreground)] tracking-widest">{c.code}</span>
                               <CopyButton value={c.code} />
                             </div>
                           </div>
                           {c.activatedBy && (
                             <div>
-                              <span className="text-[var(--muted)] font-medium uppercase tracking-wide">Activated By</span>
-                              <p className="mt-0.5 text-[var(--navy)]">{c.activatedBy.name}</p>
+                              <span className="text-[var(--muted-foreground)] font-medium uppercase tracking-wide">Activated By</span>
+                              <p className="mt-0.5 text-[var(--foreground)]">{c.activatedBy.name}</p>
                             </div>
                           )}
                           {c.notes && (
                             <div className="sm:col-span-2 lg:col-span-1">
-                              <span className="text-[var(--muted)] font-medium uppercase tracking-wide">Notes</span>
+                              <span className="text-[var(--muted-foreground)] font-medium uppercase tracking-wide">Notes</span>
                               <p className="mt-0.5 text-[var(--slate)] whitespace-pre-wrap">{c.notes}</p>
                             </div>
                           )}
                           {c.receiptUrl && (
                             <div>
-                              <span className="text-[var(--muted)] font-medium uppercase tracking-wide">Receipt</span>
+                              <span className="text-[var(--muted-foreground)] font-medium uppercase tracking-wide">Receipt</span>
                               <div className="mt-0.5">
                                 <a href={c.receiptUrl} target="_blank" rel="noopener noreferrer"
-                                  className="text-[var(--gold)] hover:underline">View payment receipt →</a>
+                                  className="text-[var(--brand)] hover:underline">View payment receipt →</a>
                               </div>
                             </div>
                           )}
                           {c.expiresAt && (
                             <div>
-                              <span className="text-[var(--muted)] font-medium uppercase tracking-wide">Expires</span>
-                              <p className="mt-0.5 text-[var(--navy)]">{fmt(c.expiresAt)}</p>
+                              <span className="text-[var(--muted-foreground)] font-medium uppercase tracking-wide">Expires</span>
+                              <p className="mt-0.5 text-[var(--foreground)]">{fmt(c.expiresAt)}</p>
                             </div>
                           )}
                         </div>
@@ -870,7 +876,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
         </div>
       </Card>
 
-      <p className="text-xs text-[var(--muted)] text-right">
+      <p className="text-xs text-[var(--muted-foreground)] text-right">
         {filtered.length} of {total} total
       </p>
 

@@ -32,16 +32,16 @@ export default function SiteSettingsClient({
   }
 
   return (
-    <Card className="space-y-6 rounded-[1.25rem] p-5 sm:p-6">
+    <Card className="gap-6 rounded-xl p-5 sm:p-6">
       <div>
-        <h2 className="mb-1 text-base font-medium tracking-tight text-[var(--navy)]">Office contact</h2>
-        <p className="text-sm text-[var(--muted)]">
+        <h2 className="mb-1 text-base font-semibold tracking-tight text-[var(--foreground)]">Office contact</h2>
+        <p className="text-sm text-[var(--muted-foreground)]">
           Displayed on public-facing pages so visitors can reach the office.
         </p>
       </div>
 
       {message && (
-        <div role={message.type === "error" ? "alert" : "status"} className={`p-3 rounded-xl text-sm ${message.type === "success" ? "bg-success/10 text-success border border-success/30" : "bg-danger/10 text-danger border border-danger/30"}`}>
+        <div role={message.type === "error" ? "alert" : "status"} className={`p-3 rounded-xl text-sm ${message.type === "success" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
           {message.text}
         </div>
       )}
@@ -59,7 +59,7 @@ export default function SiteSettingsClient({
             placeholder="+233 XX XXX XXXX"
             disabled={!canEdit}
           />
-          <p className="text-xs text-[var(--muted)] mt-1">Shown on public booking and ceremony pages.</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Shown on public booking and ceremony pages.</p>
         </div>
 
         <div>
@@ -74,7 +74,7 @@ export default function SiteSettingsClient({
             placeholder="office@firstlovecenter.org"
             disabled={!canEdit}
           />
-          <p className="text-xs text-[var(--muted)] mt-1">Shown on public pages and used in system notifications.</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Shown on public pages and used in system notifications.</p>
         </div>
 
         {canEdit && (

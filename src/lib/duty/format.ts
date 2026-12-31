@@ -22,3 +22,9 @@ export function formatDutyDate(date: Date): string {
     year: "numeric",
   });
 }
+
+export const DUTY_STATUS_LABELS: Record<string, string> = {
+  ACTIVE: "In progress",
+  COMPLETED: "All tasks done",
+  SIGNED_OFF: "Signed off",
+};

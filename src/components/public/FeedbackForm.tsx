@@ -106,23 +106,23 @@ export default function FeedbackForm({
   if (submittedId) {
     return (
       <div className="py-10 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto">
-          <CheckCircle2 size={32} className="text-success" />
+        <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto">
+          <CheckCircle2 size={32} className="text-emerald-700" />
         </div>
-        <h3 className="font-display text-2xl font-bold text-[var(--navy)]">
+        <h3 className="font-display text-2xl font-bold text-[var(--foreground)]">
           Submission Received
         </h3>
-        <p className="text-[var(--slate)] dark:text-gray-300 max-w-md mx-auto">
+        <p className="text-[var(--slate)] max-w-md mx-auto">
           {wasAnonymous
             ? "Thank you. Your submission was received anonymously. Because no contact details were provided, we cannot follow up with you directly."
             : "Thank you. We have received your submission and may contact you using the details you provided if follow-up is needed."}
         </p>
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-[var(--muted-foreground)]">
           Reference: <strong>{submittedId.slice(0, 8).toUpperCase()}</strong>
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold mt-2 text-[var(--navy)] dark:text-[var(--gold)]"
+          className="inline-flex items-center gap-2 text-sm font-semibold mt-2 text-[var(--foreground)] "
         >
           ← Back to home
         </Link>
@@ -134,8 +134,8 @@ export default function FeedbackForm({
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {serverError && <div className="alert alert-error">{serverError}</div>}
 
-      <Card className="p-4 md:p-5 space-y-4">
-        <p className="text-xs uppercase tracking-wider font-bold text-[var(--muted)]">
+      <Card className="p-4 md:p-5 gap-4">
+        <p className="text-xs uppercase tracking-wider font-bold text-[var(--muted-foreground)]">
           Submission Details
         </p>
 
@@ -172,7 +172,7 @@ export default function FeedbackForm({
             placeholder="Brief summary of your complaint or feedback"
           />
           {errors.subject && (
-            <p className="text-xs text-danger mt-1">{errors.subject.message}</p>
+            <p className="text-xs text-red-700 mt-1">{errors.subject.message}</p>
           )}
         </div>
 
@@ -185,26 +185,26 @@ export default function FeedbackForm({
             placeholder="Describe your experience, concern, or suggestion in detail..."
           />
           {errors.message && (
-            <p className="text-xs text-danger mt-1">{errors.message.message}</p>
+            <p className="text-xs text-red-700 mt-1">{errors.message.message}</p>
           )}
         </div>
       </Card>
 
-      <Card className="p-4 md:p-5 space-y-4">
-        <p className="text-xs uppercase tracking-wider font-bold text-[var(--muted)]">
+      <Card className="p-4 md:p-5 gap-4">
+        <p className="text-xs uppercase tracking-wider font-bold text-[var(--muted-foreground)]">
           Your Identity
         </p>
 
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium text-[var(--navy)] mb-2">
+          <legend className="text-sm font-medium text-[var(--foreground)] mb-2">
             Would you like to stay anonymous?
           </legend>
           <label className="flex items-center gap-2 text-sm cursor-pointer">
-            <input type="radio" value="no" {...register("isAnonymous")} className="accent-[var(--navy)]" />
+            <input type="radio" value="no" {...register("isAnonymous")} className="accent-[var(--foreground)]" />
             No — I want to be contacted if needed
           </label>
           <label className="flex items-center gap-2 text-sm cursor-pointer">
-            <input type="radio" value="yes" {...register("isAnonymous")} className="accent-[var(--navy)]" />
+            <input type="radio" value="yes" {...register("isAnonymous")} className="accent-[var(--foreground)]" />
             Yes — keep me anonymous
           </label>
         </fieldset>
@@ -215,7 +215,7 @@ export default function FeedbackForm({
               <Label htmlFor="fb-name">Your Name</Label>
               <Input id="fb-name" {...register("submitterName")} placeholder="Full name" />
               {errors.submitterName && (
-                <p className="text-xs text-danger mt-1">{errors.submitterName.message}</p>
+                <p className="text-xs text-red-700 mt-1">{errors.submitterName.message}</p>
               )}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -239,16 +239,16 @@ export default function FeedbackForm({
               </div>
             </div>
             {errors.submitterEmail && (
-              <p className="text-xs text-danger">{errors.submitterEmail.message}</p>
+              <p className="text-xs text-red-700">{errors.submitterEmail.message}</p>
             )}
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-[var(--muted-foreground)]">
               Provide at least one of email or phone so we can reach you.
             </p>
           </div>
         )}
       </Card>
 
-      <Button type="submit" variant="gold" className="w-full" disabled={isSubmitting}>
+      <Button type="submit" variant="brand" className="w-full" disabled={isSubmitting}>
         {isSubmitting ? "Submitting…" : "Submit Feedback"}
       </Button>
     </form>

@@ -46,19 +46,16 @@ export default async function SuperAdminUsersPage(
   const total = await prisma.user.count({ where: { isPatron: true } });
 
   return (
-    <div className="space-y-6 animate-fade-in relative">
+    <div className="space-y-6">
 
       <PageHeader
-        variant="hero"
-        eyebrow="Administration"
         title="Manage Users"
         description={`${total} patron${total !== 1 ? "s" : ""} registered`}
         actions={<AddPatronModal />}
-        className="relative z-10"
       />
 
       {/* Filters */}
-      <Card className="p-5 relative z-10">
+      <Card className="p-5">
         <form method="get" className="flex flex-col sm:flex-row gap-2 items-start sm:items-center flex-wrap">
           <Input
             name="q"
@@ -82,11 +79,11 @@ export default async function SuperAdminUsersPage(
           )}
         </form>
         {patrons.length !== total && (
-          <p className="text-xs text-[var(--muted)] mt-2">Showing {patrons.length} of {total} patrons</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-2">Showing {patrons.length} of {total} patrons</p>
         )}
       </Card>
 
-      <Card className="overflow-hidden relative z-10">
+      <Card className="overflow-hidden p-0 gap-0">
         {patrons.length === 0 ? (
           <DataTableEmpty><p>No patrons found</p></DataTableEmpty>
         ) : (
@@ -105,7 +102,7 @@ export default async function SuperAdminUsersPage(
             <tbody>
               {patrons.map((p) => (
                 <tr key={p.id}>
-                  <td className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">{p.name}</td>
+                  <td className="font-medium text-[var(--foreground)] ">{p.name}</td>
                   <td>{p.email}</td>
                   <td>{p.phone ?? "—"}</td>
                   <td>{p._count.patronBookings}</td>

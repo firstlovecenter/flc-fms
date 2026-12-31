@@ -54,7 +54,7 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
   return (
     <div className="space-y-6 w-full max-w-4xl">
       <div className="flex items-start sm:items-center gap-4 flex-wrap">
-        <Link href="/facilities" className="p-2 rounded-lg hover:bg-muted text-[var(--muted)]">
+        <Link href="/facilities" className="p-2 rounded-lg hover:bg-muted text-[var(--muted-foreground)]">
           <ArrowLeft size={20} />
         </Link>
         <div className="flex-1">
@@ -85,7 +85,7 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
       </div>
       {/* Status banners */}
       {facility.underMaintenance && (
-        <div className="bg-maintenance/10 border border-maintenance/25 rounded-lg p-4 flex items-center gap-3 text-maintenance">
+        <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 flex items-center gap-3 text-orange-700">
           <Wrench size={18} className="shrink-0" />
           <div>
             <p className="font-medium">This facility is currently under maintenance and cannot be booked.</p>
@@ -101,14 +101,14 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
         </div>
       )}
       {!facility.isActive && (
-        <div className="bg-[var(--cream)] border border-[var(--border)] rounded-lg p-4 text-[var(--slate)]">
+        <div className="bg-[var(--secondary)] border border-[var(--border)] rounded-lg p-4 text-[var(--slate)]">
           This facility is inactive.
         </div>
       )}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Category pricing */}
         <Card className="p-5">
-          <h3 className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide mb-3">Category Pricing</h3>
+          <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide mb-3">Category Pricing</h3>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-[var(--slate)]">Active categories</span>
@@ -119,22 +119,22 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
               <span className="font-semibold">{facility.timeSlots.length}</span>
             </div>
             {facility.pricing.length === 0 ? (
-              <p className="text-xs text-[var(--muted)] pt-1">No category mapping yet.</p>
+              <p className="text-xs text-[var(--muted-foreground)] pt-1">No category mapping yet.</p>
             ) : (
-              <p className="text-xs text-[var(--muted)] pt-1">{facility.pricing.slice(0, 2).map((p) => p.category.replace(/_/g, " ")).join(", ")}{facility.pricing.length > 2 ? "..." : ""}</p>
+              <p className="text-xs text-[var(--muted-foreground)] pt-1">{facility.pricing.slice(0, 2).map((p) => p.category.replace(/_/g, " ")).join(", ")}{facility.pricing.length > 2 ? "..." : ""}</p>
             )}
           </div>
         </Card>
 
         {/* Capacity & Hours */}
         <Card className="p-5">
-          <h3 className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide mb-3">Details</h3>
+          <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide mb-3">Details</h3>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2 text-[var(--slate)]">
-              <Users size={14} /> Capacity: <span className="font-semibold text-[var(--navy)]">{facility.capacity.toLocaleString()}</span>
+              <Users size={14} /> Capacity: <span className="font-semibold text-[var(--foreground)]">{facility.capacity.toLocaleString()}</span>
             </div>
             <div className="flex items-center gap-2 text-[var(--slate)]">
-              <Clock size={14} /> Hours: <span className="font-semibold text-[var(--navy)]">{facility.availableFrom}–{facility.availableTo}</span>
+              <Clock size={14} /> Hours: <span className="font-semibold text-[var(--foreground)]">{facility.availableFrom}–{facility.availableTo}</span>
             </div>
             <div className="flex items-center gap-2 text-[var(--slate)]">
               <Calendar size={14} />
@@ -142,20 +142,20 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
             </div>
             <div className="flex items-center gap-2 text-[var(--slate)]">
               <span>AC add-on:</span>
-              <span className="font-semibold text-[var(--navy)]">{formatCurrency(Number(facility.acUsageFee ?? 0))}</span>
+              <span className="font-semibold text-[var(--foreground)]">{formatCurrency(Number(facility.acUsageFee ?? 0))}</span>
             </div>
           </div>
         </Card>
 
         {/* Amenities */}
         <Card className="p-5">
-          <h3 className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide mb-3">Amenities</h3>
+          <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide mb-3">Amenities</h3>
           {facility.amenities.length === 0 ? (
-            <p className="text-sm text-[var(--muted)]">None listed</p>
+            <p className="text-sm text-[var(--muted-foreground)]">None listed</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {facility.amenities.map((a) => (
-                <span key={a} className="text-xs bg-gold-pale text-[var(--navy)] border border-gold px-2 py-0.5 rounded-full">{a}</span>
+                <span key={a} className="text-xs bg-brand-pale text-[var(--foreground)] border border-brand px-2 py-0.5 rounded-full">{a}</span>
               ))}
             </div>
           )}
@@ -172,20 +172,20 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
         return (
           <Card className="p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide">
+              <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">
                 Available Time Slots ({facility.timeSlots.length})
               </h3>
               {canManage && (
-                <Link href={`/facilities/${facility.id}/slots`} className="text-xs text-[var(--navy)] hover:underline font-medium">
+                <Link href={`/facilities/${facility.id}/slots`} className="text-xs text-[var(--foreground)] hover:underline font-medium">
                   Manage →
                 </Link>
               )}
             </div>
             {activeDays.length === 0 ? (
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 No time slots configured yet.{" "}
                 {canManage && (
-                  <Link href={`/facilities/${facility.id}/slots`} className="text-[var(--navy)] underline">
+                  <Link href={`/facilities/${facility.id}/slots`} className="text-[var(--foreground)] underline">
                     Add slots →
                   </Link>
                 )}
@@ -193,12 +193,12 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 {activeDays.map(({ label, slots }) => (
-                  <div key={label} className="bg-[var(--cream)] rounded-lg px-3 py-2">
-                    <p className="text-xs font-semibold text-[var(--navy)] mb-1">{label}</p>
+                  <div key={label} className="bg-[var(--secondary)] rounded-lg px-3 py-2">
+                    <p className="text-xs font-semibold text-[var(--foreground)] mb-1">{label}</p>
                     {slots.map((s) => (
                       <p key={s.id} className="text-xs text-[var(--slate)]">
                         {s.startTime}–{s.endTime}
-                        {s.isFlexible ? <span className="text-[var(--muted)] ml-1">(flex)</span> : null}
+                        {s.isFlexible ? <span className="text-[var(--muted-foreground)] ml-1">(flex)</span> : null}
                       </p>
                     ))}
                   </div>
@@ -209,19 +209,19 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
         );
       })()}
       {/* Upcoming bookings */}      <Card className="p-6">
-          <h2 className="font-semibold text-[var(--navy)] mb-4">Upcoming Bookings ({facility.bookings.length})</h2>
+          <h2 className="font-semibold text-[var(--foreground)] mb-4">Upcoming Bookings ({facility.bookings.length})</h2>
           {facility.bookings.length === 0 ? (
-            <p className="text-sm text-[var(--muted)]">No upcoming bookings.</p>
+            <p className="text-sm text-[var(--muted-foreground)]">No upcoming bookings.</p>
           ) : (
             <div className="space-y-2">
               {facility.bookings.map((b) => (
                 <div key={b.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-2 border-b border-[var(--border)] last:border-0">
                   <div>
-                    <p className="text-sm font-medium text-[var(--navy)]">{b.title}</p>
-                    <p className="text-xs text-[var(--muted)]">
+                    <p className="text-sm font-medium text-[var(--foreground)]">{b.title}</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">
                       {formatDateTime(b.startTime)} → {formatDateTime(b.endTime)}
                     </p>
-                    <p className="text-xs text-[var(--muted)]">By: {(b.patron ?? b.user)?.name ?? "Unknown"}</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">By: {(b.patron ?? b.user)?.name ?? "Unknown"}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="text-sm font-semibold">{formatCurrency(Number(b.totalAmount))}</span>
@@ -234,14 +234,14 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
         </Card>
       {/* Open maintenance */}
       {facility.maintenance.length > 0 && (
-        <Card className="p-6 border-maintenance/25">
-          <h2 className="font-semibold text-maintenance mb-4">Open Maintenance ({facility.maintenance.length})</h2>
+        <Card className="p-6 border-orange-200">
+          <h2 className="font-semibold text-orange-700 mb-4">Open Maintenance ({facility.maintenance.length})</h2>
           <div className="space-y-2">
             {facility.maintenance.map((m) => (
-              <div key={m.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-2 border-b border-maintenance/15 last:border-0">
+              <div key={m.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-2 border-b border-orange-200 last:border-0">
                 <div>
                   <p className="text-sm font-medium">{m.title}</p>
-                  <p className="text-xs text-[var(--muted)]">By {m.requestedBy.name}</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">By {m.requestedBy.name}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <StatusBadge status={m.priority} size="xs" />
@@ -255,7 +255,7 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
       {/* Ceremony Configurations */}
       {canManage && (
         <div className="space-y-3">
-          <h2 className="font-semibold text-[var(--navy)]">Ceremony Configurations</h2>
+          <h2 className="font-semibold text-[var(--foreground)]">Ceremony Configurations</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <CeremonyConfigCard
               facilityId={facility.id}

@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -34,21 +35,15 @@ export default async function EditItemPage(props: { params: Promise<{ id: string
   };
 
   return (
-    <div className="page-container">
-      <div className="page-header">
-        <div>
-          <Link href="/items" className="flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--navy)] mb-1">
-            <ArrowLeft size={14} /> Back to Items & Packages
-          </Link>
-          <h1 className="page-title">Edit Item</h1>
-          <p className="page-subtitle">{item.name}</p>
-        </div>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/items", label: "Items & packages" }}
+        title="Edit item"
+        description={item.name}
+      />
 
-      <Card className="max-w-[640px]">
-        <div className="card-inset">
+      <Card className="p-6">
           <AddItemForm itemId={item.id} defaultValues={defaultValues} storerooms={storerooms.map((s) => ({ id: s.id, name: s.isActive ? s.name : `${s.name} (inactive)` }))} />
-        </div>
       </Card>
     </div>
   );

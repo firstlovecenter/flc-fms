@@ -115,7 +115,7 @@ export default function ReportDashboard({
         <div
           role="group"
           aria-label="Report"
-          className="hidden flex-wrap gap-1 rounded-full border border-border/70 bg-card p-1 shadow-[var(--shadow-xs)] sm:inline-flex"
+          className="hidden flex-wrap gap-1 rounded-full border border-border bg-card p-1 shadow-xs sm:inline-flex"
         >
           {TABS.map((t) => (
             <button
@@ -126,8 +126,8 @@ export default function ReportDashboard({
               className={cn(
                 "h-9 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors",
                 tab === t.id
-                  ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))] shadow-[var(--shadow-xs)]"
-                  : "text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                  ? "bg-red-50 text-red-700 shadow-xs"
+                  : "text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
               )}
             >
               {t.label}
@@ -139,7 +139,7 @@ export default function ReportDashboard({
           <select
             value={tab}
             onChange={(e) => handleTabChange(e.target.value as Tab)}
-            className="h-11 w-full rounded-full border border-border/70 bg-card px-4 text-sm font-medium text-[var(--navy)] shadow-[var(--shadow-xs)]"
+            className="h-11 w-full rounded-full border border-border bg-card px-4 text-sm font-medium text-[var(--foreground)] shadow-xs"
           >
             {TABS.map((t) => (
               <option key={t.id} value={t.id}>{t.label} report</option>
@@ -152,8 +152,8 @@ export default function ReportDashboard({
       </div>
 
       {/* Period */}
-      <div className="flex flex-col gap-3 rounded-[1.25rem] border border-border/70 bg-card p-3 shadow-[var(--shadow-xs)] sm:flex-row sm:flex-wrap sm:items-center">
-        <span className="flex items-center gap-2 px-1 text-sm text-[var(--muted)]">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3 shadow-xs sm:flex-row sm:flex-wrap sm:items-center">
+        <span className="flex items-center gap-2 px-1 text-sm text-[var(--muted-foreground)]">
           <Calendar size={14} /> Period
         </span>
         <div role="group" aria-label="Period" className="flex flex-wrap gap-1.5">
@@ -168,8 +168,8 @@ export default function ReportDashboard({
                 className={cn(
                   "inline-flex h-9 items-center rounded-full border px-3.5 text-xs font-medium transition-colors",
                   active
-                    ? "border-[hsl(var(--btn))] bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))]"
-                    : "border-border/70 bg-card text-[var(--muted)] hover:border-foreground/30 hover:text-[var(--navy)]"
+                    ? "border-red-600 bg-red-50 text-red-700"
+                    : "border-border bg-card text-[var(--muted-foreground)] hover:border-foreground/30 hover:text-[var(--foreground)]"
                 )}
               >
                 {p.label}
@@ -184,7 +184,7 @@ export default function ReportDashboard({
             <Button onClick={handleCustom} className="col-span-2 sm:col-span-1">Apply</Button>
           </div>
         )}
-        {isPending && <span className="text-xs text-[var(--muted)] animate-pulse sm:ml-auto">Updating…</span>}
+        {isPending && <span className="text-xs text-[var(--muted-foreground)] animate-pulse sm:ml-auto">Updating…</span>}
       </div>
 
       <div className={isPending ? "opacity-60 pointer-events-none transition-opacity" : "transition-opacity"}>

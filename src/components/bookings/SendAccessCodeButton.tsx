@@ -45,10 +45,10 @@ export default function SendAccessCodeButton({ bookingId, bookerName }: Props) {
         )}
       </Button>
       {status === "sent" && (
-        <span className="text-xs text-success bg-success/10 px-2 py-1 rounded-full">{message}</span>
+        <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">{message}</span>
       )}
       {status === "error" && (
-        <span className="text-xs text-danger bg-danger/10 px-2 py-1 rounded-full">{message}</span>
+        <span className="text-xs text-red-700 bg-red-50 px-2 py-1 rounded-full">{message}</span>
       )}
     </div>
   );

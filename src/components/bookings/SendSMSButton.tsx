@@ -69,34 +69,34 @@ export default function SendSMSButton({ bookingId, bookingTitle, bookerName, boo
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.5rem] bg-card shadow-[0_24px_64px_-24px_rgb(28_25_23/0.45)]"
+            className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg border bg-card shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-5 border-b border-[var(--border)] flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-[var(--navy)]">Send SMS</h3>
-                <p className="text-xs text-[var(--muted)] mt-0.5">
+                <h3 className="text-base font-semibold text-[var(--foreground)]">Send SMS</h3>
+                <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                   To: {bookerName} ({bookerPhone})
                 </p>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="p-1 rounded hover:bg-muted">
-                <X size={18} className="text-[var(--muted)]" />
+                <X size={18} className="text-[var(--muted-foreground)]" />
               </button>
             </div>
 
             <div className="p-5 space-y-4">
-              {error && <div className="bg-danger/10 text-danger text-sm rounded-lg p-3 border border-danger/25">{error}</div>}
-              {success && <div className="bg-success/10 text-success text-sm rounded-lg p-3 border border-success/25">{success}</div>}
+              {error && <div className="bg-red-50 text-red-700 text-sm rounded-lg p-3 border border-red-200">{error}</div>}
+              {success && <div className="bg-emerald-50 text-emerald-700 text-sm rounded-lg p-3 border border-emerald-200">{success}</div>}
 
               <div>
-                <label className="block text-xs font-semibold text-[var(--muted)] mb-1.5">Quick Templates</label>
+                <label className="block text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">Quick Templates</label>
                 <div className="flex flex-wrap gap-1.5">
                   {TEMPLATES.map((t) => (
                     <button
                       key={t.label}
                       type="button"
                       onClick={() => applyTemplate(t.template)}
-                      className="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] hover:border-[var(--gold)] hover:text-[var(--gold)] transition-colors"
+                      className="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors"
                     >
                       {t.label}
                     </button>
@@ -105,7 +105,7 @@ export default function SendSMSButton({ bookingId, bookingTitle, bookerName, boo
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[var(--muted)] mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">
                   Message <span className="font-normal">({message.length}/480)</span>
                 </label>
                 <Textarea

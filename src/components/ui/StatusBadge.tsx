@@ -43,12 +43,12 @@ type Status =
 /** Semantic tones — all colors flow from design tokens, dark mode adapts
     automatically because the token channels brighten in `.dark`. */
 const TONE = {
-  success: "bg-success/10 text-success",
-  warning: "bg-warning/15 text-warning",
-  danger:  "bg-danger/10 text-danger",
-  info:    "bg-info/10 text-info",
-  violet:  "bg-inventory/10 text-inventory",
-  orange:  "bg-maintenance/10 text-maintenance",
+  success: "bg-emerald-50 text-emerald-700",
+  warning: "bg-amber-50 text-amber-700",
+  danger:  "bg-red-50 text-red-700",
+  info:    "bg-blue-50 text-blue-700",
+  violet:  "bg-violet-50 text-violet-700",
+  orange:  "bg-orange-50 text-orange-700",
   neutral: "bg-secondary text-secondary-foreground",
 } as const;
 

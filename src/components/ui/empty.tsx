@@ -93,7 +93,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * Convenience empty state: icon + title + description + optional action,
- * composed from the primitives above. The canonical empty state for lists,
+ * The canonical empty state for lists,
  * tables, and panels (use instead of bespoke "No X found" markup).
  */
 function EmptyState({
@@ -110,19 +110,24 @@ function EmptyState({
   className?: string
 }) {
   return (
-    <Empty
+    <div
       className={cn(
-        "rounded-[1.25rem] border border-dashed border-border bg-card/50 py-14",
+        "flex w-full flex-col items-center rounded-lg border bg-card p-8 text-center shadow-sm",
         className
       )}
     >
-      <EmptyHeader>
-        {icon && <EmptyMedia variant="icon">{icon}</EmptyMedia>}
-        <EmptyTitle>{title}</EmptyTitle>
-        {description && <EmptyDescription>{description}</EmptyDescription>}
-      </EmptyHeader>
-      {action && <EmptyContent>{action}</EmptyContent>}
-    </Empty>
+      {icon && (
+        <span
+          aria-hidden
+          className="mb-4 flex size-14 items-center justify-center rounded-full bg-secondary text-muted-foreground [&_svg]:size-8"
+        >
+          {icon}
+        </span>
+      )}
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      {description && <p className="mt-2 max-w-md text-sm text-muted-foreground">{description}</p>}
+      {action && <div className="mt-6 flex flex-wrap justify-center gap-3">{action}</div>}
+    </div>
   )
 }
 

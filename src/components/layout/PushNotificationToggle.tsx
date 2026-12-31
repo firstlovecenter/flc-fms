@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Bell, BellOff, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
@@ -32,16 +33,11 @@ function getValidatedVapidKey() {
   }
 }
 
-const ROUND =
-  "flex size-10 items-center justify-center rounded-full border border-border/70 bg-card shadow-[var(--shadow-xs)] transition-colors";
-const ROW =
-  "flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[0.8rem] font-medium transition-colors";
-
 /**
- * `compact` is the round icon button in the staff header; `row` is a full-width
- * row in the staff sidebar's account panel.
+ * Turns this device's notifications on or off. Shows nothing where the browser
+ * cannot receive them or the server has no push key.
  */
-export default function PushNotificationToggle({ compact, row }: { compact?: boolean; row?: boolean } = {}) {
+export default function PushNotificationToggle({ className }: { className?: string } = {}) {
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">("default");
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -159,96 +155,28 @@ export default function PushNotificationToggle({ compact, row }: { compact?: boo
   // Don't render if push isn't supported or VAPID key isn't set
   if (permission === "unsupported" || !vapidKey) return null;
 
-  // If permission was permanently denied, show disabled state
-  if (permission === "denied") {
-    return compact ? (
-      <button
-        disabled
-        className={`${ROUND} text-[var(--muted)] cursor-not-allowed opacity-70`}
-        title="Notifications blocked — enable in browser settings"
-      >
-        <BellOff size={15} strokeWidth={1.5} />
-      </button>
-    ) : row ? (
-      <button
-        disabled
-        className={`${ROW} text-muted-foreground cursor-not-allowed opacity-70`}
-        title="Notifications blocked — enable in browser settings"
-      >
-        <BellOff size={16} className="opacity-80" />
-        Notifications blocked
-      </button>
-    ) : (
-      <button
-        disabled
-        className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg bg-muted/50 text-muted-foreground cursor-not-allowed"
-        title="Notifications blocked — enable in browser settings"
-      >
-        <BellOff size={16} />
-        <span className="hidden sm:inline">Notifications blocked</span>
-      </button>
-    );
-  }
-
-  if (compact) {
-    return (
-      <button
-        onClick={handleToggle}
-        disabled={loading}
-        aria-label={subscribed ? "Disable push notifications" : "Enable push notifications"}
-        className={`${ROUND} ${subscribed ? "text-[var(--gold)]" : "text-[var(--muted)] hover:text-[var(--navy)]"}`}
-        title={subscribed ? "Disable push notifications" : "Enable push notifications"}
-      >
-        {loading ? (
-          <Loader2 size={17} className="animate-spin" />
-        ) : subscribed ? (
-          <Bell size={17} strokeWidth={1.75} />
-        ) : (
-          <BellOff size={17} strokeWidth={1.75} />
-        )}
-      </button>
-    );
-  }
-
-  if (row) {
-    return (
-      <button
-        type="button"
-        onClick={handleToggle}
-        disabled={loading}
-        className={`${ROW} ${
-          subscribed
-            ? "text-[var(--gold)] hover:bg-[hsl(var(--sb-bg))]"
-            : "text-[hsl(var(--sb-fg))] hover:bg-[hsl(var(--sb-bg))] hover:text-[hsl(var(--sb-fg-strong))]"
-        }`}
-      >
-        {loading ? <Loader2 size={16} className="animate-spin" /> : subscribed ? <Bell size={16} /> : <BellOff size={16} className="opacity-80" />}
-        {subscribed ? "Notifications on" : "Turn on notifications"}
-      </button>
-    );
-  }
+  const blocked = permission === "denied";
+  const Icon = loading ? Loader2 : subscribed && !blocked ? Bell : BellOff;
+  const hint = blocked
+    ? "Notifications are blocked. Allow them in your browser settings."
+    : subscribed
+      ? "Turn off notifications on this device"
+      : "Turn on notifications on this device";
 
   return (
     <button
+      type="button"
       onClick={handleToggle}
-      disabled={loading}
-      className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-colors ${
-        subscribed
-          ? "bg-[rgba(255,66,102,0.12)] text-[var(--gold)]"
-          : "bg-muted/50 text-muted-foreground hover:bg-muted"
-      }`}
-      title={subscribed ? "Disable push notifications" : "Enable push notifications"}
-    >
-      {loading ? (
-        <Loader2 size={16} className="animate-spin" />
-      ) : subscribed ? (
-        <Bell size={16} />
-      ) : (
-        <BellOff size={16} />
+      disabled={loading || blocked}
+      aria-pressed={subscribed && !blocked}
+      title={hint}
+      className={cn(
+        "inline-flex min-h-6 items-center gap-2 text-sm underline disabled:cursor-not-allowed disabled:opacity-60",
+        className
       )}
-      <span className="hidden sm:inline">
-        {loading ? "..." : subscribed ? "Notifications on" : "Notifications off"}
-      </span>
+    >
+      <Icon aria-hidden className={cn("size-4", loading && "animate-spin")} />
+      Notifications
     </button>
   );
 }

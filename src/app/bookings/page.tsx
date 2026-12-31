@@ -105,7 +105,7 @@ export default async function BookingsPage(
     });
 
     return (
-      <div className="space-y-5 animate-fade-in">
+      <div className="space-y-5">
         <BookingsHeader canManage={canManage} />
         <ListControls tab="ceremony" status={searchParams.status} counts={statusCounts} />
 
@@ -217,7 +217,7 @@ export default async function BookingsPage(
   }));
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <BookingsHeader canManage={canManage} />
       <ListControls tab="regular" status={searchParams.status} counts={statusCounts} />
 
@@ -252,7 +252,7 @@ function BookingsHeader({ canManage }: { canManage: boolean }) {
             <Plus size={15} /> Wedding
           </Link>
           <Link href="/bookings/new?type=naming" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-            <Plus size={15} /> Naming
+            <Plus size={15} /> Baby Naming Ceremony
           </Link>
           <Link href="/bookings/new-items" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
             <Plus size={15} /> Items
@@ -262,7 +262,6 @@ function BookingsHeader({ canManage }: { canManage: boolean }) {
           </Link>
         </>
       ) : undefined}
-      className="mb-0"
     />
   );
 }

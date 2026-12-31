@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import PermissionsEditor from "@/components/staff/PermissionsEditor";
 const ROLE_LABELS: Record<string, string> = {
   FACILITY_MANAGER: "Facility Manager",
   BOOKING_MANAGER: "Booking Manager",
-  VICAR: "Vicar",
+  VICAR: "Coordinator",
   STAFF: "Staff",
 };
 
@@ -32,24 +33,14 @@ export default async function StaffPermissionsPage(props: { params: Promise<{ id
   );
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <div className="flex items-center gap-3">
-        <Link
-          href="/staff"
-          aria-label="Back to staff"
-          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "text-[var(--muted)]")}
-        >
-          <ArrowLeft size={20} />
-        </Link>
-        <div>
-          <h1 className="page-title">Staff Permissions</h1>
-          <p className="text-sm page-subtitle">
-            {staff.name} · {staff.email} · {ROLE_LABELS[staff.role] ?? staff.role}
-          </p>
-        </div>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/staff", label: "Staff" }}
+        title="Staff permissions"
+        description={<>{staff.name} · {staff.email} · {ROLE_LABELS[staff.role] ?? staff.role}</>}
+      />
 
-      <div className="rounded-xl border border-info/25 bg-info/10 p-4 text-sm text-info">
+      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-700">
         <strong>Access control:</strong> the role sets a starting point; toggle any permission to customize
         this person&apos;s access. Changes take effect immediately.
       </div>

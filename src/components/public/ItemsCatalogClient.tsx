@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Package, Layers, ShoppingCart, ChevronDown, ChevronUp, ArrowRight, X, Plus, Minus } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ChevronDown, ChevronUp, Layers, Minus, Package, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { cn } from "@/lib/utils";
-
-import { Card } from "@/components/ui/card";
+import { ListingImage, listingCard, listingGrid } from "@/components/public/listing";
+import { cn, formatCurrency } from "@/lib/utils";
 
 type BookableItem = {
   id: string;
@@ -17,14 +16,6 @@ type BookableItem = {
   pricePerUnit: string;
   quantity: number;
   images: string[];
-  tags: string[];
-};
-
-type BundleComponent = {
-  id: string;
-  quantity: number;
-  label: string | null;
-  item: BookableItem;
 };
 
 type BookableBundle = {
@@ -34,11 +25,10 @@ type BookableBundle = {
   tagline: string | null;
   price: string;
   images: string[];
-  tags: string[];
-  components: BundleComponent[];
+  components: { id: string; quantity: number; label: string | null; item: BookableItem }[];
 };
 
-type CartLine = {
+type Line = {
   type: "item" | "bundle";
   id: string;
   name: string;
@@ -56,265 +46,202 @@ export default function ItemsCatalogClient({
   bundles: BookableBundle[];
   mode: "items" | "packages";
 }) {
-  const [cart, setCart] = useState<CartLine[]>([]);
-  const [showCart, setShowCart] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [lines, setLines] = useState<Line[]>([]);
+  const [open, setOpen] = useState(false);
 
-  function addToCart(type: "item" | "bundle", id: string, name: string, unitPrice: number, unit: string) {
-    setCart(prev => {
-      const existing = prev.find(l => l.id === id && l.type === type);
-      if (existing) return prev.map(l => l.id === id && l.type === type ? { ...l, qty: l.qty + 1 } : l);
-      return [...prev, { type, id, name, unitPrice, unit, qty: 1 }];
-    });
-    setShowCart(true);
+  function add(line: Omit<Line, "qty">) {
+    setLines((current) =>
+      current.some((l) => l.id === line.id && l.type === line.type)
+        ? current.map((l) => (l.id === line.id && l.type === line.type ? { ...l, qty: l.qty + 1 } : l))
+        : [...current, { ...line, qty: 1 }]
+    );
+    setOpen(true);
   }
 
-  function updateQty(id: string, type: "item" | "bundle", delta: number) {
-    setCart(prev => prev
-      .map(l => l.id === id && l.type === type ? { ...l, qty: l.qty + delta } : l)
-      .filter(l => l.qty > 0)
+  function changeQty({ id, type }: Line, delta: number) {
+    setLines((current) =>
+      current
+        .map((l) => (l.id === id && l.type === type ? { ...l, qty: l.qty + delta } : l))
+        .filter((l) => l.qty > 0)
     );
   }
 
-  const total = cart.reduce((s, l) => s + l.unitPrice * l.qty, 0);
-  const cartParams = cart.map(l => `${l.type === "item" ? "item" : "bundle"}=${l.id}:${l.qty}`).join(",");
-  const bookUrl = `/guest/book?type=items&lines=${encodeURIComponent(cartParams)}`;
-
   return (
-    <div className="space-y-4">
-      {/* Items grid */}
-      {mode === "items" && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children">
-          {items.map(item => (
-            <ItemCard
-              key={item.id}
-              item={item}
-              onAdd={() => addToCart("item", item.id, item.name, Number(item.pricePerUnit), item.unit)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Bundles grid */}
-      {mode === "packages" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 stagger-children">
-          {bundles.map(bundle => (
-            <BundleCard
-              key={bundle.id}
-              bundle={bundle}
-              expanded={expanded === bundle.id}
-              onToggleExpand={() => setExpanded(prev => prev === bundle.id ? null : bundle.id)}
-              onAdd={() => addToCart("bundle", bundle.id, bundle.name, Number(bundle.price), "package")}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Floating Cart */}
-      {cart.length > 0 && (
-        <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:right-6 sm:left-auto z-50 [filter:drop-shadow(0_8px_24px_rgba(22,26,31,0.18))]">
-          {showCart ? (
-            <Card className="rounded-2xl overflow-hidden w-full sm:w-80 p-0">
-              {/* Cart header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-primary text-primary-foreground">
-                <span className="font-semibold flex items-center gap-2">
-                  <ShoppingCart size={16} /> Your Selection
-                </span>
-                <button onClick={() => setShowCart(false)} aria-label="Collapse cart" className="opacity-70 hover:opacity-100">
-                  <ChevronDown size={18} />
-                </button>
-              </div>
-              {/* Lines */}
-              <div className="divide-y divide-[var(--border)] max-h-64 overflow-y-auto">
-                {cart.map(line => (
-                  <div key={line.id} className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--slate)]">
-                    <div className="flex-1 min-w-0">
-                      <p className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] truncate">{line.name}</p>
-                      <p className="text-[var(--text-muted)]">GH₵{line.unitPrice.toFixed(2)} / {line.unit}</p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <button
-                        onClick={() => updateQty(line.id, line.type, -1)}
-                        aria-label={`Decrease quantity of ${line.name}`}
-                        className="w-6 h-6 rounded-full bg-[var(--cream-dark)] flex items-center justify-center hover:bg-[var(--cream-dark)] dark:bg-slate-800 dark:hover:bg-slate-700"
-                      ><Minus size={12} /></button>
-                      <span className="w-6 text-center font-bold">{line.qty}</span>
-                      <button
-                        onClick={() => updateQty(line.id, line.type, 1)}
-                        aria-label={`Increase quantity of ${line.name}`}
-                        className="w-6 h-6 rounded-full bg-[var(--cream-dark)] flex items-center justify-center hover:bg-[var(--cream-dark)] dark:bg-slate-800 dark:hover:bg-slate-700"
-                      ><Plus size={12} /></button>
-                    </div>
-                    <button
-                      onClick={() => updateQty(line.id, line.type, -line.qty)}
-                      aria-label={`Remove ${line.name} from cart`}
-                      className="text-[var(--text-muted)] hover:text-danger"
-                    ><X size={14} /></button>
-                  </div>
-                ))}
-              </div>
-              {/* Total + CTA */}
-              <div className="px-4 py-3 border-t border-[var(--border)]">
-                <div className="flex justify-between text-sm font-semibold mb-3">
-                  <span>Total estimate</span>
-                  <span className="text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">GH₵{total.toFixed(2)}</span>
-                </div>
-                <Link href={bookUrl} className={cn(buttonVariants({ variant: "gold" }), "w-full gap-2")}>
-                  Book Now <ArrowRight size={15} />
-                </Link>
-                <p className="text-center text-xs text-[var(--text-muted)] mt-2">
-                  Final price confirmed by staff after submission
+    // Room at the end so the selection never covers the last card's button.
+    <div className={cn(lines.length > 0 && "pb-24")}>
+      <div className={listingGrid}>
+        {mode === "items"
+          ? items.map((item) => (
+              <article key={item.id} className={listingCard}>
+                <ListingImage src={item.images[0]} icon={Package} />
+                <h3 className="text-lg font-bold text-stone-900">{item.name}</h3>
+                <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-stone-500">
+                  {item.description}
                 </p>
-              </div>
-            </Card>
-          ) : (
-            <button
-              onClick={() => setShowCart(true)}
-              className="flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm shadow-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
-              <ShoppingCart size={16} />
-              {cart.reduce((s, l) => s + l.qty, 0)} item{cart.reduce((s, l) => s + l.qty, 0) !== 1 ? "s" : ""}
-              <span className="text-[var(--gold)]">• GH₵{total.toFixed(2)}</span>
-              <ChevronUp size={16} />
-            </button>
-          )}
-        </div>
+                <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm">
+                  <span className="text-stone-500">
+                    <span className="font-bold text-stone-900">{formatCurrency(Number(item.pricePerUnit))}</span>{" "}
+                    per {item.unit}
+                  </span>
+                  <span className="text-stone-500">{item.quantity.toLocaleString()} in stock</span>
+                </div>
+                <Button
+                  type="button"
+                  className="mt-5 w-full"
+                  onClick={() =>
+                    add({
+                      type: "item",
+                      id: item.id,
+                      name: item.name,
+                      unitPrice: Number(item.pricePerUnit),
+                      unit: item.unit,
+                    })
+                  }
+                >
+                  <Plus aria-hidden /> Add <span className="sr-only">{item.name}</span>
+                </Button>
+              </article>
+            ))
+          : bundles.map((bundle) => (
+              <article key={bundle.id} className={listingCard}>
+                <ListingImage src={bundle.images[0]} icon={Layers} />
+                <h3 className="text-lg font-bold text-stone-900">{bundle.name}</h3>
+                <div className="flex-1">
+                  <p className="mt-2 text-sm leading-relaxed text-stone-500">
+                    {bundle.description || bundle.tagline}
+                  </p>
+                  <details className="group mt-3 text-sm">
+                    <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1 font-medium text-red-700 hover:underline [&::-webkit-details-marker]:hidden">
+                      What is included ({bundle.components.length})
+                      <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+                    </summary>
+                    <ul className="mt-2 space-y-1.5 text-stone-600">
+                      {bundle.components.map(({ id, quantity, label, item }) => (
+                        <li key={id} className="flex justify-between gap-3">
+                          <span>{label ?? item.name}</span>
+                          <span className="shrink-0 text-stone-500">× {quantity}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+                <div className="mt-4 border-t pt-4 text-sm text-stone-500">
+                  <span className="font-bold text-stone-900">{formatCurrency(Number(bundle.price))}</span> for the
+                  package
+                </div>
+                <Button
+                  type="button"
+                  className="mt-5 w-full"
+                  onClick={() =>
+                    add({
+                      type: "bundle",
+                      id: bundle.id,
+                      name: bundle.name,
+                      unitPrice: Number(bundle.price),
+                      unit: "package",
+                    })
+                  }
+                >
+                  <Plus aria-hidden /> Add <span className="sr-only">{bundle.name}</span>
+                </Button>
+              </article>
+            ))}
+      </div>
+      {lines.length > 0 && (
+        <Selection lines={lines} open={open} onToggle={() => setOpen((value) => !value)} onChangeQty={changeQty} />
       )}
     </div>
   );
 }
 
-// ── Item card ─────────────────────────────────────────────────────────────────
+const stepClass =
+  "flex size-7 items-center justify-center rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100";
 
-function ItemCard({ item, onAdd }: { item: BookableItem; onAdd: () => void }) {
-  const img = item.images[0];
-  return (
-    <Card className="rounded-2xl overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 p-0">
-      {img ? (
-        <img src={img} alt={item.name} className="w-full h-40 object-cover" />
-      ) : (
-        <div className="w-full h-40 flex items-center justify-center bg-gradient-to-br from-[rgba(22,26,31,0.04)] to-[hsl(var(--gold-hsl)/0.08)] dark:from-[hsl(var(--gold-hsl)/0.05)] dark:to-[hsl(var(--gold-hsl)/0.12)]">
-          <Package size={36} className="text-[var(--gold)]" />
-        </div>
-      )}
-      <div className="p-4 flex flex-col flex-1 gap-2">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-base leading-snug">{item.name}</h3>
-          <span className="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-[hsl(var(--gold-hsl)/0.10)] text-[var(--navy)] border border-[hsl(var(--gold-hsl)/0.26)]">
-            {item.quantity} avail.
-          </span>
-        </div>
-        {item.description && (
-          <p className="text-sm text-[var(--slate)] leading-relaxed line-clamp-2">{item.description}</p>
-        )}
-        {item.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto">
-            {item.tags.slice(0, 3).map(t => (
-              <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.06)] text-[var(--text-muted)]">
-                {t}
-              </span>
-            ))}
-          </div>
-        )}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-2 pt-2 border-t border-[var(--border)]">
-          <div>
-            <span className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-lg">GH₵{Number(item.pricePerUnit).toFixed(2)}</span>
-            <span className="text-xs text-[var(--text-muted)] ml-1">/ {item.unit}</span>
-          </div>
-          <Button
-            size="sm"
-            onClick={onAdd}
-            className="w-full sm:w-auto"
-          >
-            <Plus size={13} /> Add
-          </Button>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-// ── Bundle card ───────────────────────────────────────────────────────────────
-
-function BundleCard({
-  bundle,
-  expanded,
-  onToggleExpand,
-  onAdd,
+/** The running selection, kept in reach at the bottom of the screen. */
+function Selection({
+  lines,
+  open,
+  onToggle,
+  onChangeQty,
 }: {
-  bundle: BookableBundle;
-  expanded: boolean;
-  onToggleExpand: () => void;
-  onAdd: () => void;
+  lines: Line[];
+  open: boolean;
+  onToggle: () => void;
+  onChangeQty: (line: Line, delta: number) => void;
 }) {
-  const img = bundle.images[0];
+  const count = lines.reduce((sum, line) => sum + line.qty, 0);
+  const total = lines.reduce((sum, line) => sum + line.unitPrice * line.qty, 0);
+  const query = lines.map((line) => `${line.type}=${line.id}:${line.qty}`).join(",");
+
   return (
-    <Card className="rounded-2xl overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 p-0">
-      {img ? (
-        <img src={img} alt={bundle.name} className="w-full h-44 object-cover" />
-      ) : (
-        <div className="w-full h-44 flex items-center justify-center bg-gradient-to-br from-[rgba(22,26,31,0.05)] to-[hsl(var(--gold-hsl)/0.10)] dark:from-[hsl(var(--gold-hsl)/0.05)] dark:to-[hsl(var(--gold-hsl)/0.15)]">
-          <Layers size={40} className="text-[var(--gold)]" />
-        </div>
-      )}
-      <div className="p-5 flex flex-col flex-1 gap-3">
-        {/* Badge */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[hsl(var(--gold-hsl)/0.12)] text-[var(--navy)] dark:text-[rgba(241,245,249,0.9)] border border-[hsl(var(--gold-hsl)/0.30)]">
-            <Layers size={10} className="inline mr-1" />Package
-          </span>
-          {bundle.tags.slice(0, 2).map(t => (
-            <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.06)] text-[var(--text-muted)]">
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <div>
-          <h3 className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-lg leading-snug">{bundle.name}</h3>
-          {bundle.tagline && <p className="text-sm font-medium text-[var(--gold)]">{bundle.tagline}</p>}
-          {bundle.description && (
-            <p className="text-sm text-[var(--slate)] mt-1 leading-relaxed">{bundle.description}</p>
-          )}
-        </div>
-
-        {/* Components toggle */}
-        <button
-          onClick={onToggleExpand}
-          className="flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)] dark:text-[rgba(232,238,248,0.8)] hover:text-[var(--gold)] transition-colors"
-        >
-          {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-          {bundle.components.length} item{bundle.components.length !== 1 ? "s" : ""} included
-        </button>
-
-        {expanded && (
-          <ul className="space-y-1.5 text-sm pl-1">
-            {bundle.components.map(c => (
-              <li key={c.id} className="flex items-center gap-2 text-[var(--slate)]">
-                <span className="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold shrink-0 bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.08)] text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">
-                  {c.quantity}
-                </span>
-                <span>{c.label ?? c.item.name}</span>
-                <span className="ml-auto text-xs text-[var(--text-muted)]">({c.item.unit})</span>
+    <section
+      aria-label="Your selection"
+      className="fixed inset-x-4 bottom-4 z-40 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl sm:left-auto sm:right-6 sm:w-96"
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-stone-50"
+      >
+        <span className="font-bold text-stone-900">Your selection ({count})</span>
+        <span className="flex items-center gap-2 text-sm font-semibold text-stone-700">
+          {formatCurrency(total)}
+          {open ? <ChevronDown className="size-4" aria-hidden /> : <ChevronUp className="size-4" aria-hidden />}
+        </span>
+      </button>
+      {open && (
+        <div className="border-t border-stone-200">
+          <ul className="max-h-60 divide-y divide-stone-100 overflow-y-auto px-5">
+            {lines.map((line) => (
+              <li key={`${line.type}-${line.id}`} className="flex items-center gap-3 py-3 text-sm">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium text-stone-900">{line.name}</p>
+                  <p className="text-stone-500">
+                    {formatCurrency(line.unitPrice)} per {line.unit}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    className={stepClass}
+                    onClick={() => onChangeQty(line, -1)}
+                    aria-label={`One fewer ${line.name}`}
+                  >
+                    <Minus className="size-3.5" aria-hidden />
+                  </button>
+                  <span className="w-7 text-center font-semibold tabular-nums">{line.qty}</span>
+                  <button
+                    type="button"
+                    className={stepClass}
+                    onClick={() => onChangeQty(line, 1)}
+                    aria-label={`One more ${line.name}`}
+                  >
+                    <Plus className="size-3.5" aria-hidden />
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  className="flex size-7 items-center justify-center rounded-lg text-stone-500 hover:bg-red-50 hover:text-red-700"
+                  onClick={() => onChangeQty(line, -line.qty)}
+                  aria-label={`Remove ${line.name}`}
+                >
+                  <X className="size-4" aria-hidden />
+                </button>
               </li>
             ))}
           </ul>
-        )}
-
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-auto pt-3 border-t border-[var(--border)]">
-          <div>
-            <span className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-xl">GH₵{Number(bundle.price).toFixed(2)}</span>
-            <span className="text-xs text-[var(--text-muted)] ml-1">flat rate</span>
+          <div className="border-t border-stone-200 p-5">
+            <Link
+              href={`/guest/book?type=items&lines=${encodeURIComponent(query)}`}
+              className={cn(buttonVariants({ variant: "brand" }), "w-full")}
+            >
+              Continue to booking <ArrowRight aria-hidden />
+            </Link>
+            <p className="mt-3 text-center text-xs text-stone-500">Our team confirms the final price.</p>
           </div>
-          <Button
-            onClick={onAdd}
-            size="sm"
-            className="w-full sm:w-auto"
-          >
-            <ShoppingCart size={14} /> Select
-          </Button>
         </div>
-      </div>
-    </Card>
+      )}
+    </section>
   );
 }

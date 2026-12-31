@@ -28,7 +28,9 @@ function headerColumns(table: HTMLTableElement): Column[] {
   if (!row) return [];
   const columns: Column[] = [];
   for (const cell of Array.from(row.cells)) {
-    const label = (cell.getAttribute('aria-label') ?? cell.textContent ?? '').trim();
+    const name = (cell.getAttribute('aria-label') ?? cell.textContent ?? '').trim();
+    // The row's buttons speak for themselves.
+    const label = /^actions$/i.test(name) ? '' : name;
     const mobile = cell.getAttribute('data-mobile');
     for (let i = 0; i < cell.colSpan; i++) columns.push({ label, mobile });
   }

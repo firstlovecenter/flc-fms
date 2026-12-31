@@ -79,12 +79,12 @@ export default function AccountManager({ initialAccounts }: { initialAccounts: A
   }
 
   return (
-    <Card className="p-6 space-y-4">
+    <Card className="p-6 gap-4">
       {error && (
-        <div className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
       )}
 
-      <p className="text-xs text-[var(--muted)]">
+      <p className="text-xs text-[var(--muted-foreground)]">
         Accounts can be deactivated but never deleted — they&rsquo;re permanently tied to financial history.
       </p>
 
@@ -100,20 +100,20 @@ export default function AccountManager({ initialAccounts }: { initialAccounts: A
                   placeholder="Account name"
                   autoFocus
                 />
-                <button onClick={handleSave} disabled={isPending} aria-label="Save" className="p-1.5 rounded-lg bg-success/10 text-success hover:bg-success/20">
+                <button onClick={handleSave} disabled={isPending} aria-label="Save" className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
                   <Check size={14} />
                 </button>
-                <button onClick={cancel} aria-label="Cancel" className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted)]">
+                <button onClick={cancel} aria-label="Cancel" className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted-foreground)]">
                   <X size={14} />
                 </button>
               </div>
             ) : (
               <>
                 <div className="flex items-center gap-3">
-                  <span className={`text-sm font-medium ${account.isActive ? "text-[var(--navy)]" : "text-[var(--muted)] line-through"}`}>
+                  <span className={`text-sm font-medium ${account.isActive ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] line-through"}`}>
                     {account.name}
                   </span>
-                  <span className={`text-sm font-semibold tabular-nums ${account.balance >= 0 ? "text-success" : "text-danger"}`}>
+                  <span className={`text-sm font-semibold tabular-nums ${account.balance >= 0 ? "text-emerald-700" : "text-red-700"}`}>
                     {formatCurrency(account.balance)}
                   </span>
                 </div>
@@ -123,8 +123,8 @@ export default function AccountManager({ initialAccounts }: { initialAccounts: A
                     disabled={isPending}
                     className={`text-xs px-3 py-1 rounded-full border transition-colors ${
                       account.isActive
-                        ? "bg-success/10 text-success border-success/25 hover:bg-success/20"
-                        : "bg-muted text-[var(--muted)] border-border hover:bg-muted"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                        : "bg-muted text-[var(--muted-foreground)] border-border hover:bg-muted"
                     }`}
                   >
                     {account.isActive ? "Active" : "Inactive"}
@@ -132,7 +132,7 @@ export default function AccountManager({ initialAccounts }: { initialAccounts: A
                   <button
                     onClick={() => startEdit(account)}
                     aria-label="Edit account"
-                    className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted)] hover:text-[var(--navy)]"
+                    className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   >
                     <Pencil size={13} />
                   </button>
@@ -142,12 +142,12 @@ export default function AccountManager({ initialAccounts }: { initialAccounts: A
           </div>
         ))}
         {accounts.length === 0 && !adding && (
-          <p className="text-sm text-[var(--muted)] py-4 text-center">No accounts added yet.</p>
+          <p className="text-sm text-[var(--muted-foreground)] py-4 text-center">No accounts added yet.</p>
         )}
       </div>
 
       {adding ? (
-        <div className="flex items-center gap-3 py-3 px-4 bg-gold-pale border border-[var(--navy)] rounded-xl flex-wrap">
+        <div className="flex items-center gap-3 py-3 px-4 bg-brand-pale border border-[var(--foreground)] rounded-xl flex-wrap">
           <Input
             className="text-sm flex-1 min-w-[140px]"
             value={name}
@@ -163,7 +163,7 @@ export default function AccountManager({ initialAccounts }: { initialAccounts: A
       ) : (
         <button
           onClick={startAdd}
-          className="flex items-center gap-2 text-sm text-[var(--navy)] hover:text-[var(--gold)] transition-colors py-1"
+          className="flex items-center gap-2 text-sm text-[var(--foreground)] hover:text-[var(--brand)] transition-colors py-1"
         >
           <Plus size={15} /> Add Account
         </button>

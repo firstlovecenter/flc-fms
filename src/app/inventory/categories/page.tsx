@@ -10,14 +10,11 @@ export default async function InventoryCategoriesPage() {
   const categories = await getInventoryCategories();
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
-        variant="hero"
-        eyebrow="Inventory · Categories"
-        title="Item Categories"
-        description={`${categories.length} categor${categories.length !== 1 ? "ies" : "y"} · Organise inventory by type`}
-        className="relative z-10"
-        actions={<Tag size={20} className="text-[hsl(var(--gold-hsl)/0.7)]" />}
+        back={{ href: "/inventory", label: "Inventory" }}
+        title="Item categories"
+        description={`${categories.length} categor${categories.length !== 1 ? "ies" : "y"} for sorting inventory by type`}
       />
 
       {/* Manager */}

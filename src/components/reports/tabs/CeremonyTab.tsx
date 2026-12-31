@@ -12,7 +12,7 @@ import { Card } from "@/components/ui/card";
 const STATUS_COLORS: Record<string, string> = {
   PENDING: "#f59e0b", ACTIVE: "#3b82f6", USED: "#22c55e", EXPIRED: "#ef4444",
 };
-const TYPE_COLORS = ["#1e3a5f", "#c8a35a"];
+const TYPE_COLORS = ["#dc2626", "#f8c022"];
 
 interface Props {
   data: {
@@ -41,15 +41,15 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         {[
-          { label: "Total Codes",      value: data.total,          cls: "text-[var(--navy)]" },
-          { label: "Pending",          value: data.pending,        cls: "text-warning" },
-          { label: "Active",           value: data.activated,      cls: "text-info" },
-          { label: "Used / Booked",    value: data.used,           cls: "text-success" },
-          { label: "Conversion Rate",  value: `${data.conversionRate}%`, cls: "text-[var(--navy)]" },
-          { label: "Revenue Collected", value: formatCurrency(data.totalRevenue), cls: "text-success" },
+          { label: "Total Codes",      value: data.total,          cls: "text-[var(--foreground)]" },
+          { label: "Pending",          value: data.pending,        cls: "text-amber-700" },
+          { label: "Active",           value: data.activated,      cls: "text-blue-700" },
+          { label: "Used / Booked",    value: data.used,           cls: "text-emerald-700" },
+          { label: "Conversion Rate",  value: `${data.conversionRate}%`, cls: "text-[var(--foreground)]" },
+          { label: "Revenue Collected", value: formatCurrency(data.totalRevenue), cls: "text-emerald-700" },
         ].map(({ label, value, cls }) => (
           <Card key={label} className="p-4 border border-[var(--border)]">
-            <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
+            <p className="text-xs font-medium text-[var(--muted-foreground)]">{label}</p>
             <p className={`text-xl font-bold mt-1 ${cls}`}>{value}</p>
           </Card>
         ))}
@@ -59,18 +59,18 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
         {/* Funnel */}
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-[var(--navy)]">Booking Funnel</h3>
+            <h3 className="font-semibold text-[var(--foreground)]">Booking Funnel</h3>
             <a href={downloadUrl} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>Download CSV</a>
           </div>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={funnel}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis dataKey="stage" tick={{ fontSize: 12, fill: "#475569" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <XAxis dataKey="stage" tick={{ fontSize: 12, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 10, fill: "#6b7280" }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={{ borderRadius: 8, fontSize: 12 }} />
               <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                 {funnel.map((_, i) => (
-                  <Cell key={i} fill={["#1e3a5f", "#3b82f6", "#22c55e"][i]} />
+                  <Cell key={i} fill={["#dc2626", "#3b82f6", "#22c55e"][i]} />
                 ))}
               </Bar>
             </BarChart>
@@ -79,9 +79,9 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
 
         {/* Wedding vs Naming */}
         <Card className="p-6">
-          <h3 className="font-semibold text-[var(--navy)] mb-4">Wedding vs Naming</h3>
+          <h3 className="font-semibold text-[var(--foreground)] mb-4">Weddings vs Baby Naming Ceremonies</h3>
           {data.typeBreakdown.length === 0 ? (
-            <p className="text-sm text-[var(--muted)] text-center py-8">No data.</p>
+            <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No data.</p>
           ) : (
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -101,7 +101,7 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
 
       {/* Status breakdown bars */}
       <Card className="p-6">
-        <h3 className="font-semibold text-[var(--navy)] mb-4">Code Status Breakdown</h3>
+        <h3 className="font-semibold text-[var(--foreground)] mb-4">Code Status Breakdown</h3>
         <div className="space-y-3">
           {data.statusBreakdown.map((s) => (
             <div key={s.status} className="flex items-center gap-3">
@@ -111,7 +111,7 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
                   className="h-full rounded-full"
                   style={{
                     width: `${data.total ? (s.count / data.total) * 100 : 0}%`,
-                    background: STATUS_COLORS[s.status] ?? "#9ca3af",
+                    background: STATUS_COLORS[s.status] ?? "#6b7280",
                   }}
                 />
               </div>
@@ -123,25 +123,25 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
 
       {/* Revenue by venue */}
       <Card className="p-6">
-        <h3 className="font-semibold text-[var(--navy)] mb-4">Revenue by Venue</h3>
+        <h3 className="font-semibold text-[var(--foreground)] mb-4">Revenue by Venue</h3>
         {data.revenueByVenue.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] text-center py-8">No data.</p>
+          <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No data.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)]">
-                  <th className="px-2 py-2 text-left text-xs text-[var(--muted)] font-medium">Venue</th>
-                  <th className="px-2 py-2 text-right text-xs text-[var(--muted)] font-medium">Codes</th>
-                  <th className="px-2 py-2 text-right text-xs text-[var(--muted)] font-medium">Amount Paid</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Venue</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Codes</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Amount Paid</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {data.revenueByVenue.map((v) => (
                   <tr key={v.facilityId}>
-                    <td className="px-2 py-2 text-[var(--navy)] font-medium">{v.facilityName}</td>
+                    <td className="px-2 py-2 text-[var(--foreground)] font-medium">{v.facilityName}</td>
                     <td className="px-2 py-2 text-right text-[var(--slate)]">{v.count}</td>
-                    <td className="px-2 py-2 text-right font-semibold text-success">{formatCurrency(v.totalPaid)}</td>
+                    <td className="px-2 py-2 text-right font-semibold text-emerald-700">{formatCurrency(v.totalPaid)}</td>
                   </tr>
                 ))}
               </tbody>

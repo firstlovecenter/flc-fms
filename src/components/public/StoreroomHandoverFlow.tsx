@@ -58,13 +58,13 @@ export default function StoreroomHandoverFlow({ qrToken, storeroomName }: { qrTo
     return (
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="space-y-2 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[hsl(var(--gold-hsl)/0.12)]">
-            <Phone size={24} className="text-[var(--gold)]" />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--brand)_12%,transparent)]">
+            <Phone size={24} className="text-[var(--brand)]" />
           </div>
-          <h2 className="text-xl font-bold text-[var(--navy)]" style={{ fontFamily: "var(--font-display)" }}>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">
             Collect or return items
           </h2>
-          <p className="text-sm text-[var(--muted)]">Enter the phone number you used when booking.</p>
+          <p className="text-sm text-[var(--muted-foreground)]">Enter the phone number you used when booking.</p>
         </div>
         {error && <ErrorBox>{error}</ErrorBox>}
         <form onSubmit={handleLookup} className="space-y-4">
@@ -85,8 +85,8 @@ export default function StoreroomHandoverFlow({ qrToken, storeroomName }: { qrTo
     return (
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold text-[var(--navy)]">Your bookings</h2>
-          <button type="button" onClick={reset} className="text-sm text-[var(--muted)] hover:text-[var(--navy)]">Not you?</button>
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">Your bookings</h2>
+          <button type="button" onClick={reset} className="text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Not you?</button>
         </div>
         {error && <ErrorBox>{error}</ErrorBox>}
         <div className="space-y-3">
@@ -113,14 +113,14 @@ export default function StoreroomHandoverFlow({ qrToken, storeroomName }: { qrTo
   if (step === "done" && result) {
     return (
       <div className="mx-auto max-w-md space-y-6 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/15">
-          <CheckCircle2 size={28} className="text-success" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
+          <CheckCircle2 size={28} className="text-emerald-700" />
         </div>
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-[var(--navy)]" style={{ fontFamily: "var(--font-display)" }}>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">
             {result.mode === "PICKUP" ? "Collection recorded" : "Return recorded"}
           </h2>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-[var(--muted-foreground)]">
             {result.mode === "PICKUP"
               ? "Use the code below to open the storeroom and collect your items."
               : "Use the code below to open the storeroom and put the items back."}
@@ -128,12 +128,12 @@ export default function StoreroomHandoverFlow({ qrToken, storeroomName }: { qrTo
         </div>
 
         {result.accessCode ? (
-          <div className="rounded-2xl border border-[var(--border)] bg-[hsl(var(--gold-hsl)/0.08)] p-6">
-            <p className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <div className="rounded-2xl border border-[var(--border)] bg-[color-mix(in_oklab,var(--brand)_8%,transparent)] p-6">
+            <p className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
               <KeyRound size={13} /> {storeroomName} door code
             </p>
-            <p className="mt-2 font-mono text-4xl font-bold tracking-[0.25em] text-[var(--navy)]">{result.accessCode}</p>
-            <p className="mt-2 text-xs text-[var(--muted)]">We&apos;ve also sent it to you by SMS.</p>
+            <p className="mt-2 font-mono text-4xl font-bold tracking-[0.25em] text-[var(--foreground)]">{result.accessCode}</p>
+            <p className="mt-2 text-xs text-[var(--muted-foreground)]">We&apos;ve also sent it to you by SMS.</p>
           </div>
         ) : (
           <ErrorBox>This storeroom has no door code set up. Please contact the office to be let in.</ErrorBox>
@@ -149,7 +149,7 @@ export default function StoreroomHandoverFlow({ qrToken, storeroomName }: { qrTo
             A staff member will check the items. Your booking is closed once they confirm everything is in order.
           </p>
         )}
-        <p className="text-xs text-[var(--muted)]">Please close the door properly when you leave.</p>
+        <p className="text-xs text-[var(--muted-foreground)]">Please close the door properly when you leave.</p>
         <Button variant="outline" onClick={reset} className="w-full">Done</Button>
       </div>
     );
@@ -164,8 +164,8 @@ function BookingCard({ booking: b, onStart }: { booking: PublicStoreroomBooking;
   return (
     <div className="space-y-3 rounded-xl border border-[var(--border)] p-4">
       <div>
-        <p className="font-semibold text-[var(--navy)]">{b.title}</p>
-        <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--muted)]">
+        <p className="font-semibold text-[var(--foreground)]">{b.title}</p>
+        <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--muted-foreground)]">
           <Clock size={12} /> {fmt(b.startTime)} – {fmt(b.endTime)}
         </p>
       </div>
@@ -178,7 +178,7 @@ function BookingCard({ booking: b, onStart }: { booking: PublicStoreroomBooking;
       )}
       {b.state === "RETURN_OPEN" && (
         <>
-          <p className={cn("text-xs", new Date(b.returnDueAt) < new Date() ? "font-semibold text-danger" : "text-[var(--muted)]")}>
+          <p className={cn("text-xs", new Date(b.returnDueAt) < new Date() ? "font-semibold text-red-700" : "text-[var(--muted-foreground)]")}>
             {new Date(b.returnDueAt) < new Date() ? "Overdue — was due " : "Due back by "}{fmt(b.returnDueAt)}
           </p>
           <Button className="w-full gap-2" onClick={() => onStart("RETURN")}><PackageCheck size={16} /> Return items</Button>
@@ -266,13 +266,13 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <button type="button" onClick={onBack} className="flex items-center gap-1 text-sm text-[var(--muted)] hover:text-[var(--navy)]">
+      <button type="button" onClick={onBack} className="flex items-center gap-1 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
         <ArrowLeft size={14} /> Back
       </button>
 
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--gold)]">{isReturn ? "Return items" : "Collect items"}</p>
-        <h2 className="text-lg font-semibold text-[var(--navy)]">{booking.title}</h2>
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand)]">{isReturn ? "Return items" : "Collect items"}</p>
+        <h2 className="text-lg font-semibold text-[var(--foreground)]">{booking.title}</h2>
       </div>
 
       <section className="space-y-2">
@@ -281,12 +281,12 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
       </section>
 
       <section className="space-y-3">
-        <h3 className="font-semibold text-[var(--navy)]">Item details</h3>
+        <h3 className="font-semibold text-[var(--foreground)]">Item details</h3>
         {booking.items.map((item, idx) => (
           <div key={item.itemId} className="space-y-3 rounded-xl border border-[var(--border)] p-4">
             <div className="flex items-baseline justify-between gap-2">
-              <p className="font-medium text-[var(--navy)]">{item.name}</p>
-              <p className="text-xs text-[var(--muted)]">Booked: {item.quantity} {item.unit}</p>
+              <p className="font-medium text-[var(--foreground)]">{item.name}</p>
+              <p className="text-xs text-[var(--muted-foreground)]">Booked: {item.quantity} {item.unit}</p>
             </div>
             <div>
               <Label htmlFor={`qty-${item.itemId}`}>{isReturn ? "Quantity returned" : "Quantity collected"}</Label>
@@ -300,7 +300,7 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
                   <label key={c.value} className={cn(
                     "flex cursor-pointer items-center justify-center rounded-lg border px-2 py-2 text-sm transition-colors",
                     lines[idx].condition === c.value
-                      ? "border-[var(--navy)] bg-[var(--cream)] font-semibold text-[var(--navy)]"
+                      ? "border-[var(--foreground)] bg-[var(--secondary)] font-semibold text-[var(--foreground)]"
                       : "border-[var(--border)] text-[var(--slate)]",
                   )}>
                     <input type="radio" className="sr-only" name={`cond-${item.itemId}`} value={c.value}
@@ -316,7 +316,7 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
 
       <section className="space-y-2">
         <Label>{isReturn ? "Photos of the items *" : "Photos of the items (optional)"}</Label>
-        <p className="text-xs text-[var(--muted)]">
+        <p className="text-xs text-[var(--muted-foreground)]">
           {isReturn ? "Take a clear photo showing the items you are returning." : "A photo helps if anything was already damaged."}
         </p>
         <input ref={fileRef} type="file" accept="image/*" capture="environment" multiple className="hidden"
@@ -328,7 +328,7 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`${url}?w=300&h=300&fit=crop`} alt="Item photo" className="h-full w-full object-cover" />
                 <button type="button" aria-label="Remove photo" onClick={() => setPhotos((p) => p.filter((x) => x !== url))}
-                  className="absolute right-1 top-1 rounded-full bg-card p-1 text-[var(--navy)] shadow">
+                  className="absolute right-1 top-1 rounded-full bg-card p-1 text-[var(--foreground)] shadow">
                   <X size={12} />
                 </button>
               </div>
@@ -337,7 +337,7 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
         )}
         {photos.length < 6 && (
           <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
-            className="flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] py-6 text-sm text-[var(--slate)] hover:bg-[var(--cream)]">
+            className="flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] py-6 text-sm text-[var(--slate)] hover:bg-[var(--secondary)]">
             {uploading ? <Loader2 size={20} className="animate-spin" /> : <Camera size={20} />}
             {uploading ? "Uploading…" : photos.length ? "Add another photo" : "Take or attach a photo"}
           </button>
@@ -351,8 +351,8 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
       </section>
 
       <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--border)] p-4">
-        <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--navy)]" />
-        <span className="text-sm text-[var(--navy)]">
+        <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--foreground)]" />
+        <span className="text-sm text-[var(--foreground)]">
           {isReturn
             ? "I confirm that I am returning the items listed above, in the condition described."
             : "I confirm that I am collecting the items listed above and will return them by the due time."}
@@ -364,15 +364,15 @@ function HandoverForm({ token, booking, mode, onBack, onDone }: {
       <Button type="submit" className="w-full gap-2" disabled={submitting || uploading || !confirmed || name.trim().length < 2}>
         {submitting ? <><Loader2 size={16} className="animate-spin" /> Submitting…</> : <><KeyRound size={16} /> Submit and get door code</>}
       </Button>
-      <p className="text-center text-xs text-[var(--muted)]">The date and time are recorded automatically.</p>
+      <p className="text-center text-xs text-[var(--muted-foreground)]">The date and time are recorded automatically.</p>
     </form>
   );
 }
 
 function ErrorBox({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-lg border border-danger/25 bg-danger/10 p-3 text-sm text-danger">{children}</div>;
+  return <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{children}</div>;
 }
 
 function Note({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-lg bg-[var(--cream)] px-3 py-2 text-xs text-[var(--slate)]">{children}</p>;
+  return <p className="rounded-lg bg-[var(--secondary)] px-3 py-2 text-xs text-[var(--slate)]">{children}</p>;
 }

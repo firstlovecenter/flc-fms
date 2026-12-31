@@ -45,13 +45,12 @@ export default async function ReportsPage(
     ]);
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
 
       {/* Header */}
       <PageHeader
         title="Reports"
         description="Finance, bookings, facilities, inventory and maintenance over a period you choose. Download any report as CSV."
-        className="mb-0"
         actions={
           <Link
             href="/reports/subscriptions"

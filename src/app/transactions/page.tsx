@@ -168,7 +168,7 @@ export default async function TransactionsPage(
       : expenseStatusCounts.find((c) => c.status === s)?._count._all ?? 0;
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Transactions"
         description={
@@ -200,33 +200,28 @@ export default async function TransactionsPage(
             )}
           </>
         }
-        className="mb-0"
       />
 
       {/* Balances */}
       {canApproveExpenses && (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-          <div className="col-span-2 lg:col-span-1">
-            <StatCard
-              hero
-              label="Available balance"
-              value={formatCurrency(availableBalance)}
-              icon={<Wallet size={16} />}
-              sub={availableBalance >= 0 ? "Operating account, after savings" : "Overdrawn — check approvals"}
-            />
-          </div>
-          <StatCard label="Total income" value={formatCurrency(totalIncome)} color="finance" icon={<ArrowDownLeft size={16} />} href={tabHref("income")} sub="Recorded + paid bookings" />
-          <StatCard label="Approved expenses" value={formatCurrency(totalApprovedExpenses)} color="danger" icon={<ArrowUpRight size={16} />} href={`${tabHref("expenses")}&status=APPROVED`} sub="All time" />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          <StatCard
+            label="Available balance"
+            value={formatCurrency(availableBalance)}
+            icon={<Wallet size={16} />}
+            sub={availableBalance >= 0 ? "Operating account, after savings" : "Overdrawn — check approvals"}
+          />
+          <StatCard label="Total income" value={formatCurrency(totalIncome)} icon={<ArrowDownLeft size={16} />} href={tabHref("income")} sub="Recorded + paid bookings" />
+          <StatCard label="Approved expenses" value={formatCurrency(totalApprovedExpenses)} icon={<ArrowUpRight size={16} />} href={`${tabHref("expenses")}&status=APPROVED`} sub="All time" />
           <StatCard
             label="Pending expenses"
             value={pendingExp?._count ?? 0}
-            color="warning"
             icon={<Clock size={16} />}
             href={`${tabHref("expenses")}&status=PENDING`}
             sub={`${formatCurrency(Number(pendingExp?._sum.amount ?? 0))} awaiting approval`}
-            trend={(pendingExp?._count ?? 0) > 0 ? "down" : undefined}
+            attention={(pendingExp?._count ?? 0) > 0}
           />
-          <StatCard label="Savings" value={formatCurrency(netSavings)} color="inventory" icon={<PiggyBank size={16} />} href={canSavings ? tabHref("savings") : undefined} sub="Separate savings account" />
+          <StatCard label="Savings" value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} href={canSavings ? tabHref("savings") : undefined} sub="Separate savings account" />
         </div>
       )}
 
@@ -237,14 +232,14 @@ export default async function TransactionsPage(
             title="Accounts"
             description="Balance of each account money is received into or paid from."
             actions={canManageAccounts ? (
-              <Link href="/transactions/accounts" className="link-gold text-[0.88rem]">Manage →</Link>
+              <Link href="/transactions/accounts" className="link-brand text-[0.88rem]">Manage →</Link>
             ) : undefined}
           />
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {accountBalances.map((a) => (
-              <div key={a.id} className="rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-[var(--shadow-xs)]">
-                <p className="truncate text-xs text-[var(--muted)]" title={a.name}>{a.name}</p>
-                <p className={cn("mt-1 text-base font-medium tabular-nums", a.balance >= 0 ? "text-[var(--navy)]" : "text-danger")}>
+              <div key={a.id} className="rounded-2xl border border-border bg-card px-4 py-3 shadow-xs">
+                <p className="truncate text-xs text-[var(--muted-foreground)]" title={a.name}>{a.name}</p>
+                <p className={cn("mt-1 text-base font-medium tabular-nums", a.balance >= 0 ? "text-[var(--foreground)]" : "text-red-700")}>
                   {formatCurrency(a.balance)}
                 </p>
               </div>
@@ -267,24 +262,24 @@ export default async function TransactionsPage(
           <section>
             <SectionHeader
               title="Recent income"
-              actions={<Link href={tabHref("income")} className="link-gold text-[0.88rem]">View all →</Link>}
+              actions={<Link href={tabHref("income")} className="link-brand text-[0.88rem]">View all →</Link>}
             />
             {incomeRecords.length === 0 ? (
               <EmptyState icon={<ArrowDownLeft />} title="No income yet" description="Recorded income and paid bookings appear here." />
             ) : (
-              <ul className="divide-y divide-border/70 rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+              <ul className="divide-y divide-border/70 rounded-xl border border-border bg-card shadow-xs">
                 {incomeRecords.slice(0, 5).map((r) => (
                   <li key={r.id} className="flex items-center gap-3 px-4 py-3">
-                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
                       <ArrowDownLeft size={16} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-[var(--navy)]">{r.title}</p>
-                      <p className="truncate text-xs text-[var(--muted)]">
+                      <p className="truncate text-sm font-medium text-[var(--foreground)]">{r.title}</p>
+                      <p className="truncate text-xs text-[var(--muted-foreground)]">
                         {r.category}{r.source ? ` · ${r.source}` : ""} · {formatDate(r.receivedAt)}
                       </p>
                     </div>
-                    <span className="shrink-0 text-sm font-medium tabular-nums text-success">+{formatCurrency(Number(r.amount))}</span>
+                    <span className="shrink-0 text-sm font-medium tabular-nums text-emerald-700">+{formatCurrency(Number(r.amount))}</span>
                   </li>
                 ))}
               </ul>
@@ -294,28 +289,28 @@ export default async function TransactionsPage(
           <section>
             <SectionHeader
               title="Recent expenses"
-              actions={<Link href={tabHref("expenses")} className="link-gold text-[0.88rem]">View all →</Link>}
+              actions={<Link href={tabHref("expenses")} className="link-brand text-[0.88rem]">View all →</Link>}
             />
             {expenses.length === 0 ? (
               <EmptyState icon={<ArrowUpRight />} title="No expenses yet" description="Expense requests appear here once submitted." />
             ) : (
-              <ul className="divide-y divide-border/70 rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+              <ul className="divide-y divide-border/70 rounded-xl border border-border bg-card shadow-xs">
                 {expenses.slice(0, 5).map((e) => (
                   <li key={e.id} className="flex items-center gap-3 px-4 py-3">
-                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-danger/10 text-danger">
+                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-700">
                       <ArrowUpRight size={16} />
                     </span>
                     <Link href={`/transactions/${e.id}`} className="min-w-0 flex-1 no-underline">
                       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="truncate text-sm font-medium text-[var(--navy)]">{e.title}</span>
+                        <span className="truncate text-sm font-medium text-[var(--foreground)]">{e.title}</span>
                         <StatusBadge status={e.status} size="xs" />
                       </span>
-                      <span className="mt-0.5 block truncate text-xs text-[var(--muted)]">
+                      <span className="mt-0.5 block truncate text-xs text-[var(--muted-foreground)]">
                         {e.category} · {e.createdBy.name}
                       </span>
                     </Link>
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="text-sm font-medium tabular-nums text-[var(--navy)]">−{formatCurrency(Number(e.amount))}</span>
+                      <span className="text-sm font-medium tabular-nums text-[var(--foreground)]">−{formatCurrency(Number(e.amount))}</span>
                       {e.status === "PENDING" && !e.isTransactionCharge && <ExpenseActions expenseId={e.id} isLocked={false} />}
                     </div>
                   </li>
@@ -332,10 +327,10 @@ export default async function TransactionsPage(
           {incomeByCategryList.length > 0 && (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {incomeByCategryList.map((c) => (
-                <div key={c.category} className="rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-[var(--shadow-xs)]">
-                  <p className="truncate text-xs text-[var(--muted)]">{c.category}</p>
-                  <p className="mt-1 text-base font-medium tabular-nums text-success">{formatCurrency(Number(c._sum.amount ?? 0))}</p>
-                  <p className="text-xs text-[var(--muted)]">{c._count} record{c._count !== 1 ? "s" : ""}</p>
+                <div key={c.category} className="rounded-2xl border border-border bg-card px-4 py-3 shadow-xs">
+                  <p className="truncate text-xs text-[var(--muted-foreground)]">{c.category}</p>
+                  <p className="mt-1 text-base font-medium tabular-nums text-emerald-700">{formatCurrency(Number(c._sum.amount ?? 0))}</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">{c._count} record{c._count !== 1 ? "s" : ""}</p>
                 </div>
               ))}
             </div>
@@ -344,7 +339,7 @@ export default async function TransactionsPage(
           {incomeRecords.length === 0 ? (
             <EmptyState icon={<ArrowDownLeft />} title="No income records yet" description="Income you record appears here, newest first." />
           ) : (
-            <div className="overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
@@ -360,19 +355,19 @@ export default async function TransactionsPage(
                   </thead>
                   <tbody>
                     {incomeRecords.map((r) => (
-                      <tr key={r.id} className="border-t border-border/60 hover:bg-muted/40">
+                      <tr key={r.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                         <td className={TD}>
-                          <p className="font-medium text-[var(--navy)]">{r.title}</p>
-                          {r.narration && <p className="line-clamp-1 text-xs text-[var(--muted)]">{r.narration}</p>}
+                          <p className="font-medium text-[var(--foreground)]">{r.title}</p>
+                          {r.narration && <p className="line-clamp-1 text-xs text-[var(--muted-foreground)]">{r.narration}</p>}
                         </td>
                         <td className={TD}>
                           {r.category}
-                          {r.account && <span className="block text-xs text-[var(--muted)]">Into {r.account.name}</span>}
+                          {r.account && <span className="block text-xs text-[var(--muted-foreground)]">Into {r.account.name}</span>}
                         </td>
-                        <td className={cn(TD, "text-[var(--muted)]")}>{r.source ?? "—"}</td>
+                        <td className={cn(TD, "text-[var(--muted-foreground)]")}>{r.source ?? "—"}</td>
                         <td className={TD}>{r.recordedBy?.name ?? "System"}</td>
                         <td className={cn(TD, "whitespace-nowrap")}>{formatDate(r.receivedAt)}</td>
-                        <td className={cn(TD, "text-right font-medium tabular-nums text-success")}>{formatCurrency(Number(r.amount))}</td>
+                        <td className={cn(TD, "text-right font-medium tabular-nums text-emerald-700")}>{formatCurrency(Number(r.amount))}</td>
                         <td className={cn(TD, "text-right")}>
                           <IncomeRowActions incomeId={r.id} isLocked={isTransactionLocked(r.createdAt)} />
                         </td>
@@ -414,7 +409,7 @@ export default async function TransactionsPage(
               ) : undefined}
             />
           ) : (
-            <div className="overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
@@ -430,22 +425,22 @@ export default async function TransactionsPage(
                   </thead>
                   <tbody>
                     {expenses.map((e) => (
-                      <tr key={e.id} className="border-t border-border/60 hover:bg-muted/40">
+                      <tr key={e.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                         <td className={TD}>
-                          <Link href={`/transactions/${e.id}`} className="font-medium text-[var(--navy)] hover:underline">{e.title}</Link>
+                          <Link href={`/transactions/${e.id}`} className="font-medium text-[var(--foreground)] hover:underline">{e.title}</Link>
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             {e.maintenanceRequest && (
-                              <Link href={`/maintenance/${e.maintenanceRequest.id}`} className="inline-flex items-center gap-1 rounded-full bg-maintenance/10 px-2 py-0.5 text-[0.6875rem] font-medium text-maintenance">
+                              <Link href={`/maintenance/${e.maintenanceRequest.id}`} className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[0.6875rem] font-medium text-orange-700">
                                 <Wrench size={10} /> {e.maintenanceRequest.title}
                               </Link>
                             )}
                             {e.isTransactionCharge && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-inventory/10 px-2 py-0.5 text-[0.6875rem] font-medium text-inventory">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-[0.6875rem] font-medium text-violet-700">
                                 <Zap size={10} /> Charge
                               </span>
                             )}
                             {!e.isTransactionCharge && e.chargeExpense && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-inventory/10 px-2 py-0.5 text-[0.6875rem] font-medium text-inventory">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-[0.6875rem] font-medium text-violet-700">
                                 <Zap size={10} /> +{formatCurrency(Number(e.chargeExpense.amount))} charge
                               </span>
                             )}
@@ -456,14 +451,14 @@ export default async function TransactionsPage(
                         </td>
                         <td className={TD}>
                           {e.category}
-                          {e.account && <span className="block text-xs text-[var(--muted)]">Paid via {e.account.name}</span>}
+                          {e.account && <span className="block text-xs text-[var(--muted-foreground)]">Paid via {e.account.name}</span>}
                         </td>
                         <td className={TD}>{e.createdBy.name}</td>
                         <td className={cn(TD, "whitespace-nowrap")}>{formatDate(e.spentAt ?? e.createdAt)}</td>
-                        <td className={cn(TD, "text-right font-medium tabular-nums text-[var(--navy)]")}>{formatCurrency(Number(e.amount))}</td>
+                        <td className={cn(TD, "text-right font-medium tabular-nums text-[var(--foreground)]")}>{formatCurrency(Number(e.amount))}</td>
                         <td className={TD}>
                           <StatusBadge status={e.status} size="xs" />
-                          {e.approvedBy && <span className="mt-1 block text-xs text-[var(--muted)]">by {e.approvedBy.name}</span>}
+                          {e.approvedBy && <span className="mt-1 block text-xs text-[var(--muted-foreground)]">by {e.approvedBy.name}</span>}
                         </td>
                         <td className={TD}>
                           <div className="flex flex-wrap items-center justify-end gap-2">
@@ -498,17 +493,17 @@ export default async function TransactionsPage(
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="col-span-2 sm:col-span-1">
-              <StatCard hero label="Savings balance" value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} sub="Held in the savings account" />
+              <StatCard label="Savings balance" value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} sub="Held in the savings account" />
             </div>
-            <StatCard label="Transferred in" value={formatCurrency(savingsDeposits)} color="finance" icon={<ArrowDownLeft size={16} />} sub="From operating, all time" />
-            <StatCard label="Transferred out" value={formatCurrency(savingsWithdrawals)} color="maintenance" icon={<ArrowUpRight size={16} />} sub="Back to operating, all time" />
+            <StatCard label="Transferred in" value={formatCurrency(savingsDeposits)} icon={<ArrowDownLeft size={16} />} sub="From operating, all time" />
+            <StatCard label="Transferred out" value={formatCurrency(savingsWithdrawals)} icon={<ArrowUpRight size={16} />} sub="Back to operating, all time" />
           </div>
 
-          <div className="flex flex-col gap-3 rounded-[1.25rem] border border-border/70 bg-card p-4 shadow-[var(--shadow-xs)] lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-xs lg:flex-row lg:items-end lg:justify-between">
             <form action="/transactions" method="get" className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-end">
               <input type="hidden" name="tab" value="savings" />
               <div className="col-span-2 sm:col-span-1">
-                <Label htmlFor="savings-stype" className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Type</Label>
+                <Label htmlFor="savings-stype" className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Type</Label>
                 <NativeSelect id="savings-stype" name="sType" defaultValue={sType ?? ""} className="w-full text-sm sm:w-44">
                   <option value="">All</option>
                   <option value="DEPOSIT">Transfers in</option>
@@ -516,11 +511,11 @@ export default async function TransactionsPage(
                 </NativeSelect>
               </div>
               <div>
-                <Label htmlFor="savings-sfrom" className="mb-1.5 block text-xs font-medium text-[var(--muted)]">From</Label>
+                <Label htmlFor="savings-sfrom" className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">From</Label>
                 <Input id="savings-sfrom" type="date" name="sFrom" defaultValue={searchParams.sFrom ?? ""} className="text-sm" />
               </div>
               <div>
-                <Label htmlFor="savings-sto" className="mb-1.5 block text-xs font-medium text-[var(--muted)]">To</Label>
+                <Label htmlFor="savings-sto" className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">To</Label>
                 <Input id="savings-sto" type="date" name="sTo" defaultValue={searchParams.sTo ?? ""} className="text-sm" />
               </div>
               <div className="col-span-2 flex gap-2 sm:col-span-1">
@@ -556,7 +551,7 @@ export default async function TransactionsPage(
                 description="Transfers to and from the savings account appear here with the running balance."
               />
             ) : (
-              <div className="overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
@@ -571,11 +566,11 @@ export default async function TransactionsPage(
                     </thead>
                     <tbody>
                       {savingsStatement.rows.map((s) => (
-                        <tr key={s.id} className="border-t border-border/60 hover:bg-muted/40">
+                        <tr key={s.id} className="border-t border-neutral-100 transition-colors hover:bg-neutral-50">
                           <td className={TD}>
-                            <span className="text-[var(--navy)]">{s.narration}</span>
+                            <span className="text-[var(--foreground)]">{s.narration}</span>
                             {s.accountName && (
-                              <span className="block text-xs text-[var(--muted)]">
+                              <span className="block text-xs text-[var(--muted-foreground)]">
                                 {s.type === "DEPOSIT" ? `From ${s.accountName}` : `Into ${s.accountName}`}
                               </span>
                             )}
@@ -583,17 +578,17 @@ export default async function TransactionsPage(
                           <td className={TD}>
                             <span className={cn(
                               "inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium",
-                              s.type === "DEPOSIT" ? "bg-success/10 text-success" : "bg-maintenance/10 text-maintenance"
+                              s.type === "DEPOSIT" ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700"
                             )}>
                               {s.type === "DEPOSIT" ? "Transfer in" : "Transfer out"}
                             </span>
                           </td>
                           <td className={TD}>{s.createdByName}</td>
                           <td className={cn(TD, "whitespace-nowrap")}>{formatDate(s.createdAt)}</td>
-                          <td className={cn(TD, "text-right font-medium tabular-nums", s.type === "DEPOSIT" ? "text-success" : "text-maintenance")}>
+                          <td className={cn(TD, "text-right font-medium tabular-nums", s.type === "DEPOSIT" ? "text-emerald-700" : "text-orange-700")}>
                             {s.type === "DEPOSIT" ? "+" : "−"}{formatCurrency(s.amount)}
                           </td>
-                          <td className={cn(TD, "text-right font-medium tabular-nums text-[var(--navy)]")}>{formatCurrency(s.balanceAfter)}</td>
+                          <td className={cn(TD, "text-right font-medium tabular-nums text-[var(--foreground)]")}>{formatCurrency(s.balanceAfter)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -608,5 +603,5 @@ export default async function TransactionsPage(
   );
 }
 
-const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted)]";
+const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted-foreground)]";
 const TD = "px-4 py-3 align-top text-[var(--slate)]";

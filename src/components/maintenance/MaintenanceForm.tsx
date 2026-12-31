@@ -67,15 +67,15 @@ export default function MaintenanceForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} ><Card className="p-6 space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} ><Card className="p-6 gap-5">
       {error && (
-        <div className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
       )}
 
       {/* Facility (optional) */}
       <div>
         <Label htmlFor="maintenance-facility">
-          Facility <span className="text-[var(--muted)] font-normal">(leave blank for general campus items)</span>
+          Facility <span className="text-[var(--muted-foreground)] font-normal">(leave blank for general campus items)</span>
         </Label>
         <select id="maintenance-facility" {...register("facilityId")} className={cn(inputStyles)}>
           <option value="">— General / Non-facility asset —</option>
@@ -88,14 +88,14 @@ export default function MaintenanceForm({
       <div>
         <Label htmlFor="maintenance-title">Issue Title *</Label>
         <Input id="maintenance-title" {...register("title")} placeholder="e.g. AC Unit Not Working" />
-        {errors.title && <p className="text-danger text-xs mt-1">{errors.title.message}</p>}
+        {errors.title && <p className="text-red-700 text-xs mt-1">{errors.title.message}</p>}
       </div>
 
       <div>
         <Label htmlFor="maintenance-description">Description *</Label>
         <Textarea id="maintenance-description" {...register("description")} rows={4}
           placeholder="Describe the problem in detail: when it started, what you observed, any safety concerns…" />
-        {errors.description && <p className="text-danger text-xs mt-1">{errors.description.message}</p>}
+        {errors.description && <p className="text-red-700 text-xs mt-1">{errors.description.message}</p>}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -115,19 +115,19 @@ export default function MaintenanceForm({
       </div>
 
       {/* Scheduling toggle */}
-      <div className="rounded-2xl border border-border/70 overflow-hidden">
+      <div className="rounded-2xl border border-border overflow-hidden">
         <button
           type="button"
           onClick={() => setHasSchedule((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-[var(--slate)] bg-[var(--cream)] hover:bg-warning/10 transition-colors"
+          className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-[var(--slate)] bg-[var(--secondary)] hover:bg-amber-50 transition-colors"
         >
-          <span>📅 Schedule maintenance window <span className="text-[var(--muted)] font-normal">(optional)</span></span>
+          <span>📅 Schedule maintenance window <span className="text-[var(--muted-foreground)] font-normal">(optional)</span></span>
           <span className="text-xs">{hasSchedule ? "▲" : "▼"}</span>
         </button>
 
         {hasSchedule ? (
           <div className="p-4 space-y-3">
-            <p className="text-xs text-[var(--muted)] leading-relaxed">
+            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
               When a window is set, the facility stays bookable <strong>outside</strong> these dates.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -143,8 +143,8 @@ export default function MaintenanceForm({
           </div>
         ) : (
           watchedFacilityId ? (
-            <div className="px-4 py-3 bg-maintenance/10 border-t border-maintenance/25">
-              <p className="text-xs text-maintenance">
+            <div className="px-4 py-3 bg-orange-50 border-t border-orange-200">
+              <p className="text-xs text-orange-700">
                 ⚠️ Without a schedule, this will <strong>immediately hard-lock</strong> the facility from all bookings.
               </p>
             </div>

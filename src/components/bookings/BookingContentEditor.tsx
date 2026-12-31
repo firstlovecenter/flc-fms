@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
+
+import { Card } from "@/components/ui/card";
 
 type Tab = "terms" | "faqs" | "item-terms";
 
@@ -88,7 +89,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
     <div className="space-y-6">
       {error && <div className="alert alert-error">{error}</div>}
 
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden p-0 gap-0">
         {/* Tab bar */}
         <div className="border-b border-[var(--border)] bg-[var(--card)]">
           <nav className="flex">
@@ -101,7 +102,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                   "relative px-5 py-3.5 text-sm font-medium transition-colors focus:outline-none",
                   activeTab === tab.id
                     ? "text-[var(--primary)] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[var(--primary)]"
-                    : "text-[var(--muted)] hover:text-[var(--navy)]"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
                 {tab.label}
@@ -117,8 +118,8 @@ export default function BookingContentEditor({ initialContent }: Props) {
           {activeTab === "terms" && (
             <div className="space-y-3">
               <div>
-                <h2 className="text-lg font-semibold text-[var(--navy)]">Booking Terms Section</h2>
-                <p className="text-xs text-[var(--muted)]">This controls the terms shown on venue booking forms.</p>
+                <h2 className="text-lg font-semibold text-[var(--foreground)]">Booking Terms Section</h2>
+                <p className="text-xs text-[var(--muted-foreground)]">This controls the terms shown on venue booking forms.</p>
               </div>
 
               <div>
@@ -144,7 +145,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                 {content.bookingTerms.map((term, index) => (
                   <div key={`term-${index}`} className="card-inset p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="font-medium text-[var(--navy)]">Term {index + 1}</p>
+                      <p className="font-medium text-[var(--foreground)]">Term {index + 1}</p>
                       <Button
                         type="button"
                         variant="outline"
@@ -201,7 +202,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                 <Button type="button" onClick={onSave} disabled={isPending}>
                   <Save size={15} /> {isPending ? "Saving..." : "Save Terms & Conditions"}
                 </Button>
-                {saved && <span className="text-sm text-success font-medium">Saved successfully.</span>}
+                {saved && <span className="text-sm text-emerald-700 font-medium">Saved successfully.</span>}
               </div>
             </div>
           )}
@@ -210,8 +211,8 @@ export default function BookingContentEditor({ initialContent }: Props) {
           {activeTab === "faqs" && (
             <div className="space-y-3">
               <div>
-                <h2 className="text-lg font-semibold text-[var(--navy)]">FAQ Section</h2>
-                <p className="text-xs text-[var(--muted)]">This controls the content of the public FAQ page.</p>
+                <h2 className="text-lg font-semibold text-[var(--foreground)]">FAQ Section</h2>
+                <p className="text-xs text-[var(--muted-foreground)]">This controls the content of the public FAQ page.</p>
               </div>
 
               <div>
@@ -227,7 +228,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                 {content.bookingFaq.map((faq, index) => (
                   <div key={`faq-${index}`} className="card-inset p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="font-medium text-[var(--navy)]">FAQ {index + 1}</p>
+                      <p className="font-medium text-[var(--foreground)]">FAQ {index + 1}</p>
                       <Button
                         type="button"
                         variant="outline"
@@ -274,7 +275,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                 <Button type="button" onClick={onSave} disabled={isPending}>
                   <Save size={15} /> {isPending ? "Saving..." : "Save FAQs"}
                 </Button>
-                {saved && <span className="text-sm text-success font-medium">Saved successfully.</span>}
+                {saved && <span className="text-sm text-emerald-700 font-medium">Saved successfully.</span>}
               </div>
             </div>
           )}
@@ -283,8 +284,8 @@ export default function BookingContentEditor({ initialContent }: Props) {
           {activeTab === "item-terms" && (
             <div className="space-y-3">
               <div>
-                <h2 className="text-lg font-semibold text-[var(--navy)]">Item Booking Terms</h2>
-                <p className="text-xs text-[var(--muted)]">This controls terms shown for item/package bookings.</p>
+                <h2 className="text-lg font-semibold text-[var(--foreground)]">Item Booking Terms</h2>
+                <p className="text-xs text-[var(--muted-foreground)]">This controls terms shown for item/package bookings.</p>
               </div>
 
               <div>
@@ -310,7 +311,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                 {content.itemTerms.map((term, index) => (
                   <div key={`item-term-${index}`} className="card-inset p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="font-medium text-[var(--navy)]">Item Term {index + 1}</p>
+                      <p className="font-medium text-[var(--foreground)]">Item Term {index + 1}</p>
                       <Button
                         type="button"
                         variant="outline"
@@ -353,7 +354,7 @@ export default function BookingContentEditor({ initialContent }: Props) {
                 <Button type="button" onClick={onSave} disabled={isPending}>
                   <Save size={15} /> {isPending ? "Saving..." : "Save Item Booking Terms"}
                 </Button>
-                {saved && <span className="text-sm text-success font-medium">Saved successfully.</span>}
+                {saved && <span className="text-sm text-emerald-700 font-medium">Saved successfully.</span>}
               </div>
             </div>
           )}

@@ -20,7 +20,7 @@ const schema = z.object({
   guestName:      z.string().min(2, "Name is required"),
   guestEmail:     z.string().email("Enter a valid email"),
   guestPhone:     z.string().min(9, "Phone number is required"),
-  groupMinistry:  z.string().min(1, "Group or Ministry is required"),
+  groupMinistry:  z.string().min(1, "Group or organisation is required"),
   title:          z.string().min(2, "Booking title is required"),
   description:    z.string().optional(),
   startTime:      z.string().min(1, "Start time is required"),
@@ -99,7 +99,7 @@ export default function GuestItemBookingForm({
       setServerError("Please accept the required terms before submitting.");
       return;
     }
-    const groupLine = `Group/Ministry: ${data.groupMinistry.trim()}`;
+    const groupLine = `Group/Organisation: ${data.groupMinistry.trim()}`;
     const notesWithGroup = [groupLine, data.notes].filter(Boolean).join("\n") || undefined;
 
     const result = await createGuestItemBooking({
@@ -132,14 +132,14 @@ export default function GuestItemBookingForm({
   if (bookingId) {
     return (
       <div className="py-10 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto">
-          <CheckCircle2 size={32} className="text-success" />
+        <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto">
+          <CheckCircle2 size={32} className="text-emerald-700" />
         </div>
-        <h3 className="font-display text-2xl font-bold text-[var(--navy)] dark:text-gray-100">Booking Request Submitted!</h3>
-        <p className="text-[var(--slate)] dark:text-gray-300 max-w-sm mx-auto">
+        <h3 className="font-display text-2xl font-bold text-[var(--foreground)] ">Booking Request Submitted!</h3>
+        <p className="text-[var(--slate)] max-w-sm mx-auto">
           Our team will review your request and get back to you via email. Reference: <strong>{bookingId.slice(0, 8).toUpperCase()}</strong>
         </p>
-        <a href="/catalog?tab=items" className="inline-flex items-center gap-2 text-sm font-semibold mt-2 text-[var(--navy)] dark:text-[var(--gold)]">
+        <a href="/catalog?tab=items" className="inline-flex items-center gap-2 text-sm font-semibold mt-2 text-[var(--foreground)] ">
           ← Back to catalog
         </a>
       </div>
@@ -152,23 +152,23 @@ export default function GuestItemBookingForm({
 
       {/* SELECTED ITEMS SUMMARY */}
       <div className="card-inset p-4 md:p-5">
-        <p className="text-xs uppercase tracking-wider mb-3 font-bold text-[var(--muted)] dark:text-gray-400">
+        <p className="text-xs uppercase tracking-wider mb-3 font-bold text-[var(--muted-foreground)] ">
           Your Selection
         </p>
         {lines.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] dark:text-gray-400">No items selected. <a href="/catalog?tab=items" className="text-[var(--navy)] dark:text-gray-200">Browse items</a></p>
+          <p className="text-sm text-[var(--muted-foreground)] ">No items selected. <a href="/catalog?tab=items" className="text-[var(--foreground)] ">Browse items</a></p>
         ) : (
           <div className="space-y-2">
             {lines.map(line => (
               <div key={line.id} className="flex flex-wrap sm:flex-nowrap items-center gap-3 text-sm">
                 <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--cream)] dark:bg-[rgba(15,26,43,0.4)]"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--secondary)] "
                 >
-                  {line.type === "bundle" ? <Layers size={14} className="text-[var(--gold)]" /> : <Package size={14} className="text-[var(--navy)] dark:text-gray-200" />}
+                  {line.type === "bundle" ? <Layers size={14} className="text-[var(--brand)]" /> : <Package size={14} className="text-[var(--foreground)] " />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-[var(--navy)] dark:text-gray-100 truncate">{line.name}</p>
-                  <p className="text-xs text-[var(--muted)] dark:text-gray-400">
+                  <p className="font-medium text-[var(--foreground)] truncate">{line.name}</p>
+                  <p className="text-xs text-[var(--muted-foreground)] ">
                     GH₵{line.unitPrice.toFixed(2)} / {line.unit}
                   </p>
                 </div>
@@ -183,16 +183,16 @@ export default function GuestItemBookingForm({
                     <Plus size={11} />
                   </button>
                 </div>
-                <span className="text-sm font-semibold text-[var(--navy)] dark:text-gray-100 w-20 text-right">
+                <span className="text-sm font-semibold text-[var(--foreground)] w-20 text-right">
                   GH₵{(line.unitPrice * line.qty).toFixed(2)}
                 </span>
               </div>
             ))}
-            <div className="flex justify-between pt-3 border-t border-[var(--border)] dark:border-[rgba(255,255,255,0.1)] font-bold text-[var(--navy)] dark:text-gray-100">
+            <div className="flex justify-between pt-3 border-t border-[var(--border)] font-bold text-[var(--foreground)] ">
               <span>Estimated Total</span>
               <span>GH₵{total.toFixed(2)}</span>
             </div>
-            <p className="text-xs text-[var(--muted)] dark:text-gray-400">
+            <p className="text-xs text-[var(--muted-foreground)] ">
               * Final price confirmed by staff after review
             </p>
           </div>
@@ -201,42 +201,42 @@ export default function GuestItemBookingForm({
 
       {/* GUEST INFO */}
       <Card className="p-4 md:p-5">
-        <p className="text-xs uppercase tracking-wider mb-3 font-bold text-[var(--muted)] dark:text-gray-400">
+        <p className="text-xs uppercase tracking-wider mb-3 font-bold text-[var(--muted-foreground)] ">
           Your Information
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="gib-guest-name">Full Name</Label>
             <Input id="gib-guest-name" {...register("guestName")} />
-            {errors.guestName && <p className="text-xs text-danger mt-1">{errors.guestName.message}</p>}
+            {errors.guestName && <p className="text-xs text-red-700 mt-1">{errors.guestName.message}</p>}
           </div>
           <div>
             <Label htmlFor="gib-guest-email">Email *</Label>
             <Input id="gib-guest-email" {...register("guestEmail")} type="email" required />
-            {errors.guestEmail && <p className="text-xs text-danger mt-1">{errors.guestEmail.message}</p>}
+            {errors.guestEmail && <p className="text-xs text-red-700 mt-1">{errors.guestEmail.message}</p>}
           </div>
         </div>
         <div className="mt-4">
           <Label htmlFor="gib-guest-phone">Phone</Label>
           <Input id="gib-guest-phone" {...register("guestPhone")} />
-          {errors.guestPhone && <p className="text-xs text-danger mt-1">{errors.guestPhone.message}</p>}
+          {errors.guestPhone && <p className="text-xs text-red-700 mt-1">{errors.guestPhone.message}</p>}
         </div>
         <div className="mt-4">
-          <Label htmlFor="gib-group-ministry">Group / Ministry</Label>
-          <Input id="gib-group-ministry" {...register("groupMinistry")} placeholder="e.g. Youth Ministry, Choir, Cell Group 5" />
-          {errors.groupMinistry && <p className="text-xs text-danger mt-1">{errors.groupMinistry.message}</p>}
+          <Label htmlFor="gib-group-ministry">Group / Organisation</Label>
+          <Input id="gib-group-ministry" {...register("groupMinistry")} placeholder="e.g. Youth group, Company, Association" />
+          {errors.groupMinistry && <p className="text-xs text-red-700 mt-1">{errors.groupMinistry.message}</p>}
         </div>
       </Card>
 
       {/* BOOKING DETAILS */}
       <Card className="p-4 md:p-5">
-        <p className="text-xs uppercase tracking-wider mb-3 font-bold text-[var(--muted)] dark:text-gray-400">
+        <p className="text-xs uppercase tracking-wider mb-3 font-bold text-[var(--muted-foreground)] ">
           Event Details
         </p>
         <div>
           <Label htmlFor="gib-title">Booking Title</Label>
           <Input id="gib-title" {...register("title")} placeholder="e.g. Wedding reception, fundraiser gala" />
-          {errors.title && <p className="text-xs text-danger mt-1">{errors.title.message}</p>}
+          {errors.title && <p className="text-xs text-red-700 mt-1">{errors.title.message}</p>}
         </div>
 
         {publicCategories.length > 0 && (
@@ -264,12 +264,12 @@ export default function GuestItemBookingForm({
           <div>
             <Label htmlFor="gib-start-time">Event Start</Label>
             <Input id="gib-start-time" {...register("startTime")} type="datetime-local" min={minStartTime} />
-            {errors.startTime && <p className="text-xs text-danger mt-1">{errors.startTime.message}</p>}
+            {errors.startTime && <p className="text-xs text-red-700 mt-1">{errors.startTime.message}</p>}
           </div>
           <div>
             <Label htmlFor="gib-end-time">Event End</Label>
             <Input id="gib-end-time" {...register("endTime")} type="datetime-local" />
-            {errors.endTime && <p className="text-xs text-danger mt-1">{errors.endTime.message}</p>}
+            {errors.endTime && <p className="text-xs text-red-700 mt-1">{errors.endTime.message}</p>}
           </div>
         </div>
         <div className="mt-4">
@@ -282,7 +282,7 @@ export default function GuestItemBookingForm({
       {requiresItemTerms && <ItemBookingTerms />}
 
       {termsRequired && (
-        <label className="flex items-start gap-2 text-sm text-[var(--slate)] dark:text-gray-300 cursor-pointer">
+        <label className="flex items-start gap-2 text-sm text-[var(--slate)] cursor-pointer">
           <input
             type="checkbox"
             checked={agreedToTerms}
@@ -298,7 +298,7 @@ export default function GuestItemBookingForm({
 
       <Button
         type="submit"
-        variant="gold"
+        variant="brand"
         disabled={isSubmitting || lines.length === 0 || (termsRequired && !agreedToTerms)}
         className="w-full"
       >

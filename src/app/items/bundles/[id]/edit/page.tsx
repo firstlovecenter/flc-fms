@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -40,25 +41,19 @@ export default async function EditBundlePage(props: { params: Promise<{ id: stri
   };
 
   return (
-    <div className="page-container">
-      <div className="page-header">
-        <div>
-          <Link href="/items" className="flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--navy)] mb-1">
-            <ArrowLeft size={14} /> Back to Items & Packages
-          </Link>
-          <h1 className="page-title">Edit Package</h1>
-          <p className="page-subtitle">{bundle.name}</p>
-        </div>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/items", label: "Items & packages" }}
+        title="Edit package"
+        description={bundle.name}
+      />
 
-      <Card className="max-w-[720px]">
-        <div className="card-inset">
+      <Card className="p-6">
           <AddBundleForm
             bundleId={bundle.id}
             availableItems={availableItems}
             defaultValues={defaultValues}
           />
-        </div>
       </Card>
     </div>
   );

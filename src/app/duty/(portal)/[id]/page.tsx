@@ -1,3 +1,6 @@
+import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePerm } from "@/lib/auth/guards";
@@ -32,20 +35,18 @@ export default async function DutyDetailPage(
   }
 
   return (
-    <div className="space-y-6 animate-fade-in max-w-3xl">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/duty" className="text-sm text-[var(--gold)] hover:underline">
-          ← {canManage ? "Duty logs" : "My duties"}
-        </Link>
-        {canManage && log.status !== "SIGNED_OFF" && (
-          <Link
-            href={`/duty/${log.id}/edit`}
-            className="text-sm text-[var(--muted)] hover:text-[var(--navy)]"
-          >
-            Edit assignment
-          </Link>
-        )}
-      </div>
+    <div className="page-narrow-lg space-y-6">
+      <PageHeader
+        back={{ href: "/duty", label: canManage ? "Duty logs" : "My duties" }}
+        title={log.template.name}
+        actions={
+          canManage && log.status !== "SIGNED_OFF" && (
+            <Link href={`/duty/${log.id}/edit`} className={cn(buttonVariants({ variant: "outline" }))}>
+              Edit assignment
+            </Link>
+          )
+        }
+      />
 
       <DutyLogPanel
         log={serializeDutyLog(log)}

@@ -64,17 +64,17 @@ function FacilityChecklist({
           {selected.size} of {filtered.length} selected
         </span>
         <div className="flex gap-2">
-          <button type="button" onClick={onSelectAll} className="text-xs text-[var(--navy)] hover:underline">
+          <button type="button" onClick={onSelectAll} className="text-xs text-[var(--foreground)] hover:underline">
             Select all
           </button>
-          <button type="button" onClick={onClearAll} className="text-xs text-[var(--muted)] hover:underline">
+          <button type="button" onClick={onClearAll} className="text-xs text-[var(--muted-foreground)] hover:underline">
             Clear
           </button>
         </div>
       </div>
       <div className="max-h-56 overflow-y-auto border border-[var(--border)] rounded-xl divide-y divide-[var(--border)]">
         {filtered.length === 0 && (
-          <p className="text-sm text-[var(--muted)] p-3">
+          <p className="text-sm text-[var(--muted-foreground)] p-3">
             {filterCategory ? "No facilities have this category mapped." : "No facilities available."}
           </p>
         )}
@@ -90,8 +90,8 @@ function FacilityChecklist({
               onChange={() => onToggle(f.id)}
             />
             <div className="min-w-0 flex-1">
-              <span className="text-sm font-medium text-[var(--navy)]">{f.name}</span>
-              <span className="text-xs text-[var(--muted)] ml-2">{f.slotCount} slots</span>
+              <span className="text-sm font-medium text-[var(--foreground)]">{f.name}</span>
+              <span className="text-xs text-[var(--muted-foreground)] ml-2">{f.slotCount} slots</span>
             </div>
           </label>
         ))}
@@ -104,17 +104,17 @@ function FacilityChecklist({
 
 function ResultSummary({ result, onDismiss }: { result: BulkResult; onDismiss: () => void }) {
   return (
-    <div className="space-y-3 bg-[var(--cream)] border border-[var(--border)] rounded-xl p-4">
+    <div className="space-y-3 bg-[var(--secondary)] border border-[var(--border)] rounded-xl p-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--navy)]">Results</h3>
-        <button onClick={onDismiss} className="text-xs text-[var(--muted)] hover:underline">
+        <h3 className="text-sm font-semibold text-[var(--foreground)]">Results</h3>
+        <button onClick={onDismiss} className="text-xs text-[var(--muted-foreground)] hover:underline">
           Dismiss
         </button>
       </div>
 
       {result.created.length > 0 && (
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-success">
+          <div className="flex items-center gap-2 text-emerald-700">
             <CheckCircle size={14} />
             <span className="text-sm font-medium">
               Created {result.created.length} slot{result.created.length !== 1 ? "s" : ""}
@@ -130,7 +130,7 @@ function ResultSummary({ result, onDismiss }: { result: BulkResult; onDismiss: (
 
       {result.skipped.length > 0 && (
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-warning">
+          <div className="flex items-center gap-2 text-amber-700">
             <AlertTriangle size={14} />
             <span className="text-sm font-medium">
               Skipped {result.skipped.length} slot{result.skipped.length !== 1 ? "s" : ""}
@@ -141,7 +141,7 @@ function ResultSummary({ result, onDismiss }: { result: BulkResult; onDismiss: (
               <li key={i}>
                 <span className="font-medium">{s.facilityName}</span>
                 {s.slotLabel && s.slotLabel !== "(all)" && (
-                  <span className="text-[var(--muted)]"> — {s.slotLabel}</span>
+                  <span className="text-[var(--muted-foreground)]"> — {s.slotLabel}</span>
                 )}
                 : {s.reason}
               </li>
@@ -231,14 +231,14 @@ function DefineAndApplyTab({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <p className="text-danger text-xs bg-danger/10 border border-danger/25 rounded-lg p-2">{error}</p>
+        <p className="text-red-700 text-xs bg-red-50 border border-red-200 rounded-lg p-2">{error}</p>
       )}
 
       {result && <ResultSummary result={result} onDismiss={() => setResult(null)} />}
 
       {/* Slot definition */}
-      <Card className="p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-[var(--navy)]">Slot Definition</h3>
+      <Card className="p-4 gap-3">
+        <h3 className="text-sm font-semibold text-[var(--foreground)]">Slot Definition</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="col-span-2">
             <label className="block text-xs font-medium text-[var(--slate)] mb-1">Slot Label *</label>
@@ -306,10 +306,10 @@ function DefineAndApplyTab({
       </Card>
 
       {/* Facility selection */}
-      <Card className="p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-[var(--navy)]">Apply to Facilities</h3>
+      <Card className="p-4 gap-3">
+        <h3 className="text-sm font-semibold text-[var(--foreground)]">Apply to Facilities</h3>
         {form.category && (
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-[var(--muted-foreground)]">
             Showing facilities with category &quot;{bookingCategories.find((c) => c.value === form.category)?.label ?? form.category}&quot; mapped.
           </p>
         )}
@@ -382,15 +382,15 @@ function CopyFromVenueTab({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <p className="text-danger text-xs bg-danger/10 border border-danger/25 rounded-lg p-2">{error}</p>
+        <p className="text-red-700 text-xs bg-red-50 border border-red-200 rounded-lg p-2">{error}</p>
       )}
 
       {result && <ResultSummary result={result} onDismiss={() => setResult(null)} />}
 
       {/* Source facility */}
-      <Card className="p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-[var(--navy)]">Source Facility</h3>
-        <p className="text-xs text-[var(--muted)]">All active time slots from this facility will be copied to selected targets.</p>
+      <Card className="p-4 gap-3">
+        <h3 className="text-sm font-semibold text-[var(--foreground)]">Source Facility</h3>
+        <p className="text-xs text-[var(--muted-foreground)]">All active time slots from this facility will be copied to selected targets.</p>
         <select
           className={cn(inputStyles, "text-sm")}
           value={sourceId}
@@ -412,8 +412,8 @@ function CopyFromVenueTab({
       </Card>
 
       {/* Target facilities */}
-      <Card className="p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-[var(--navy)]">Target Facilities</h3>
+      <Card className="p-4 gap-3">
+        <h3 className="text-sm font-semibold text-[var(--foreground)]">Target Facilities</h3>
         <FacilityChecklist
           facilities={facilities}
           selected={selected}
@@ -450,8 +450,8 @@ export default function BulkSlotClient({
           onClick={() => setTab("define")}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors -mb-px ${
             tab === "define"
-              ? "border-[var(--navy)] text-[var(--navy)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--slate)]"
+              ? "border-[var(--foreground)] text-[var(--foreground)]"
+              : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--slate)]"
           }`}
         >
           <Layers size={15} />
@@ -461,8 +461,8 @@ export default function BulkSlotClient({
           onClick={() => setTab("copy")}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors -mb-px ${
             tab === "copy"
-              ? "border-[var(--navy)] text-[var(--navy)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--slate)]"
+              ? "border-[var(--foreground)] text-[var(--foreground)]"
+              : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--slate)]"
           }`}
         >
           <Copy size={15} />

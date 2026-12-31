@@ -49,16 +49,15 @@ export default async function PatronBookingsPage(props: { searchParams: Promise<
 			: statusCounts.find((c) => c.status === s)?._count._all ?? 0;
 
 	return (
-		<div className="space-y-5 animate-fade-in">
+		<div className="space-y-5">
 			<PageHeader
 				title="My bookings"
 				description="Every facility you've booked, newest first. Open one to see its details, request check-in or cancel it."
 				actions={
-					<Link href="/patron/book" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
+					<Link href="/patron/book" className={cn(buttonVariants({ variant: "brand" }), "gap-2")}>
 						<Plus size={15} /> New booking
 					</Link>
 				}
-				className="mb-0"
 			/>
 
 			<FilterPills
@@ -83,7 +82,7 @@ export default async function PatronBookingsPage(props: { searchParams: Promise<
 					}
 					action={
 						status === "ALL" ? (
-							<Link href="/patron/book" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
+							<Link href="/patron/book" className={cn(buttonVariants({ variant: "brand" }), "gap-2")}>
 								<Plus size={15} /> Book a facility
 							</Link>
 						) : (

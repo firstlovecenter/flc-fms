@@ -9,15 +9,6 @@ import { getSiteSettings } from "@/actions/site-settings.actions";
 
 import { Card } from "@/components/ui/card";
 
-const chipClass =
-  "inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--cream)] px-3 py-1.5 text-xs font-semibold text-[var(--text-muted)]";
-
-const chipLinkClass = `${chipClass} no-underline transition-colors hover:border-[var(--border-dark)] hover:text-[var(--navy)]`;
-
-function Chip({ children }: { children: React.ReactNode }) {
-  return <span className={chipClass}>{children}</span>;
-}
-
 type SearchParams = {
   facilityId?: string;
   type?: string;
@@ -160,47 +151,39 @@ export default async function GuestBookPage(props: { searchParams: Promise<Searc
 
   return (
     <PublicShell
-      layout="top"
-      current="guest"
+      current={isItemBooking ? "items" : "venues"}
       maxWidth="md"
       officePhone={siteSettings.officePhone || undefined}
       officeEmail={siteSettings.officeEmail || undefined}
     >
-      <div className="space-y-6">
+      <div className="space-y-8">
         <GuestPageHero
-          eyebrow={isItemBooking ? "Items and packages" : "Plan your visit"}
+          eyebrow={isItemBooking ? "Items and packages" : "Book a venue"}
           title={isItemBooking ? "Tell us what you need" : "Plan your visit"}
           description={
             isItemBooking
-              ? "Choose the items or packages for your gathering. We will confirm what is available and what it costs."
-              : <>Tell us what you are planning and we will take care of the rest. You can also <Link href="/patron/register" className="font-semibold text-[var(--gold-muted)] underline-offset-4 hover:underline">create an account</Link> to keep your visits in one place.</>
+              ? "Check your selection and say when you need it. We will confirm what is available and what it costs."
+              : "Choose a venue, a date and a time. We will review your request and confirm by email."
+          }
+          back={
+            isItemBooking
+              ? { href: "/catalog?tab=items", label: "Items and packages" }
+              : { href: "/catalog", label: "All venues" }
           }
         >
-            {isItemBooking ? (
-              <>
-                <Chip>
-                  {initialLines.length} item type{initialLines.length !== 1 ? "s" : ""} added
-                </Chip>
-                <Link href="/catalog?tab=items" className={chipLinkClass}>
-                  ← Back to services
-                </Link>
-              </>
-            ) : (
-              <>
-                <Chip>
-                  {facilities.length} {facilities.length === 1 ? "space" : "spaces"} available
-                </Chip>
-                <Chip>Reviewed the same day</Chip>
-                <Link href="/catalog?tab=items" className={chipLinkClass}>
-                  Browse items →
-                </Link>
-              </>
-            )}
+          {!isItemBooking && (
+            <p className="text-sm text-stone-600">
+              Booking more than once?{" "}
+              <Link href="/patron/register" className="font-semibold text-red-700 underline">
+                Create an account
+              </Link>
+            </p>
+          )}
         </GuestPageHero>
 
         <section>
           {isItemBooking ? (
-            <Card className="p-6 md:p-7 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAF6] dark:from-[rgba(15,26,43,0.45)] dark:to-[rgba(15,26,43,0.45)]">
+            <Card className="rounded-2xl p-6 md:p-7">
               <GuestItemBookingForm initialLines={initialLines} minStartTime={minStartTime} />
             </Card>
           ) : (

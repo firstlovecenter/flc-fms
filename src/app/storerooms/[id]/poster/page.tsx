@@ -18,14 +18,14 @@ export default async function StoreroomPosterPage(props: { params: Promise<{ id:
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between print:hidden">
-        <p className="text-sm text-[var(--muted)]">Print this and stick it on the storeroom door.</p>
+        <p className="text-sm text-[var(--muted-foreground)]">Print this and stick it on the storeroom door.</p>
         <PrintButton />
       </div>
 
       {/* Always light: this is a printed sheet. */}
       <div className="mx-auto max-w-[560px] rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-10 text-center text-[#0B1B3F] print:border-0 print:p-0">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B08D3C]">Storeroom</p>
-        <h1 className="mt-1 text-4xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{room.name}</h1>
+        <h1 className="mt-1 text-4xl font-bold">{room.name}</h1>
         <div className="mx-auto mt-8 w-[340px] max-w-full [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />
         <p className="mt-8 text-xl font-semibold">Collecting or returning booked items?</p>
         <ol className="mx-auto mt-3 max-w-sm space-y-1 text-left text-base">

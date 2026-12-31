@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { requirePerm } from "@/lib/auth/guards";
 import { getActiveAccounts } from "@/actions/account.actions";
 import IncomeForm from "@/components/expenses/IncomeForm";
@@ -6,11 +7,12 @@ export default async function NewIncomePage() {
   await requirePerm("finance:record_income");
   const accounts = await getActiveAccounts();
   return (
-    <div className="w-full max-w-2xl space-y-6">
-      <div>
-        <h1 className="page-title">Record Income</h1>
-        <p className="text-sm page-subtitle">Log a new income entry.</p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/transactions?tab=income", label: "Transactions" }}
+        title="Record income"
+        description="Log a new income entry."
+      />
       <IncomeForm accounts={accounts} />
     </div>
   );

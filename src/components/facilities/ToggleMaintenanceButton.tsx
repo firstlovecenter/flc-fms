@@ -55,7 +55,7 @@ export default function ToggleMaintenanceButton({
           onClick={handleUnlock}
           disabled={loading}
           title="End maintenance period"
-          className="p-2 rounded-lg border text-xs font-medium transition-colors disabled:opacity-50 bg-maintenance/10 text-maintenance border-maintenance/25 hover:bg-maintenance/20 flex items-center gap-1.5"
+          className="p-2 rounded-lg border text-xs font-medium transition-colors disabled:opacity-50 bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 flex items-center gap-1.5"
         >
           <Wrench size={14} />
           <span className="text-xs">End Maintenance</span>
@@ -65,7 +65,7 @@ export default function ToggleMaintenanceButton({
           onClick={() => setShowModal(true)}
           disabled={loading}
           title="Set maintenance period"
-          className="p-2 rounded-lg border text-xs font-medium transition-colors disabled:opacity-50 bg-[var(--cream)] text-[var(--muted)] border-[var(--border)] hover:bg-muted/60 flex items-center gap-1.5"
+          className="p-2 rounded-lg border text-xs font-medium transition-colors disabled:opacity-50 bg-[var(--secondary)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-muted/60 flex items-center gap-1.5"
         >
           <Wrench size={14} />
           <span className="text-xs">Maintenance</span>
@@ -74,28 +74,28 @@ export default function ToggleMaintenanceButton({
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/40 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.5rem] bg-card p-6 shadow-[0_24px_64px_-24px_rgb(28_25_23/0.45)]">
+          <div className="relative w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg border bg-card p-6 shadow-lg">
             <button
               onClick={() => setShowModal(false)}
               aria-label="Close"
-              className="absolute top-4 right-4 text-[var(--muted)] hover:text-[var(--muted)]"
+              className="absolute top-4 right-4 text-[var(--muted-foreground)] hover:text-[var(--muted-foreground)]"
             >
               <X size={18} />
             </button>
 
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-maintenance/10 flex items-center justify-center">
-                <Wrench size={18} className="text-maintenance" />
+              <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
+                <Wrench size={18} className="text-orange-700" />
               </div>
               <div>
-                <h2 className="font-medium text-[var(--navy)] text-lg leading-tight">Set Maintenance Period</h2>
-                <p className="text-xs text-[var(--muted)]">Facility will be hidden from bookings during this period</p>
+                <h2 className="font-semibold text-[var(--foreground)] text-lg leading-tight">Set Maintenance Period</h2>
+                <p className="text-xs text-[var(--muted-foreground)]">Facility will be hidden from bookings during this period</p>
               </div>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[var(--navy)] mb-1 flex items-center gap-1.5">
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-1 flex items-center gap-1.5">
                   <Calendar size={13} /> Start Date *
                 </label>
                 <Input
@@ -107,8 +107,8 @@ export default function ToggleMaintenanceButton({
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--navy)] mb-1 flex items-center gap-1.5">
-                  <Calendar size={13} /> End Date <span className="text-[var(--muted)] font-normal">(optional)</span>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-1 flex items-center gap-1.5">
+                  <Calendar size={13} /> End Date <span className="text-[var(--muted-foreground)] font-normal">(optional)</span>
                 </label>
                 <Input
                   type="date"
@@ -117,7 +117,7 @@ export default function ToggleMaintenanceButton({
                   onChange={e => setEndDate(e.target.value)}
                   className="w-full"
                 />
-                <p className="text-[11px] text-[var(--muted)] mt-1">Leave blank for indefinite maintenance</p>
+                <p className="text-[11px] text-[var(--muted-foreground)] mt-1">Leave blank for indefinite maintenance</p>
               </div>
             </div>
 
@@ -133,7 +133,7 @@ export default function ToggleMaintenanceButton({
               <Button
                 onClick={handleLock}
                 disabled={loading || !startDate}
-                className="flex-1 bg-maintenance hover:bg-maintenance/90"
+                className="flex-1 bg-orange-600 hover:bg-orange-600/90"
               >
                 {loading ? "Saving…" : "Lock Facility"}
               </Button>

@@ -39,8 +39,8 @@ export const WeddingDetailsSchema = z.object({
   groomName: z.string().min(2, "Groom's name is required"),
   contactWhatsApp: z.string().min(9, "Contact number is required"),
   email: z.string().email("A valid email is required"),
-  bishopName: z.string().min(2, "Bishop's name is required"),
-  bishopPhone: z.string().min(9, "Bishop's contact is required"),
+  bishopName: z.string().min(2, "Officiant's name is required"),
+  bishopPhone: z.string().min(9, "Officiant's contact is required"),
 });
 
 export const NamingDetailsSchema = z.object({
@@ -57,8 +57,8 @@ export const NamingDetailsSchema = z.object({
   email: z.string().min(1, "Email is required").email("Enter a valid email"),
   pastorName: z.string().optional(),
   pastorPhone: z.string().optional(),
-  bishopName: z.string().min(2, "Bishop's name is required"),
-  bishopPhone: z.string().min(9, "Bishop's contact is required"),
+  bishopName: z.string().min(2, "Officiant's name is required"),
+  bishopPhone: z.string().min(9, "Officiant's contact is required"),
 });
 
 export const CeremonyDetailsSchema = z.discriminatedUnion("type", [

@@ -59,12 +59,11 @@ export default async function DutyPage(
   const canCreate =
     canManage && templateOptions.length > 0 && staffOptions.length > 0;
 
-  const heroBtnOutline = buttonVariants({ variant: "heroOutline", size: "sm" });
+  const heroBtnOutline = buttonVariants({ variant: "outline", size: "sm" });
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6">
       <PageHeader
-        variant="hero"
         title={canManage ? "Duty Logs" : "My Duties"}
         description={
           <>
@@ -73,16 +72,16 @@ export default async function DutyPage(
                 ? "Assign and review duty forms for staff on duty."
                 : "Your assigned duty forms — open one to complete tasks and sign off."}
             </p>
-            <div className="flex gap-6 mt-4 text-sm text-[var(--page-hero-muted)]">
+            <div className="flex gap-6 mt-4 text-sm text-[var(--color-neutral-600)]">
               <span>
-                <strong className="text-[var(--page-hero-fg)]">{serialized.length}</strong>{" "}
+                <strong className="text-[var(--color-neutral-950)]">{serialized.length}</strong>{" "}
                 {canManage ? "logs" : "assignments"}
               </span>
               <span>
-                <strong className="text-[var(--page-hero-fg)]">{active}</strong> in progress
+                <strong className="text-[var(--color-neutral-950)]">{active}</strong> in progress
               </span>
               <span>
-                <strong className="text-[var(--page-hero-fg)]">{signedOff}</strong> signed off
+                <strong className="text-[var(--color-neutral-950)]">{signedOff}</strong> signed off
               </span>
             </div>
           </>
@@ -107,7 +106,6 @@ export default async function DutyPage(
                     templates={templateOptions}
                     staff={staffOptions}
                     defaultDate={dateStr}
-                    triggerVariant="hero"
                   />
                 )}
               </>
@@ -117,9 +115,9 @@ export default async function DutyPage(
       />
 
       {canManage && !canCreate && templateOptions.length === 0 && (
-        <Card className="p-4 text-sm text-[var(--muted)]">
+        <Card className="p-4 text-sm text-[var(--muted-foreground)]">
           No duty forms available.{" "}
-          <Link href="/duty/templates/new" className="text-[var(--gold)] hover:underline">
+          <Link href="/duty/templates/new" className="text-[var(--brand)] hover:underline">
             Create a duty form
           </Link>
         </Card>

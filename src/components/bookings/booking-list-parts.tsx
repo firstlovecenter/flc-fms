@@ -28,17 +28,17 @@ export function DateChip({ iso }: { iso: string }) {
   return (
     <div
       aria-hidden
-      className="flex size-11 shrink-0 flex-col items-center justify-center rounded-2xl border border-border/70 bg-background leading-none"
+      className="flex size-11 shrink-0 flex-col items-center justify-center rounded-2xl border border-border bg-background leading-none"
     >
-      <span className="text-[0.6rem] font-medium uppercase tracking-wide text-[var(--gold)]">{format(d, "MMM")}</span>
-      <span className="mt-0.5 text-base font-medium tabular-nums text-[var(--navy)]">{format(d, "d")}</span>
+      <span className="text-[0.6rem] font-medium uppercase tracking-wide text-[var(--brand)]">{format(d, "MMM")}</span>
+      <span className="mt-0.5 text-base font-medium tabular-nums text-[var(--foreground)]">{format(d, "d")}</span>
     </div>
   );
 }
 
 export function AcPill() {
   return (
-    <span className="inline-flex items-center rounded-full bg-[var(--gold)]/10 px-2 py-0.5 text-[0.6875rem] font-medium leading-4 text-[var(--gold)]">
+    <span className="inline-flex items-center rounded-full bg-[var(--brand)]/10 px-2 py-0.5 text-[0.6875rem] font-medium leading-4 text-[var(--brand)]">
       AC
     </span>
   );
@@ -48,8 +48,8 @@ export function AcPill() {
 export function ContactButtons({ phone, compact = false }: { phone: string; compact?: boolean }) {
   const stop = (e: React.MouseEvent | React.KeyboardEvent) => e.stopPropagation();
   const base = compact
-    ? "hidden size-8 items-center justify-center rounded-full border border-border/70 bg-card transition-colors sm:inline-flex"
-    : "inline-flex h-9 items-center gap-1.5 rounded-full border border-border/70 bg-card px-3.5 text-xs font-medium shadow-[var(--shadow-xs)] transition-colors";
+    ? "hidden size-8 items-center justify-center rounded-full border border-border bg-card transition-colors sm:inline-flex"
+    : "inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-medium shadow-xs transition-colors";
   return (
     <div className={cn("flex items-center gap-1.5", !compact && "pt-1")}>
       <a
@@ -58,7 +58,7 @@ export function ContactButtons({ phone, compact = false }: { phone: string; comp
         onKeyDown={stop}
         aria-label={`Call ${phone}`}
         title="Call"
-        className={cn(base, "text-[var(--navy)] hover:bg-muted")}
+        className={cn(base, "text-[var(--foreground)] hover:bg-muted")}
       >
         <Phone size={compact ? 14 : 13} />
         {!compact && "Call"}
@@ -71,7 +71,7 @@ export function ContactButtons({ phone, compact = false }: { phone: string; comp
         onKeyDown={stop}
         aria-label={`WhatsApp ${phone}`}
         title="WhatsApp"
-        className={cn(base, "text-success hover:bg-success/10")}
+        className={cn(base, "text-emerald-700 hover:bg-emerald-50")}
       >
         <MessageCircle size={compact ? 14 : 13} />
         {!compact && "WhatsApp"}

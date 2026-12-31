@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { requirePerm } from "@/lib/auth/guards";
 import { getAccounts } from "@/actions/account.actions";
 import { getAllAccountBalances } from "@/lib/finance";
@@ -15,14 +16,12 @@ export default async function AccountsPage() {
   const accountsWithBalance = accounts.map((a) => ({ ...a, balance: balanceById.get(a.id) ?? 0 }));
 
   return (
-    <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="page-title">Accounts</h1>
-        <p className="page-subtitle">
-          Manage your independent money accounts. Each has its own balance, and can be selected
-          when approving an expense, recording income, or transferring to/from savings.
-        </p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/transactions", label: "Transactions" }}
+        title="Accounts"
+        description="Your money accounts. Each keeps its own balance and can be chosen when approving an expense, recording income or moving savings."
+      />
       <AccountManager initialAccounts={accountsWithBalance} />
     </div>
   );

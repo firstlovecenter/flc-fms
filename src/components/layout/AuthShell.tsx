@@ -1,37 +1,53 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { Home } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowLeft } from "lucide-react";
+import Logo from "@/components/brand/Logo";
 
-export function AuthBrandLink() {
+/** The card every sign-in, sign-up and password screen sits in. */
+export default function AuthShell({
+  title,
+  description,
+  footer,
+  children,
+}: {
+  title: string;
+  description: ReactNode;
+  /** The line under the form, such as the way to another screen. */
+  footer?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
-    <div className="mb-6 flex justify-center">
-      <Link href="/" className="inline-flex items-center gap-2.5 no-underline">
-        <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--hero-from,var(--gold-hsl)))] to-[hsl(var(--hero-to,var(--gold-muted-hsl)))] text-[#fff] shadow-[0_6px_16px_-6px_hsl(var(--hero-to,var(--gold-muted-hsl))/0.6)]">
-          <Home size={18} aria-hidden />
-        </span>
-        <span className="text-left leading-none">
-          <span className="block text-base font-semibold tracking-tight text-[var(--navy)]">First Love Center</span>
-          <span className="mt-1 block text-xs font-medium text-[var(--muted)]">Facility management</span>
-        </span>
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-gradient-to-br from-red-50 to-white p-4">
+      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg sm:p-8">
+        <Link
+          href="/"
+          aria-label="First Love Center home"
+          className="mx-auto mb-6 flex w-fit rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+        >
+          <Logo size={48} />
+        </Link>
+        <h1 className="mb-2 text-center text-2xl font-semibold text-neutral-800">{title}</h1>
+        <p className="mb-6 text-center text-neutral-600">{description}</p>
+        {children}
+        {footer && <div className="mt-6 text-center text-sm text-neutral-600">{footer}</div>}
+      </div>
+      <Link
+        href="/"
+        className="mt-6 inline-flex min-h-6 items-center gap-1.5 text-sm text-neutral-600 hover:text-neutral-950"
+      >
+        <ArrowLeft className="size-4" aria-hidden /> Back to the website
       </Link>
-    </div>
+    </main>
   );
 }
 
-export default function AuthShell({
-  children,
-  className,
-  maxWidth = 400,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  maxWidth?: number;
-}) {
+export const authLinkClass = "font-medium text-red-600 hover:underline";
+
+export function AuthError({ children }: { children?: ReactNode }) {
+  if (!children) return null;
   return (
-    <div className="min-h-dvh bg-background flex items-center justify-center px-4 py-10 sm:p-6 animate-fade-in">
-      <div className={cn("w-full", className)} style={{ maxWidth }}>
-        {children}
-      </div>
+    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+      {children}
     </div>
   );
 }

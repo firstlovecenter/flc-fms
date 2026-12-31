@@ -17,9 +17,9 @@ export default function PatronBookingList({ bookings }: { bookings: PatronBookin
   return (
     <BookingTable
       showBooker={false}
-      hrefFor={(id) => `/patron/bookings/${id}`}
       rows={bookings.map((b) => ({
         id: b.id,
+        href: `/patron/bookings/${b.id}`,
         title: b.title,
         facility: b.facilityName,
         startTime: new Date(b.startTime).toISOString(),

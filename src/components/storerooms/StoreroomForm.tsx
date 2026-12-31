@@ -67,7 +67,7 @@ export default function StoreroomForm({ id, defaultValues }: { id?: string; defa
             {showCode ? <EyeOff size={15} /> : <Eye size={15} />}
           </Button>
         </div>
-        <p className="mt-1 text-xs text-[var(--muted)]">
+        <p className="mt-1 text-xs text-[var(--muted-foreground)]">
           Shown to the booker and sent by SMS once they submit a collection or return. When you change the code on the lock, update it here too.
         </p>
       </div>
@@ -82,13 +82,13 @@ export default function StoreroomForm({ id, defaultValues }: { id?: string; defa
           <Input id="sr-grace" name="returnGraceMinutes" type="number" min={0} required defaultValue={defaultValues?.returnGraceMinutes ?? 120} />
         </div>
       </div>
-      <p className="-mt-2 text-xs text-[var(--muted)]">
+      <p className="-mt-2 text-xs text-[var(--muted-foreground)]">
         These are defaults. A booking manager can set different times for any single booking from its booking page.
       </p>
 
       <label className="flex cursor-pointer items-center gap-3">
-        <input name="isActive" type="checkbox" className="h-4 w-4 accent-[var(--navy)]" defaultChecked={defaultValues?.isActive ?? true} />
-        <span className="text-sm font-medium text-[var(--navy)]">Active (QR code works)</span>
+        <input name="isActive" type="checkbox" className="h-4 w-4 accent-[var(--foreground)]" defaultChecked={defaultValues?.isActive ?? true} />
+        <span className="text-sm font-medium text-[var(--foreground)]">Active (QR code works)</span>
       </label>
 
       <div className="flex gap-3 pt-2">

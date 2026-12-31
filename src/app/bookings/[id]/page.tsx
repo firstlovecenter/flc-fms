@@ -1,3 +1,4 @@
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Clock, User, FileText, Phone, MessageCircle, LogIn, Wallet, ShieldCheck, ArrowUpRight } from "lucide-react";
@@ -95,7 +96,6 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
         }
         description={booking.description ?? undefined}
         meta={`${booking.facility?.name ?? "No facility"} · ${formatDateTime(booking.startTime)}`}
-        className="mb-0"
       />
 
       {booking.rejectionReason && (
@@ -117,7 +117,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
                 {
                   label: "Facility",
                   value: booking.facilityId ? (
-                    <Link href={`/facilities/${booking.facilityId}`} className="font-medium text-[var(--gold)] hover:underline">
+                    <Link href={`/facilities/${booking.facilityId}`} className="font-medium text-[var(--brand)] hover:underline">
                       {booking.facility?.name}
                     </Link>
                   ) : "N/A",
@@ -142,7 +142,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
                   href={`tel:${normalizeTel(contact.phone)}`}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border/70 bg-card px-3.5 text-xs font-medium text-[var(--navy)] shadow-[var(--shadow-xs)] hover:bg-muted"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-medium text-[var(--foreground)] shadow-xs hover:bg-muted"
                 >
                   <Phone size={13} /> Call
                 </a>
@@ -150,7 +150,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
                   href={`https://wa.me/${normalizeWhatsApp(contact.phone)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border/70 bg-card px-3.5 text-xs font-medium text-success shadow-[var(--shadow-xs)] hover:bg-success/10"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-medium text-emerald-700 shadow-xs hover:bg-emerald-50"
                 >
                   <MessageCircle size={13} /> WhatsApp
                 </a>
@@ -162,7 +162,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
 
           {cd && (
             <Card className="gap-0 p-5 sm:p-6">
-              <SectionTitle icon={<FileText size={14} />}>{cd.type === "wedding" ? "Wedding" : "Naming ceremony"}</SectionTitle>
+              <SectionTitle icon={<FileText size={14} />}>{ceremonyLabel(cd.type)}</SectionTitle>
               {cd.type === "wedding" ? (
                 <Facts
                   items={[
@@ -170,7 +170,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
                     { label: "Groom", value: cd.groomName },
                     { label: "Contact (WhatsApp)", value: cd.contactWhatsApp },
                     { label: "Email", value: cd.email },
-                    { label: "Bishop", value: `${cd.bishopName} (${cd.bishopPhone})` },
+                    { label: "Officiant", value: `${cd.bishopName} (${cd.bishopPhone})` },
                   ]}
                 />
               ) : (
@@ -181,8 +181,8 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
                     { label: "Father", value: `${cd.fatherName} · ${cd.fatherPhone} · WA ${cd.fatherWhatsApp}` },
                     { label: "Mother", value: `${cd.motherName} · ${cd.motherPhone}` },
                     cd.email ? { label: "Email", value: cd.email } : null,
-                    { label: "Pastor", value: `${cd.pastorName} (${cd.pastorPhone})` },
-                    { label: "Bishop", value: `${cd.bishopName} (${cd.bishopPhone})` },
+                    { label: "Supporting officiant", value: `${cd.pastorName} (${cd.pastorPhone})` },
+                    { label: "Officiant", value: `${cd.bishopName} (${cd.bishopPhone})` },
                   ]}
                 />
               )}
@@ -192,7 +192,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
           {booking.notes && (
             <Card className="gap-0 p-5 sm:p-6">
               <SectionTitle icon={<FileText size={14} />}>Notes</SectionTitle>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--navy)]">{booking.notes}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--foreground)]">{booking.notes}</p>
             </Card>
           )}
         </div>
@@ -200,7 +200,6 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
         {/* ── Side ───────────────────────────────────────────── */}
         <aside className="space-y-5">
           <StatCard
-            hero
             label="Booking amount"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}
@@ -218,17 +217,17 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
             <SectionTitle icon={<ShieldCheck size={14} />}>Approval</SectionTitle>
             {booking.status === "APPROVED" || booking.status === "COMPLETED" ? (
               booking.approvedBy ? (
-                <p className="text-sm text-[var(--navy)]">
+                <p className="text-sm text-[var(--foreground)]">
                   Approved by <span className="font-medium">{booking.approvedBy.name}</span>
-                  {booking.approvedAt && <span className="text-[var(--muted)]"> · {formatDateTime(booking.approvedAt)}</span>}
+                  {booking.approvedAt && <span className="text-[var(--muted-foreground)]"> · {formatDateTime(booking.approvedAt)}</span>}
                 </p>
               ) : (
-                <p className="text-sm text-[var(--muted)]">Auto-approved via payment code — no staff approver on record.</p>
+                <p className="text-sm text-[var(--muted-foreground)]">Auto-approved via payment code — no staff approver on record.</p>
               )
             ) : booking.status === "PENDING" ? (
-              <p className="text-sm text-[var(--muted)]">Waiting for a booking manager to approve or reject.</p>
+              <p className="text-sm text-[var(--muted-foreground)]">Waiting for a booking manager to approve or reject.</p>
             ) : (
-              <p className="text-sm text-[var(--muted)]">Not approved.</p>
+              <p className="text-sm text-[var(--muted-foreground)]">Not approved.</p>
             )}
           </Card>
 
@@ -237,24 +236,24 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
               <SectionTitle icon={<LogIn size={14} />}>Check-in</SectionTitle>
               {booking.checkIn ? (
                 <div className="space-y-1.5 text-sm">
-                  <p className="text-[var(--navy)]">
-                    <span className="font-medium text-success">Checked in</span> by {booking.checkIn.checkedInBy.name}
-                    <span className="text-[var(--muted)]"> · {formatDateTime(booking.checkIn.checkedInAt)}</span>
+                  <p className="text-[var(--foreground)]">
+                    <span className="font-medium text-emerald-700">Checked in</span> by {booking.checkIn.checkedInBy.name}
+                    <span className="text-[var(--muted-foreground)]"> · {formatDateTime(booking.checkIn.checkedInAt)}</span>
                   </p>
                   {booking.checkIn.checkedOutAt && booking.checkIn.checkedOutBy && (
-                    <p className="text-[var(--navy)]">
+                    <p className="text-[var(--foreground)]">
                       <span className="font-medium">Checked out</span> by {booking.checkIn.checkedOutBy.name}
-                      <span className="text-[var(--muted)]"> · {formatDateTime(booking.checkIn.checkedOutAt)}</span>
+                      <span className="text-[var(--muted-foreground)]"> · {formatDateTime(booking.checkIn.checkedOutAt)}</span>
                     </p>
                   )}
                   {booking.checkIn.notes && (
-                    <p className="whitespace-pre-line pt-1 text-xs text-[var(--muted)]">{booking.checkIn.notes}</p>
+                    <p className="whitespace-pre-line pt-1 text-xs text-[var(--muted-foreground)]">{booking.checkIn.notes}</p>
                   )}
                 </div>
               ) : (
                 <div className="space-y-3 text-sm">
-                  <p className="flex items-center gap-2 text-[var(--navy)]">
-                    <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-warning" />
+                  <p className="flex items-center gap-2 text-[var(--foreground)]">
+                    <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-amber-600" />
                     The booker has asked to check in.
                   </p>
                   <Link href="/checkin" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "gap-1.5")}>
@@ -272,7 +271,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
 
 function SectionTitle({ icon, children }: { icon?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-[var(--muted)]">
+    <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-[var(--muted-foreground)]">
       {icon}
       {children}
     </h2>
@@ -286,8 +285,8 @@ function Facts({ items }: { items: ({ label: string; value: React.ReactNode } | 
       {items.map((item) =>
         item && item.value !== null && item.value !== undefined && item.value !== "" ? (
           <div key={item.label} className="min-w-0">
-            <dt className="text-xs text-[var(--muted)]">{item.label}</dt>
-            <dd className="mt-0.5 break-words text-[var(--navy)]">{item.value}</dd>
+            <dt className="text-xs text-[var(--muted-foreground)]">{item.label}</dt>
+            <dd className="mt-0.5 break-words text-[var(--foreground)]">{item.value}</dd>
           </div>
         ) : null
       )}

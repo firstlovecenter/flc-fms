@@ -4,8 +4,8 @@ import type { SerializedDutyLog } from "./types";
 export default function DutyDayView({ logs }: { logs: SerializedDutyLog[] }) {
   if (logs.length === 0) {
     return (
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--cream-dark)] p-12 text-center">
-        <p className="text-xl text-[var(--muted)]">No duty logs assigned for this day.</p>
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--accent)] p-12 text-center">
+        <p className="text-xl text-[var(--muted-foreground)]">No duty logs assigned for this day.</p>
       </div>
     );
   }

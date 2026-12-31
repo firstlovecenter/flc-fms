@@ -19,10 +19,10 @@ cp .env.example .env.local
 
 ### 3. Set up the database
 ```bash
-# Run migrations
-npx prisma migrate dev --name init
+# Create the schema (works on an empty database)
+npm run db:deploy
 
-# Seed with test data
+# Seed with test data. Set the three SEED_*_PASSWORD values first.
 npm run db:seed
 ```
 
@@ -41,13 +41,9 @@ Auth now uses a unified `/login` page for both staff and patrons.
 
 ---
 
-## Seeded Credentials
+## Seeded Accounts
 
-| Role             | Email                        | Password        |
-|------------------|------------------------------|-----------------|
-| Super Admin      | admin@platform.com           | SuperAdmin@123  |
-| Facility Manager | fm@platform.com              | FmPassword@123  |
-| Vicar            | vicar@platform.com           | VicarPassword@123 |
+`npm run db:seed` creates Super Admin, Facility Manager and Vicar (shown as Coordinator) accounts (see `prisma/seed.ts`). Before running it, set `SEED_SUPER_ADMIN_PASSWORD`, `SEED_FM_PASSWORD` and `SEED_VICAR_PASSWORD` to strong, unique values (see `.env.example`). Do not commit real credentials.
 
 ---
 

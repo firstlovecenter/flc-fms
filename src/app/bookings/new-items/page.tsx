@@ -19,7 +19,6 @@ export default async function NewItemBookingPage() {
         back={{ href: "/bookings", label: "Bookings" }}
         title="Book items"
         description="Book storeroom items for a department. The person collecting gets an SMS and uses the QR code on the storeroom door."
-        className="mb-0"
       />
       <Card className="max-w-3xl p-6">
         <StaffItemBookingForm

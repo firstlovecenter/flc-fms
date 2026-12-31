@@ -1,5 +1,6 @@
 "use server";
 
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { prisma } from "@/lib/db/prisma";
 import { requirePerm } from "@/lib/auth/guards";
 import { startOfMonth, endOfMonth, subMonths, format } from "date-fns";
@@ -331,7 +332,7 @@ export async function getCeremonyReport(range?: DateRange) {
     expired,
     conversionRate: total > 0 ? Math.round((used / total) * 100) : 0,
     statusBreakdown: statusBreakdown.map((s) => ({ status: s.status, count: s._count._all })),
-    typeBreakdown: typeBreakdown.map((t) => ({ type: t.ceremonyType, count: t._count._all })),
+    typeBreakdown: typeBreakdown.map((t) => ({ type: ceremonyLabel(t.ceremonyType), count: t._count._all })),
     revenueByVenue,
     totalRevenue: revenueByVenue.reduce((s, v) => s + v.totalPaid, 0),
   };

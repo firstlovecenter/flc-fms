@@ -136,13 +136,13 @@ export default function AddBundleForm({
           <Label htmlFor="bundle-price">
             Flat Price (GH₵) *
             {suggested > 0 && (
-              <span className="ml-2 text-xs font-normal text-[var(--muted)]">
+              <span className="ml-2 text-xs font-normal text-[var(--muted-foreground)]">
                 (items total: GH₵{suggested.toFixed(2)})
               </span>
             )}
           </Label>
           <Input id="bundle-price" name="price" type="number" step="0.01" min="0" required defaultValue={suggested > 0 ? suggested.toFixed(2) : ""} />
-          <p className="text-xs text-[var(--muted)] mt-1">Set below items total for a bundle discount</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Set below items total for a bundle discount</p>
         </div>
         <div>
           <Label htmlFor="bundle-sort-order">Sort Order</Label>
@@ -160,7 +160,7 @@ export default function AddBundleForm({
         </div>
         <div className="space-y-2">
           {components.map((comp, idx) => (
-            <div key={idx} className="flex gap-2 items-end p-3 rounded-xl" style={{ background: "var(--cream)", border: "1px solid var(--border)" }}>
+            <div key={idx} className="flex gap-2 items-end p-3 rounded-xl" style={{ background: "var(--secondary)", border: "1px solid var(--border)" }}>
               <div className="flex-1">
                 <Label htmlFor={`bundle-comp-${idx}-item`} className="text-xs">Item</Label>
                 <select
@@ -196,7 +196,7 @@ export default function AddBundleForm({
               <button
                 type="button"
                 onClick={() => removeComponent(idx)}
-                className="mb-0.5 text-[var(--muted)] hover:text-danger"
+                className="mb-0.5 text-[var(--muted-foreground)] hover:text-red-700"
                 title="Remove"
               >
                 <X size={16} />
@@ -206,8 +206,8 @@ export default function AddBundleForm({
         </div>
         {components.filter(c => c.itemId).length > 0 && (
           <div className="flex items-center gap-2 mt-2 px-1">
-            <Layers size={14} style={{ color: "var(--gold)" }} />
-            <span className="text-xs text-[var(--muted)]">
+            <Layers size={14} style={{ color: "var(--brand)" }} />
+            <span className="text-xs text-[var(--muted-foreground)]">
               {components.filter(c => c.itemId).length} item type{components.filter(c => c.itemId).length !== 1 ? "s" : ""} in package
             </span>
           </div>
@@ -234,7 +234,7 @@ export default function AddBundleForm({
           <div className="flex flex-wrap gap-1.5 mt-2">
             {tags.map(t => (
               <span key={t} className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium"
-                style={{ background: "var(--cream)", color: "var(--navy)", border: "1px solid var(--border)" }}>
+                style={{ background: "var(--secondary)", color: "var(--foreground)", border: "1px solid var(--border)" }}>
                 {t}
                 <button type="button" onClick={() => setTags(prev => prev.filter(x => x !== t))}>
                   <X size={11} />
@@ -246,13 +246,13 @@ export default function AddBundleForm({
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer">
-        <input name="isActive" type="checkbox" className="w-4 h-4 accent-[var(--navy)]" defaultChecked={defaultValues?.isActive !== false} />
-        <span className="text-sm font-medium text-[var(--navy)]">Show in public catalog (active)</span>
+        <input name="isActive" type="checkbox" className="w-4 h-4 accent-[var(--foreground)]" defaultChecked={defaultValues?.isActive !== false} />
+        <span className="text-sm font-medium text-[var(--foreground)]">Show in public catalog (active)</span>
       </label>
 
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-white p-4">
-        <p className="text-xs uppercase tracking-wide font-semibold text-[var(--muted)]">Terms Mapping</p>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <p className="text-xs uppercase tracking-wide font-semibold text-[var(--muted-foreground)]">Terms Mapping</p>
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input
             name="requiresBookingTerms"
             type="checkbox"
@@ -260,7 +260,7 @@ export default function AddBundleForm({
           />
           Require Booking Terms and Conditions
         </label>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input
             name="requiresItemBookingTerms"
             type="checkbox"

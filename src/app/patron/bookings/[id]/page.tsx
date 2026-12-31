@@ -1,3 +1,4 @@
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { notFound, redirect } from "next/navigation";
 import { Clock, FileText, LogIn, Package, Wallet } from "lucide-react";
 import { getSession } from "@/lib/auth/session";
@@ -41,15 +42,10 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
     <div className="w-full space-y-5">
       <PageHeader
         back={{ href: "/patron/bookings", label: "My bookings" }}
-        title={
-          <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-            {booking.title}
-            <StatusBadge status={booking.status} size="md" />
-          </span>
-        }
+        title={booking.title}
+        badges={<StatusBadge status={booking.status} size="md" />}
         description={booking.description ?? undefined}
         meta={`${booking.facility?.name ?? "No facility"} · ${formatDateTime(booking.startTime)}`}
-        className="mb-0"
       />
 
       {booking.rejectionReason && (
@@ -78,13 +74,13 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
           {booking.lineItems.length > 0 && (
             <Card className="gap-0 p-5 sm:p-6">
               <SectionTitle icon={<Package size={14} />}>Items</SectionTitle>
-              <ul className="divide-y divide-border/70 rounded-2xl border border-border/70">
+              <ul className="divide-y divide-border/70 rounded-2xl border border-border">
                 {booking.lineItems.map((li) => (
                   <li key={li.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
-                    <span className="min-w-0 text-[var(--navy)]">
+                    <span className="min-w-0 text-[var(--foreground)]">
                       <span className="font-medium tabular-nums">{li.quantity}×</span> {li.item?.name ?? li.bundle?.name ?? "Item"}
                     </span>
-                    <span className="shrink-0 font-medium tabular-nums text-[var(--navy)]">{formatCurrency(Number(li.subtotal))}</span>
+                    <span className="shrink-0 font-medium tabular-nums text-[var(--foreground)]">{formatCurrency(Number(li.subtotal))}</span>
                   </li>
                 ))}
               </ul>
@@ -93,7 +89,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
 
           {cd && (
             <Card className="gap-0 p-5 sm:p-6">
-              <SectionTitle icon={<FileText size={14} />}>{cd.type === "wedding" ? "Wedding" : "Naming ceremony"}</SectionTitle>
+              <SectionTitle icon={<FileText size={14} />}>{ceremonyLabel(cd.type)}</SectionTitle>
               {cd.type === "wedding" ? (
                 <Facts
                   items={[
@@ -101,7 +97,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
                     { label: "Groom", value: cd.groomName },
                     { label: "Contact (WhatsApp)", value: cd.contactWhatsApp },
                     { label: "Email", value: cd.email },
-                    { label: "Bishop", value: `${cd.bishopName} (${cd.bishopPhone})` },
+                    { label: "Officiant", value: `${cd.bishopName} (${cd.bishopPhone})` },
                   ]}
                 />
               ) : (
@@ -112,8 +108,8 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
                     { label: "Father", value: `${cd.fatherName} · ${cd.fatherPhone} · WA ${cd.fatherWhatsApp}` },
                     { label: "Mother", value: `${cd.motherName} · ${cd.motherPhone}` },
                     cd.email ? { label: "Email", value: cd.email } : null,
-                    { label: "Pastor", value: `${cd.pastorName} (${cd.pastorPhone})` },
-                    { label: "Bishop", value: `${cd.bishopName} (${cd.bishopPhone})` },
+                    { label: "Supporting officiant", value: `${cd.pastorName} (${cd.pastorPhone})` },
+                    { label: "Officiant", value: `${cd.bishopName} (${cd.bishopPhone})` },
                   ]}
                 />
               )}
@@ -123,7 +119,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
           {booking.notes && (
             <Card className="gap-0 p-5 sm:p-6">
               <SectionTitle icon={<FileText size={14} />}>Notes</SectionTitle>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--navy)]">{booking.notes}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--foreground)]">{booking.notes}</p>
             </Card>
           )}
         </div>
@@ -131,7 +127,6 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
         {/* ── Side ───────────────────────────────────────────── */}
         <aside className="space-y-5">
           <StatCard
-            hero
             label="Booking amount"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}
@@ -142,23 +137,23 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
             <SectionTitle icon={<LogIn size={14} />}>Check-in</SectionTitle>
             {booking.checkIn ? (
               <div className="space-y-1.5 text-sm">
-                <p className="font-medium text-success">
+                <p className="font-medium text-emerald-700">
                   Checked in{booking.checkIn.checkedOutAt ? " and out" : ""}
                 </p>
-                <p className="text-[var(--muted)]">
+                <p className="text-[var(--muted-foreground)]">
                   In at {formatDateTime(booking.checkIn.checkedInAt)}
                   {booking.checkIn.checkedOutAt && <> · out at {formatDateTime(booking.checkIn.checkedOutAt)}</>}
                 </p>
               </div>
             ) : booking.checkInRequested ? (
-              <p className="flex items-center gap-2 text-sm text-[var(--navy)]">
-                <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-warning" />
+              <p className="flex items-center gap-2 text-sm text-[var(--foreground)]">
+                <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-amber-600" />
                 Requested — waiting for staff to check you in.
               </p>
             ) : booking.status === "APPROVED" ? (
-              <p className="text-sm text-[var(--muted)]">When you arrive, request check-in and staff will confirm it.</p>
+              <p className="text-sm text-[var(--muted-foreground)]">When you arrive, request check-in and staff will confirm it.</p>
             ) : (
-              <p className="text-sm text-[var(--muted)]">Available once your booking is approved.</p>
+              <p className="text-sm text-[var(--muted-foreground)]">Available once your booking is approved.</p>
             )}
           </Card>
 
@@ -179,7 +174,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
 
 function SectionTitle({ icon, children }: { icon?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-[var(--muted)]">
+    <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-[var(--muted-foreground)]">
       {icon}
       {children}
     </h2>
@@ -193,8 +188,8 @@ function Facts({ items }: { items: ({ label: string; value: React.ReactNode } | 
       {items.map((item) =>
         item && item.value !== null && item.value !== undefined && item.value !== "" ? (
           <div key={item.label} className="min-w-0">
-            <dt className="text-xs text-[var(--muted)]">{item.label}</dt>
-            <dd className="mt-0.5 break-words text-[var(--navy)]">{item.value}</dd>
+            <dt className="text-xs text-[var(--muted-foreground)]">{item.label}</dt>
+            <dd className="mt-0.5 break-words text-[var(--foreground)]">{item.value}</dd>
           </div>
         ) : null
       )}

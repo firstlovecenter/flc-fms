@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { requirePerm } from "@/lib/auth/guards";
 import { generateCeremonyCode } from "@/lib/ceremony-utils";
+import { ceremonyLabel } from "@/lib/ceremony-labels";
 import { notifyCeremonyCode } from "@/lib/notifications/sms";
 import { sendCeremonyCodeEmail } from "@/lib/notifications/email";
 import type { CeremonyType } from "@prisma/client";
@@ -43,15 +44,14 @@ export async function activateCeremonyCode(codeId: string) {
     },
   });
 
-  const ceremonyLabel =
-    record.ceremonyType === "WEDDING" ? "Wedding" : "Naming";
+  const label = ceremonyLabel(record.ceremonyType);
 
   // Send SMS + email — surface delivery failures instead of swallowing them,
   // so staff know to share the code with the requester another way.
   const smsSent = await notifyCeremonyCode({
     phone: record.requesterPhone,
     code: record.code,
-    ceremonyType: ceremonyLabel,
+    ceremonyType: label,
     requesterName: record.requesterName,
   }).catch(() => false);
 
@@ -59,7 +59,7 @@ export async function activateCeremonyCode(codeId: string) {
     to: record.requesterEmail,
     name: record.requesterName,
     code: record.code,
-    ceremonyType: ceremonyLabel,
+    ceremonyType: label,
   }).catch(() => false);
 
   revalidatePath("/ceremony-codes");
@@ -76,13 +76,12 @@ export async function resendCeremonyCode(codeId: string) {
   if (!record) return { error: "Code not found." };
   if (record.status !== "ACTIVE") return { error: "Only ACTIVE codes can be resent." };
 
-  const ceremonyLabel =
-    record.ceremonyType === "WEDDING" ? "Wedding" : "Naming";
+  const label = ceremonyLabel(record.ceremonyType);
 
   const smsSent = await notifyCeremonyCode({
     phone: record.requesterPhone,
     code: record.code,
-    ceremonyType: ceremonyLabel,
+    ceremonyType: label,
     requesterName: record.requesterName,
   }).catch(() => false);
 
@@ -90,7 +89,7 @@ export async function resendCeremonyCode(codeId: string) {
     to: record.requesterEmail,
     name: record.requesterName,
     code: record.code,
-    ceremonyType: ceremonyLabel,
+    ceremonyType: label,
   }).catch(() => false);
 
   return { success: true, warning: deliveryWarning(smsSent, emailSent) };
@@ -203,12 +202,12 @@ export async function staffCreateCeremonyCode(
     },
   });
 
-  const ceremonyLabel = ceremonyType === "WEDDING" ? "Wedding" : "Naming";
+  const label = ceremonyLabel(ceremonyType);
 
   const smsSent = await notifyCeremonyCode({
     phone,
     code,
-    ceremonyType: ceremonyLabel,
+    ceremonyType: label,
     requesterName: name,
   }).catch(() => false);
 
@@ -216,7 +215,7 @@ export async function staffCreateCeremonyCode(
     to: email,
     name,
     code,
-    ceremonyType: ceremonyLabel,
+    ceremonyType: label,
   }).catch(() => false);
 
   revalidatePath("/ceremony-codes");
@@ -309,11 +308,11 @@ export async function regenerateCeremonyCode(codeId: string) {
   // If ACTIVE, re-send the new code to the requester
   let warning: string | undefined;
   if (record.status === "ACTIVE") {
-    const ceremonyLabel = record.ceremonyType === "WEDDING" ? "Wedding" : "Naming";
+    const label = ceremonyLabel(record.ceremonyType);
     const smsSent = await notifyCeremonyCode({
       phone: record.requesterPhone,
       code: newCode,
-      ceremonyType: ceremonyLabel,
+      ceremonyType: label,
       requesterName: record.requesterName,
     }).catch(() => false);
 
@@ -321,7 +320,7 @@ export async function regenerateCeremonyCode(codeId: string) {
       to: record.requesterEmail,
       name: record.requesterName,
       code: newCode,
-      ceremonyType: ceremonyLabel,
+      ceremonyType: label,
     }).catch(() => false);
 
     warning = deliveryWarning(smsSent, emailSent);

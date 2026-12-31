@@ -1,7 +1,7 @@
 import type { Permission } from "./catalog";
 
 export type NavAccent =
-  | "gold"
+  | "brand"
   | "bookings"
   | "facilities"
   | "inventory"
@@ -29,8 +29,8 @@ export const STAFF_NAV_GROUPS: NavGroupDef[] = [
   {
     label: "Overview",
     items: [
-      { href: "/dashboard", label: "Dashboard", accent: "gold" },
-      { href: "/tasks", label: "Tasks", accent: "gold", permission: "tasks:view" },
+      { href: "/dashboard", label: "Dashboard", accent: "brand" },
+      { href: "/tasks", label: "Tasks", accent: "brand", permission: "tasks:view" },
     ],
   },
   {
@@ -40,7 +40,7 @@ export const STAFF_NAV_GROUPS: NavGroupDef[] = [
       { href: "/checkin", label: "Check-In", accent: "bookings", permission: "checkin:perform" },
       { href: "/ceremony-codes", label: "Ceremony Codes", accent: "bookings", permission: "ceremony:manage" },
       { href: "/bookings/content", label: "Booking Content", accent: "bookings", permission: "bookings:manage_content" },
-      { href: "/feedback", label: "Complaints & Feedback", accent: "gold", permission: "feedback:view" },
+      { href: "/feedback", label: "Complaints & Feedback", accent: "brand", permission: "feedback:view" },
       { href: "/duty", label: "Duty Logs", accent: "duty", permission: "duty:view" },
     ],
   },
@@ -64,7 +64,7 @@ export const STAFF_NAV_GROUPS: NavGroupDef[] = [
   {
     label: "People",
     items: [
-      { href: "/staff", label: "Staff", accent: "gold", permission: "staff:view" },
+      { href: "/staff", label: "Staff", accent: "brand", permission: "staff:view" },
     ],
   },
 ];

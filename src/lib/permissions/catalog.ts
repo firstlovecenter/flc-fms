@@ -5,7 +5,7 @@
 
 export const PERMISSION_META = {
   "bookings:view":          { label: "View Bookings",          description: "See the bookings list and booking details." },
-  "bookings:create":        { label: "Create Bookings",        description: "Create new facility bookings on behalf of the church." },
+  "bookings:create":        { label: "Create Bookings",        description: "Create new facility bookings on behalf of guests and groups." },
   "bookings:approve":       { label: "Approve Bookings",       description: "Approve or reject pending bookings." },
   "bookings:auto_approve":  { label: "Auto-Approve Own Bookings", description: "Bookings this staff member creates skip the pending-review queue and are approved automatically." },
   "bookings:cancel":        { label: "Cancel Bookings",        description: "Cancel existing bookings." },
@@ -33,7 +33,7 @@ export const PERMISSION_META = {
   "duty:manage":            { label: "Manage Duty Logs",       description: "Create templates, assign duty, and sign off logs." },
   "checkin:perform":        { label: "Perform Check-In",       description: "Check patrons in and out of facilities, and verify item returns at storerooms." },
   "storerooms:manage":      { label: "Manage Storerooms",      description: "Create storerooms, print their QR posters, and change the storeroom door codes." },
-  "ceremony:manage":        { label: "Manage Ceremony",        description: "Manage ceremony codes, venue configurations, and bishops." },
+  "ceremony:manage":        { label: "Manage Ceremony",        description: "Manage ceremony codes, venue configurations, and officiants." },
   "settings:manage":        { label: "Manage Site Settings",   description: "Edit office contact info and site configuration." },
   "reports:view":           { label: "View Reports",           description: "Access the reports dashboard and download CSVs." },
   "reports:manage_subscriptions": { label: "Manage Report Subscriptions", description: "Manage scheduled report email subscribers." },

@@ -13,12 +13,12 @@ const ROLE_LABELS: Record<string, string> = {
   FACILITY_MANAGER: "Facility Manager",
   STAFF: "Staff",
   BOOKING_MANAGER: "Booking Manager",
-  VICAR: "Vicar",
+  VICAR: "Coordinator",
 };
 
 const ROLE_TONE: Record<string, string> = {
-  SUPER_ADMIN: "bg-inventory/10 text-inventory",
-  FACILITY_MANAGER: "bg-gold/10 text-gold",
+  SUPER_ADMIN: "bg-violet-50 text-violet-700",
+  FACILITY_MANAGER: "bg-brand/10 text-brand",
 };
 
 type Member = {
@@ -58,13 +58,12 @@ export default async function StaffPage() {
     canManage && m.id !== session.sub && (isSuperAdmin || (m.role !== "FACILITY_MANAGER" && m.role !== "SUPER_ADMIN"));
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
       <PageHeader
         title="Staff"
         description="Everyone who can sign in to the staff portal. Open a person's menu to edit their details, permissions or password."
         meta={`${activeStaff.length} active · ${activeFms} Facility Manager${activeFms !== 1 ? "s" : ""} · ${inactiveStaff.length} inactive`}
         actions={canManage ? <AddStaffModal canAssignSuperAdmin={isSuperAdmin} /> : undefined}
-        className="mb-0"
       />
 
       {activeStaff.length === 0 ? (
@@ -75,7 +74,7 @@ export default async function StaffPage() {
 
       {inactiveStaff.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-medium text-[var(--muted)]">
+          <h2 className="text-sm font-semibold text-[var(--muted-foreground)]">
             Inactive · {inactiveStaff.length}
           </h2>
           <StaffList members={inactiveStaff} currentUserRole={session.role} canManageMember={canManageMember} inactive />
@@ -85,7 +84,7 @@ export default async function StaffPage() {
   );
 }
 
-const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted)] whitespace-nowrap";
+const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap";
 const TD = "px-4 py-3 align-middle";
 
 function StaffList({
@@ -102,7 +101,7 @@ function StaffList({
   return (
     // No overflow-hidden here: each row's actions menu must be able to open
     // past the card's edge. The header band rounds its own corners instead.
-    <div className={cn("rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]", inactive && "opacity-80")}>
+    <div className={cn("rounded-xl border border-border bg-card shadow-xs", inactive && "opacity-80")}>
       <table className="w-full text-sm">
         <thead className="[&_th]:bg-muted/60 [&_th:first-child]:rounded-tl-[1.25rem] [&_th:last-child]:rounded-tr-[1.25rem]">
           <tr>
@@ -120,7 +119,7 @@ function StaffList({
               <td className={TD}>
                 <span className="flex items-center gap-3">
                   <span className="hidden sm:block"><Avatar name={u.name} src={u.profilePicture} /></span>
-                  <span className="font-medium text-[var(--navy)]">{u.name}</span>
+                  <span className="font-medium text-[var(--foreground)]">{u.name}</span>
                 </span>
               </td>
               <td className={TD}>
@@ -134,10 +133,10 @@ function StaffList({
                 </span>
               </td>
               <td className={cn(TD, "text-[var(--slate)]")}>
-                <a href={`mailto:${u.email}`} className="hover:text-[var(--navy)] hover:underline">{u.email}</a>
+                <a href={`mailto:${u.email}`} className="hover:text-[var(--foreground)] hover:underline">{u.email}</a>
               </td>
               <td className={cn(TD, "whitespace-nowrap text-[var(--slate)] sm:max-lg:hidden")}>
-                {u.phone ? <a href={`tel:${u.phone}`} className="hover:text-[var(--navy)] hover:underline">{u.phone}</a> : "—"}
+                {u.phone ? <a href={`tel:${u.phone}`} className="hover:text-[var(--foreground)] hover:underline">{u.phone}</a> : "—"}
               </td>
               <td className={cn(TD, "whitespace-nowrap text-[var(--slate)]")}>
                 {u.lastLoginAt ? formatDate(u.lastLoginAt) : "Never"}
@@ -170,7 +169,7 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
   return src ? (
     <Image src={src} alt="" width={40} height={40} unoptimized className="size-10 shrink-0 rounded-full object-cover" />
   ) : (
-    <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-[var(--navy)]">
+    <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-[var(--foreground)]">
       {initials}
     </span>
   );

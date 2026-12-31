@@ -1,18 +1,22 @@
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty";
 
 export default function UnauthorizedPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted">
-      <div className="text-center max-w-sm">
-        <div className="text-6xl mb-4">🔒</div>
-        <h1 className="text-2xl font-medium text-[var(--navy)] mb-2">Access Denied</h1>
-        <p className="text-[var(--muted)] mb-6">
-          You don&apos;t have permission to view this page. Contact your Facility Manager if you need access.
-        </p>
-        <Link href="/dashboard" className={cn(buttonVariants({ variant: "default" }))}>Go to Dashboard</Link>
-      </div>
-    </div>
+    <main className="flex min-h-dvh items-center justify-center bg-stone-50 p-4">
+      <EmptyState
+        className="max-w-lg"
+        icon={<ShieldCheck />}
+        title="You do not have access to this page"
+        description="Your account does not include this area. Ask your facility manager if you need it."
+        action={
+          <Link href="/dashboard" className={buttonVariants()}>
+            Go to the dashboard
+          </Link>
+        }
+      />
+    </main>
   );
 }

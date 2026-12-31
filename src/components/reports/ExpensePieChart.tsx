@@ -3,13 +3,13 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { formatCurrency } from "@/lib/utils";
 
-const COLORS = ["#2e86ab", "#1e3a5f", "#22c55e", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#14b8a6"];
+const COLORS = ["#5dbcd2", "#dc2626", "#22c55e", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#14b8a6"];
 
 interface Item { name: string; value: number; count: number; }
 
 export default function ExpensePieChart({ data }: { data: Item[] }) {
   if (data.length === 0) {
-    return <p className="text-sm text-[var(--muted)] text-center py-8">No expense data yet.</p>;
+    return <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No expense data yet.</p>;
   }
 
   return (
@@ -31,7 +31,7 @@ export default function ExpensePieChart({ data }: { data: Item[] }) {
           </Pie>
           <Tooltip
             formatter={(v: number) => formatCurrency(v)}
-            contentStyle={{ borderRadius: "8px", border: "1px solid #e2e8f0", fontSize: 12 }}
+            contentStyle={{ borderRadius: "8px", border: "1px solid rgba(34,34,34,0.12)", fontSize: 12 }}
           />
         </PieChart>
       </ResponsiveContainer>
@@ -44,8 +44,8 @@ export default function ExpensePieChart({ data }: { data: Item[] }) {
               style={{ backgroundColor: COLORS[i % COLORS.length] }}
             />
             <span className="flex-1 truncate text-[var(--slate)]">{item.name}</span>
-            <span className="font-semibold text-[var(--navy)]">{formatCurrency(item.value)}</span>
-            <span className="text-[var(--muted)] text-xs">({item.count})</span>
+            <span className="font-semibold text-[var(--foreground)]">{formatCurrency(item.value)}</span>
+            <span className="text-[var(--muted-foreground)] text-xs">({item.count})</span>
           </div>
         ))}
       </div>

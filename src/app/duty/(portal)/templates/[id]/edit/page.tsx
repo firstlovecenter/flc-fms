@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePerm } from "@/lib/auth/guards";
@@ -26,13 +27,12 @@ export default async function EditDutyTemplatePage(
   if (!template) notFound();
 
   return (
-    <div className="space-y-6 animate-fade-in max-w-2xl">
-      <div>
-        <Link href="/duty/templates" className="text-sm text-[var(--gold)] hover:underline">
-          ← Duty forms
-        </Link>
-        <h1 className="text-2xl font-medium text-[var(--navy)] mt-2">Edit duty form</h1>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/duty/templates", label: "Duty forms" }}
+        title="Edit duty form"
+        description={template.name}
+      />
 
       <EditDutyTemplateForm
         templateId={template.id}

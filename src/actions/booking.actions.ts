@@ -269,7 +269,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
 
   // Mondays are restricted for non-manager roles
   if (validated.startTime.getDay() === 1 && !hasPrivilegedBooking(session)) {
-    return { error: "Bookings cannot be made on Mondays. The office is closed on Mondays (Sabbath day)." };
+    return { error: "Bookings cannot be made on Mondays. The office is closed on Mondays." };
   }
 
   const wantsCeremonyBooking = isCeremonyCategory(validated.category);
@@ -315,7 +315,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
   // days; every other category is never allowed on a ceremony day.
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremonyBooking && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremonyBooking && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
@@ -351,6 +351,9 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
       });
       if (!codeRecord || (codeRecord.expiresAt && codeRecord.expiresAt < new Date())) {
         return { error: "Invalid or expired ceremony code." };
+      }
+      if (codeRecord.ceremonyType !== validated.category.toUpperCase()) {
+        return { error: "This payment code is for a different ceremony type." };
       }
       if (codeRecord.facilityId && codeRecord.facilityId !== validated.facilityId) {
         return { error: "This payment code was issued for a different venue." };
@@ -564,9 +567,9 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
     return { error: "Please verify your email address before making a booking." };
   }
 
-  // Mondays are office off-days (Sabbath) — no bookings allowed
+  // Mondays are office off-days — no bookings allowed
   if (validated.startTime.getDay() === 1) {
-    return { error: "Bookings cannot be made on Mondays. The office is closed on Mondays (Sabbath day)." };
+    return { error: "Bookings cannot be made on Mondays. The office is closed on Mondays." };
   }
 
   const wantsCeremony = isCeremonyCategory(validated.category);
@@ -609,7 +612,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
   // days; every other category is never allowed on a ceremony day.
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremony && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
@@ -812,9 +815,9 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
   const { allowed: rlAllowed } = await rateLimit(`guest_booking:${ip}`, 5, 600);
   if (!rlAllowed) return { error: "Too many booking requests. Please wait a few minutes." };
 
-  // Mondays are office off-days (Sabbath) — no bookings allowed
+  // Mondays are office off-days — no bookings allowed
   if (validated.startTime.getDay() === 1) {
-    return { error: "Bookings cannot be made on Mondays. The office is closed on Mondays (Sabbath day)." };
+    return { error: "Bookings cannot be made on Mondays. The office is closed on Mondays." };
   }
 
   const wantsCeremony = isCeremonyCategory(validated.category);
@@ -854,7 +857,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
   // days; every other category is never allowed on a ceremony day.
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremony && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
@@ -898,6 +901,9 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
       });
       if (!codeRecord || (codeRecord.expiresAt && codeRecord.expiresAt < new Date())) {
         return { error: "Invalid or expired ceremony code." };
+      }
+      if (codeRecord.ceremonyType !== validated.category.toUpperCase()) {
+        return { error: "This payment code is for a different ceremony type." };
       }
       if (codeRecord.facilityId && codeRecord.facilityId !== validated.facilityId) {
         return { error: "This payment code was issued for a different venue." };
@@ -1366,7 +1372,7 @@ export async function updateBookingByManager(bookingId: string, data: z.input<ty
   const wantsCeremony = isCeremonyCategory(validated.category);
   const dayIsCeremonyDay = await isCeremonyDay(prisma, validated.startTime);
   if (wantsCeremony && !dayIsCeremonyDay) {
-    return { error: "Wedding and naming ceremony bookings can only be made on designated ceremony days." };
+    return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
     return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };

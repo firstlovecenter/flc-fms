@@ -9,7 +9,7 @@ import { getStaffAuthContext, ctxHasPermission } from "@/lib/permissions/session
 import { Card } from "@/components/ui/card";
 
 export const metadata = {
-  title: "Feedback — FLC FMS",
+  title: "Feedback",
   description: "Submit complaints, feedback, or suggestions about our facilities",
 };
 
@@ -46,14 +46,14 @@ export default async function FeedbackPage(props: {
   });
 
   return (
-    <PublicShell layout="top" current="feedback" maxWidth="md">
-      <div className="space-y-6">
+    <PublicShell maxWidth="sm">
+      <div className="space-y-8">
         <GuestPageHero
-          eyebrow="We Value Your Voice"
-          title="Complaints & Feedback"
-          description="Share a complaint, feedback, or suggestion about our facilities. You can choose to remain anonymous or leave contact details if you'd like us to follow up."
+          eyebrow="Tell us"
+          title="Share your feedback"
+          description="Send a complaint, a suggestion or a kind word. You can stay anonymous, or leave your details if you would like a reply."
         />
-        <Card className="p-6 md:p-8">
+        <Card className="rounded-2xl p-6 md:p-8">
           <FeedbackForm facilities={facilities} />
         </Card>
       </div>

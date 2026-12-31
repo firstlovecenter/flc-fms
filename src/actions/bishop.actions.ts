@@ -7,8 +7,8 @@ import { requirePerm } from "@/lib/auth/guards";
 import { auditLog } from "@/lib/audit";
 
 const BishopSchema = z.object({
-  name: z.string().min(2, "Bishop's name is required").max(100),
-  phone: z.string().min(9, "Bishop's contact is required").max(30),
+  name: z.string().min(2, "Officiant's name is required").max(100),
+  phone: z.string().min(9, "Officiant's contact is required").max(30),
 });
 
 /** Public: active bishops for the wedding / naming ceremony booking forms. */
@@ -34,7 +34,7 @@ export async function createBishop(data: z.infer<typeof BishopSchema>) {
   const validated = BishopSchema.parse(data);
 
   const existing = await prisma.bishop.findFirst({ where: { name: validated.name } });
-  if (existing) return { error: "A Bishop with that name already exists." };
+  if (existing) return { error: "An officiant with that name already exists." };
 
   const maxOrder = await prisma.bishop.aggregate({ _max: { sortOrder: true } });
 
@@ -47,7 +47,7 @@ export async function createBishop(data: z.infer<typeof BishopSchema>) {
   });
 
   auditLog({ userId: session.sub, action: "CREATE_BISHOP", entity: "Bishop", entityId: bishop.id, after: bishop });
-  revalidatePath("/ceremony-codes/bishops");
+  revalidatePath("/ceremony-codes/officiants");
   return { success: true, bishop };
 }
 
@@ -56,7 +56,7 @@ export async function updateBishop(id: string, data: z.infer<typeof BishopSchema
   const validated = BishopSchema.parse(data);
 
   const conflict = await prisma.bishop.findFirst({ where: { name: validated.name, NOT: { id } } });
-  if (conflict) return { error: "A Bishop with that name already exists." };
+  if (conflict) return { error: "An officiant with that name already exists." };
 
   const bishop = await prisma.bishop.update({
     where: { id },
@@ -64,7 +64,7 @@ export async function updateBishop(id: string, data: z.infer<typeof BishopSchema
   });
 
   auditLog({ userId: session.sub, action: "UPDATE_BISHOP", entity: "Bishop", entityId: id, after: bishop });
-  revalidatePath("/ceremony-codes/bishops");
+  revalidatePath("/ceremony-codes/officiants");
   return { success: true, bishop };
 }
 
@@ -78,18 +78,18 @@ export async function toggleBishop(id: string) {
   });
 
   auditLog({ userId: session.sub, action: "TOGGLE_BISHOP", entity: "Bishop", entityId: id, after: updated });
-  revalidatePath("/ceremony-codes/bishops");
+  revalidatePath("/ceremony-codes/officiants");
   return { success: true, bishop: updated };
 }
 
 export async function deleteBishop(id: string) {
   const session = await requirePerm("ceremony:manage");
   const bishop = await prisma.bishop.findUnique({ where: { id } });
-  if (!bishop) return { error: "Bishop not found." };
+  if (!bishop) return { error: "Officiant not found." };
 
   await prisma.bishop.delete({ where: { id } });
 
   auditLog({ userId: session.sub, action: "DELETE_BISHOP", entity: "Bishop", entityId: id, before: bishop });
-  revalidatePath("/ceremony-codes/bishops");
+  revalidatePath("/ceremony-codes/officiants");
   return { success: true };
 }

@@ -1,3 +1,4 @@
+import PageHeader from "@/components/layout/PageHeader";
 import { requirePerm } from "@/lib/auth/guards";
 import { getNetSavings } from "@/lib/finance";
 import { getActiveAccounts } from "@/actions/account.actions";
@@ -10,11 +11,12 @@ export default async function SavingsWithdrawalPage() {
     getActiveAccounts(),
   ]);
   return (
-    <div className="w-full max-w-2xl space-y-6">
-      <div>
-        <h1 className="page-title">Withdraw from Savings</h1>
-        <p className="text-sm page-subtitle">Move money from savings back into an account.</p>
-      </div>
+    <div className="page-narrow space-y-6">
+      <PageHeader
+        back={{ href: "/transactions", label: "Transactions" }}
+        title="Withdraw from savings"
+        description="Move money from savings back into an account."
+      />
       <SavingsWithdrawalForm savingsBalance={savingsBalance} accounts={accounts} />
     </div>
   );

@@ -78,8 +78,8 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide flex items-center gap-2">
-          <KeyRound size={14} className="text-[var(--gold)]" />
+        <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide flex items-center gap-2">
+          <KeyRound size={14} className="text-[var(--brand)]" />
           Access Code
         </h3>
         <div className="flex items-center gap-2">
@@ -92,14 +92,14 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
                 disabled={isPending}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-muted peer-focus:ring-2 peer-focus:ring-[var(--gold)]/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--gold)]" />
+              <div className="w-9 h-5 bg-muted peer-focus:ring-2 peer-focus:ring-[var(--brand)]/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--brand)]" />
             </label>
           )}
           {enabled && !editing && (
             <button
               type="button"
               onClick={() => setRevealed(!revealed)}
-              className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted)] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted-foreground)] transition-colors"
               title={revealed ? "Hide code" : "Show code"}
             >
               {revealed ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -109,7 +109,7 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
             <button
               type="button"
               onClick={() => { setEditing(true); setNewCode(accessCode ?? ""); setError(null); }}
-              className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted)] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted-foreground)] transition-colors"
               title="Edit access code"
             >
               <Pencil size={14} />
@@ -119,11 +119,11 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
       </div>
 
       {error && (
-        <div className="bg-danger/10 border border-danger/25 rounded-lg p-2 text-danger text-xs mb-3">{error}</div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-2 text-red-700 text-xs mb-3">{error}</div>
       )}
 
       {!enabled ? (
-        <p className="text-sm text-[var(--muted)]">No access code set. Toggle on to add one.</p>
+        <p className="text-sm text-[var(--muted-foreground)]">No access code set. Toggle on to add one.</p>
       ) : editing ? (
         <div className="flex items-center gap-2">
           <Input
@@ -139,7 +139,7 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
             type="button"
             onClick={handleSave}
             disabled={isPending}
-            className="p-2 rounded-lg bg-success/10 text-success hover:bg-success/20 transition-colors disabled:opacity-50"
+            className="p-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors disabled:opacity-50"
             title="Save"
             aria-label="Save"
           >
@@ -153,7 +153,7 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
               // If we were enabling a new code and cancelled, revert
               if (!hasAccessCode && !accessCode) setEnabled(false);
             }}
-            className="p-2 rounded-lg bg-muted text-[var(--muted)] hover:bg-muted transition-colors"
+            className="p-2 rounded-lg bg-muted text-[var(--muted-foreground)] hover:bg-muted transition-colors"
             title="Cancel"
           >
             <X size={16} />
@@ -161,14 +161,14 @@ export default function AccessCodeCard({ facilityId, hasAccessCode, accessCode, 
         </div>
       ) : (
         <div className="flex items-center gap-3">
-          <span className="font-mono text-lg font-semibold text-[var(--navy)] tracking-widest">
+          <span className="font-mono text-lg font-semibold text-[var(--foreground)] tracking-widest">
             {revealed ? (accessCode || "Not set") : masked}
           </span>
         </div>
       )}
 
       {enabled && !canEdit && (
-        <p className="text-xs text-[var(--muted)] mt-2">Contact a Facility Manager to change the access code.</p>
+        <p className="text-xs text-[var(--muted-foreground)] mt-2">Contact a Facility Manager to change the access code.</p>
       )}
     </Card>
   );
