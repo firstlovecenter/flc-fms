@@ -1,7 +1,11 @@
+import { config } from "dotenv";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import bcrypt from "bcryptjs";
+
+// Same precedence as Next.js: .env.local wins over .env.
+config({ path: [".env.local", ".env"], quiet: true });
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
@@ -183,8 +187,32 @@ async function main() {
 
   console.log("✅ Facilities seeded");
 
+  // Booking categories offered on the booking forms
+  const categories = [
+    "CHURCH_SERVICE", "WEDDING", "FUNERAL", "MEETING", "CONFERENCE",
+    "WORKSHOP", "BIRTHDAY_PARTY", "CONCERT", "REHEARSAL", "OTHER",
+  ];
+  for (const [sortOrder, slug] of categories.entries()) {
+    const name = slug
+      .split("_")
+      .map((word) => word[0] + word.slice(1).toLowerCase())
+      .join(" ");
+    await prisma.bookingCategory.upsert({
+      where: { slug },
+      update: {},
+      create: { slug, name, sortOrder },
+    });
+  }
+  console.log("✅ Booking categories seeded");
+
   // Facility Pricing (Category-based)
+  // Every time slot belongs to a facility + category price, so facilities with
+  // general-purpose slots need an OTHER row.
   const pricingData = [
+    { facilityId: auditorium.id, category: "OTHER", price: 400, description: "Standard rate" },
+    { facilityId: confHall.id, category: "OTHER", price: 100, description: "Standard rate" },
+    { facilityId: fellowship1.id, category: "OTHER", price: 120, description: "Standard rate" },
+
     // Main Auditorium - Premium pricing for events
     { facilityId: auditorium.id, category: "CHURCH_SERVICE", price: 500, freeDays: [0], description: "Free on Sundays for church services" },
     { facilityId: auditorium.id, category: "WEDDING", price: 800, description: "Premium wedding package" },
@@ -224,46 +252,52 @@ async function main() {
     { facilityId: auditorium.id, category: "CHURCH_SERVICE", dayOfWeek: 0, startTime: "08:00", endTime: "11:00", label: "First Service", isFlexible: false, isFree: true, pricePerHourOverride: null },
     { facilityId: auditorium.id, category: "CHURCH_SERVICE", dayOfWeek: 0, startTime: "11:30", endTime: "14:30", label: "Second Service", isFlexible: false, isFree: true, pricePerHourOverride: null },
     // Weekday daytime - standard rate
-    { facilityId: auditorium.id, category: null, dayOfWeek: 1, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 1, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
     // Weekday evening - premium rate
-    { facilityId: auditorium.id, category: null, dayOfWeek: 1, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 2, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 2, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 3, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 3, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 4, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 4, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 5, startTime: "08:00", endTime: "17:00", label: "Friday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 5, startTime: "17:00", endTime: "22:00", label: "Friday Evening (Premium)", isFlexible: true, isFree: false, pricePerHourOverride: 700 },
-    { facilityId: auditorium.id, category: null, dayOfWeek: 6, startTime: "10:00", endTime: "22:00", label: "Saturday (Premium Weekend)", isFlexible: true, isFree: false, pricePerHourOverride: 800 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 1, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 2, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 2, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 3, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 3, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 4, startTime: "08:00", endTime: "17:00", label: "Weekday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 4, startTime: "17:00", endTime: "22:00", label: "Evening Premium", isFlexible: true, isFree: false, pricePerHourOverride: 600 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 5, startTime: "08:00", endTime: "17:00", label: "Friday Daytime", isFlexible: true, isFree: false, pricePerHourOverride: 400 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 5, startTime: "17:00", endTime: "22:00", label: "Friday Evening (Premium)", isFlexible: true, isFree: false, pricePerHourOverride: 700 },
+    { facilityId: auditorium.id, category: "OTHER", dayOfWeek: 6, startTime: "10:00", endTime: "22:00", label: "Saturday (Premium Weekend)", isFlexible: true, isFree: false, pricePerHourOverride: 800 },
 
     // Conference Hall - Business hours, weekday midday special rate
-    { facilityId: confHall.id, category: null, dayOfWeek: 1, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
-    { facilityId: confHall.id, category: null, dayOfWeek: 2, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
-    { facilityId: confHall.id, category: null, dayOfWeek: 3, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
-    { facilityId: confHall.id, category: null, dayOfWeek: 4, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
-    { facilityId: confHall.id, category: null, dayOfWeek: 5, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
+    { facilityId: confHall.id, category: "OTHER", dayOfWeek: 1, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
+    { facilityId: confHall.id, category: "OTHER", dayOfWeek: 2, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
+    { facilityId: confHall.id, category: "OTHER", dayOfWeek: 3, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
+    { facilityId: confHall.id, category: "OTHER", dayOfWeek: 4, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
+    { facilityId: confHall.id, category: "OTHER", dayOfWeek: 5, startTime: "08:00", endTime: "18:00", label: "Business Hours", isFlexible: true, isFree: false, pricePerHourOverride: 100 },
 
     // Fellowship Hall - FREE Sunday services, flexible other days with tiered pricing
     { facilityId: fellowship1.id, category: "CHURCH_SERVICE", dayOfWeek: 0, startTime: "14:00", endTime: "17:00", label: "Sunday Fellowship", isFlexible: false, isFree: true, pricePerHourOverride: null },
     { facilityId: fellowship1.id, category: "CHURCH_SERVICE", dayOfWeek: 0, startTime: "18:00", endTime: "21:00", label: "Evening Service", isFlexible: false, isFree: true, pricePerHourOverride: null },
     // Weekday off-peak - reduced rate for community use
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 1, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 1, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 2, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 2, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 3, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 3, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 4, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 4, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 5, startTime: "09:00", endTime: "16:00", label: "Friday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 5, startTime: "16:00", endTime: "22:00", label: "Friday Evening (Premium)", isFlexible: true, isFree: false, pricePerHourOverride: 220 },
-    { facilityId: fellowship1.id, category: null, dayOfWeek: 6, startTime: "09:00", endTime: "22:00", label: "Saturday (Weekend)", isFlexible: true, isFree: false, pricePerHourOverride: 250 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 1, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 1, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 2, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 2, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 3, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 3, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 4, startTime: "09:00", endTime: "16:00", label: "Weekday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 4, startTime: "16:00", endTime: "22:00", label: "Weekday Evening", isFlexible: true, isFree: false, pricePerHourOverride: 180 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 5, startTime: "09:00", endTime: "16:00", label: "Friday Off-Peak", isFlexible: true, isFree: false, pricePerHourOverride: 120 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 5, startTime: "16:00", endTime: "22:00", label: "Friday Evening (Premium)", isFlexible: true, isFree: false, pricePerHourOverride: 220 },
+    { facilityId: fellowship1.id, category: "OTHER", dayOfWeek: 6, startTime: "09:00", endTime: "22:00", label: "Saturday (Weekend)", isFlexible: true, isFree: false, pricePerHourOverride: 250 },
   ];
 
+  // Slots have no natural unique key, so only fill facilities that have none:
+  // re-running the seed must not duplicate them or undo edits.
+  const facilitiesWithSlots = await prisma.facilityTimeSlot.findMany({
+    distinct: ["facilityId"],
+    select: { facilityId: true },
+  });
+  const alreadySeeded = new Set(facilitiesWithSlots.map((slot) => slot.facilityId));
   await prisma.facilityTimeSlot.createMany({
-    data: timeSlotsData,
-    skipDuplicates: true,
+    data: timeSlotsData.filter((slot) => !alreadySeeded.has(slot.facilityId)),
   });
 
   console.log("✅ Facility time slots seeded");
@@ -344,5 +378,8 @@ async function main() {
 }
 
 main()
-  .catch(console.error)
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
   .finally(() => prisma.$disconnect());
