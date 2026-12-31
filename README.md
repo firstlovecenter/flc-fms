@@ -41,13 +41,9 @@ Auth now uses a unified `/login` page for both staff and patrons.
 
 ---
 
-## Seeded Credentials
+## Seeded Accounts
 
-| Role             | Email                     | Password                             |
-|------------------|---------------------------|--------------------------------------|
-| Super Admin      | admin@example.com         | `SEED_SUPER_ADMIN_PASSWORD` you set  |
-| Facility Manager | fm@firstlovecenter.com    | `SEED_FM_PASSWORD` you set           |
-| Vicar            | vicar@firstlovecenter.com | `SEED_VICAR_PASSWORD` you set        |
+`npm run db:seed` creates Super Admin, Facility Manager and Vicar (shown as Coordinator) accounts (see `prisma/seed.ts`). Before running it, set `SEED_SUPER_ADMIN_PASSWORD`, `SEED_FM_PASSWORD` and `SEED_VICAR_PASSWORD` to strong, unique values (see `.env.example`). Do not commit real credentials.
 
 ---
 
