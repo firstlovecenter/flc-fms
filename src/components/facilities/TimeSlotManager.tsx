@@ -191,7 +191,7 @@ function SlotForm({ facilityId, defaultDay, initial, editingSlotId, onDone, onSa
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[var(--slate)] mb-1">Price Override (GH₵/hr)</label>
+          <label className="block text-xs font-medium text-[var(--slate)] mb-1">Donation Override (GH₵/hr)</label>
           <Input
             type="number" min={0} step={0.01} className="text-sm"
             placeholder="Leave blank to use venue rate"
@@ -218,7 +218,7 @@ function SlotForm({ facilityId, defaultDay, initial, editingSlotId, onDone, onSa
             checked={form.isFree}
             onChange={(e) => { set("isFree", e.target.checked); if (e.target.checked) set("pricePerHourOverride", ""); }}
           />
-          <span className="text-[var(--slate)]">Free slot</span>
+          <span className="text-[var(--slate)]">No donation for this slot</span>
         </label>
       </div>
 
@@ -290,7 +290,7 @@ function SlotCard({
               <span className="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-full">Flexible</span>
             )}
             {slot.isFree ? (
-              <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full">Free</span>
+              <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full">No donation</span>
             ) : slot.pricePerHourOverride != null ? (
               <span className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded-full">
                 {formatCurrency(Number(slot.pricePerHourOverride))}/hr

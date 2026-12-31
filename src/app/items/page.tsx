@@ -66,7 +66,7 @@ export default async function ItemsPage() {
           <div className="py-16 text-center">
             <Package size={36} className="mx-auto mb-3 text-[var(--brand)]" />
             <p className="font-semibold text-[var(--foreground)] mb-1">No items yet</p>
-            <p className="text-sm text-[var(--muted-foreground)] mb-4">Add chairs, tents, audio equipment — anything guests can rent.</p>
+            <p className="text-sm text-[var(--muted-foreground)] mb-4">Add chairs, tents, audio equipment — anything guests can borrow.</p>
             <Link href="/items/new" className={buttonVariants({ variant: "default" })}>Add first item</Link>
           </div>
         ) : (
@@ -74,7 +74,7 @@ export default async function ItemsPage() {
             <table className="w-full text-sm">
               <thead className="border-b bg-neutral-50">
                 <tr>
-                  {["Item", "Unit", "Price / unit", "Stock", "Tags", "Status", "Actions"].map(h => (
+                  {["Item", "Unit", "Donation / unit", "Stock", "Tags", "Status", "Actions"].map(h => (
                     <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
                   ))}
                 </tr>
@@ -153,7 +153,7 @@ export default async function ItemsPage() {
             <table className="w-full text-sm">
               <thead className="border-b bg-neutral-50">
                 <tr>
-                  {["Package", "Tagline", "Contents", "Price", "Status", "Actions"].map(h => (
+                  {["Package", "Tagline", "Contents", "Donation", "Status", "Actions"].map(h => (
                     <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
                   ))}
                 </tr>

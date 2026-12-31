@@ -68,7 +68,7 @@ export default function CeremonyCatalog({
               <Availability summary={availability[venue.facility.id]} />
             </div>
             <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm">
-              <span className="font-bold text-stone-900">{formatCurrency(venue.price)}</span>
+              <span className="font-bold text-stone-900">{formatCurrency(venue.price)} <span className="font-normal text-stone-500">donation</span></span>
               <span className="flex items-center gap-1 text-stone-500">
                 <Users className="h-4 w-4" aria-hidden />
                 Up to {venue.facility.capacity.toLocaleString()}
@@ -85,9 +85,9 @@ export default function CeremonyCatalog({
         ))}
       </div>
       <aside className="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-bold text-stone-900">You will need a payment code</h2>
+        <h2 className="text-lg font-bold text-stone-900">You will need a donation code</h2>
         <p className="mt-2 text-sm text-stone-600">
-          Ceremonies are held on ceremony Saturdays. Pay our office first, and they will give you the code
+          Ceremonies are held on ceremony Saturdays. Make your donation to our office first, and they will give you the code
           that completes your booking.
         </p>
         <ContactOfficeLink

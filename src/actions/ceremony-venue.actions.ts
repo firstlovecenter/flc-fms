@@ -9,7 +9,7 @@ import type { CeremonyType } from "@prisma/client";
 
 const UpsertSchema = z.object({
   images: z.array(z.string().url()).default([]),
-  price: z.coerce.number().min(0, "Price must be a non-negative number"),
+  price: z.coerce.number().min(0, "Donation must be a non-negative number"),
   description: z.string().optional(),
   isActive: z.boolean().default(true),
   sortOrder: z.coerce.number().int().default(0),

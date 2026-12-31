@@ -1,6 +1,7 @@
 "use client";
 
 import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { needsAc } from "@/lib/air-conditioning";
 import { CORPORATE_CATEGORY, CorporateDetailsSchema, corporateBookingError } from "@/lib/corporate";
 import CorporateDetailsFields, { EMPTY_CORPORATE_FORM } from "@/components/bookings/CorporateDetailsFields";
 import { useState, useEffect, useRef } from "react";
@@ -414,7 +415,7 @@ export default function GuestBookingForm({
     try {
       const res = await validateCeremonyCode(codeInput.trim());
       if (!res.valid || !res.codeId) {
-        setCodeError(res.error ?? "This payment code is not valid. Check the code and try again.");
+        setCodeError(res.error ?? "This donation code is not valid. Check the code and try again.");
         return;
       }
       const expected = bookingType === "wedding" ? "WEDDING" : "NAMING";
@@ -429,12 +430,12 @@ export default function GuestBookingForm({
         // no longer be submitted.
         setFacilityId(res.facilityId);
         setSetupError(
-          "This payment code was issued for a different venue. We've switched your booking to that venue — please choose your date and time again.",
+          "This donation code was issued for a different venue. We've switched your booking to that venue — please choose your date and time again.",
         );
         setStep(1);
       }
     } catch {
-      setCodeError("We couldn't verify this payment code. Check your connection and try again.");
+      setCodeError("We couldn't verify this donation code. Check your connection and try again.");
     } finally {
       setCodeChecking(false);
     }
@@ -693,7 +694,7 @@ export default function GuestBookingForm({
       return;
     }
     if (isCeremonyBooking && mode !== "staff" && !resolvedCeremonyCodeId) {
-      setError("Please enter a valid payment code to continue.");
+      setError("Please enter a valid donation code to continue.");
       return;
     }
     if (isCeremonyBooking && !bishopComplete) {
@@ -702,7 +703,7 @@ export default function GuestBookingForm({
       );
       return;
     }
-    if (useAirConditioner === null) {
+    if (useAirConditioner === null && !isCorporateBooking) {
       setError("Please indicate whether you will require air conditioning (AC) during your booking.");
       return;
     }
@@ -746,7 +747,7 @@ export default function GuestBookingForm({
       description: description || undefined,
       startTime,
       endTime,
-      useAirConditioner: useAirConditioner === true,
+      useAirConditioner: needsAc(category, useAirConditioner === true),
       acceptedTerms: agreedToTerms ? requiredTerms : [],
       contactEmail: bookingEmail,
       ...(builtCeremonyDetails ? { ceremonyDetails: builtCeremonyDetails } : {}),
@@ -862,7 +863,7 @@ export default function GuestBookingForm({
           <div className="px-5 pt-4">
             <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
               {mode === "staff" ? (
-                "No venue has a corporate price yet. Set one under Facilities, Corporate prices."
+                "No venue has a corporate donation set yet. Set one under Facilities, Corporate donations."
               ) : (
                 <>
                   Corporate bookings are arranged by our office at the moment.{" "}
@@ -884,8 +885,8 @@ export default function GuestBookingForm({
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand)]/25 px-4 py-3">
               <Info size={16} className="text-[var(--brand)] shrink-0" aria-hidden />
               <p className="text-sm text-[var(--slate)] min-w-0 flex-1">
-                {ceremonyLabel(ceremonyType ?? "naming")} bookings are held on ceremony Saturdays and require a <strong>payment code</strong>
-                {estimatedCost != null ? <> — this venue is <strong>{formatCurrency(estimatedCost)}</strong></> : null}. Contact our office to arrange payment and receive your code.
+                {ceremonyLabel(ceremonyType ?? "naming")} bookings are held on ceremony Saturdays and require a <strong>donation code</strong>
+                {estimatedCost != null ? <> — the donation for this venue is <strong>{formatCurrency(estimatedCost)}</strong></> : null}. Contact our office to make your donation and receive your code.
               </p>
               <ContactOfficeLink
                 officePhone={officePhone}
@@ -1086,7 +1087,7 @@ export default function GuestBookingForm({
                                 <span
                                   className={`text-xs font-bold px-2 py-0.5 rounded-full ${isSelected ? "bg-white/15 text-[#fff]/90" : "bg-green-500/12 text-green-600 "}`}
                                 >
-                                  FREE
+                                  No donation
                                 </span>
                               ) : (
                                 <span
@@ -1162,7 +1163,7 @@ export default function GuestBookingForm({
                     </p>
                     {estimatedCost !== null && (
                       <p className={`text-sm font-bold mt-1.5 ${estimatedCost === 0 ? "text-green-600" : "text-[var(--foreground)] "}`}>
-                        {estimatedCost === 0 ? "FREE" : formatCurrency(estimatedCost)}
+                        {estimatedCost === 0 ? "No donation" : formatCurrency(estimatedCost)}
                       </p>
                     )}
                   </div>
@@ -1229,9 +1230,9 @@ export default function GuestBookingForm({
           </div>
           {estimatedCost !== null && (
             <div className="text-right shrink-0">
-              <p className="text-xs mb-0.5 text-[#fff]/50">Estimated</p>
+              <p className="text-xs mb-0.5 text-[#fff]/50">Donation</p>
               <p className={`text-xl font-bold ${estimatedCost === 0 ? "text-emerald-400" : "text-[#fff]"}`}>
-                {estimatedCost === 0 ? "FREE" : formatCurrency(estimatedCost)}
+                {estimatedCost === 0 ? "No donation" : formatCurrency(estimatedCost)}
               </p>
             </div>
           )}
@@ -1293,25 +1294,25 @@ export default function GuestBookingForm({
       {/* Pricing override — Facility Managers & Super Admins only */}
       {isPricingManager && (
         <Card className="p-5 gap-4">
-          <p className="text-sm font-semibold text-[var(--foreground)] ">Pricing (Manager Override)</p>
+          <p className="text-sm font-semibold text-[var(--foreground)] ">Donation (Manager Override)</p>
           <label className="flex items-center gap-2 text-sm text-[var(--slate)] ">
             <input
               type="checkbox"
               checked={waiveBilling}
               onChange={(e) => setWaiveBilling(e.target.checked)}
             />
-            Waive billing (mark as free)
+            Waive the donation
           </label>
           {!waiveBilling && (
             <div>
-              <label className="block text-sm font-medium text-[var(--slate)] mb-1">Custom Amount (optional)</label>
+              <label className="block text-sm font-medium text-[var(--slate)] mb-1">Custom Donation (optional)</label>
               <Input
                 type="number"
                 min="0"
                 step="0.01"
                 value={overrideAmount}
                 onChange={(e) => setOverrideAmount(e.target.value)}
-                placeholder={estimatedCost != null ? `Default: ${formatCurrency(estimatedCost)}` : "Leave blank to use default pricing"}
+                placeholder={estimatedCost != null ? `Default: ${formatCurrency(estimatedCost)}` : "Leave blank to use the default donation"}
               />
             </div>
           )}
@@ -1395,7 +1396,16 @@ export default function GuestBookingForm({
         />
       </div>
 
-      {selectedFacility && (
+      {isCorporateBooking && (
+        <Card className="p-4 gap-1">
+          <p className="text-sm font-medium text-[var(--slate)]">Air conditioning is included</p>
+          <p className="text-sm text-[var(--muted-foreground)]">
+            It is covered by the corporate donation. Any AC charges in the booking terms do not apply to this booking.
+          </p>
+        </Card>
+      )}
+
+      {selectedFacility && !isCorporateBooking && (
         <Card className="p-4 gap-3">
           <p className="block text-sm font-medium text-[var(--slate)] ">
             Will you require the use of air conditioning (AC) during your booking? *
@@ -1442,10 +1452,10 @@ export default function GuestBookingForm({
       {isCeremonyBooking && !initialCeremonyCodeId && (
         <Card className="p-5 gap-3">
           <p className="text-sm font-semibold text-[var(--foreground)] ">
-            Payment Code{mode !== "staff" ? " *" : " (optional)"}
+            Donation Code{mode !== "staff" ? " *" : " (optional)"}
           </p>
           <p className="text-sm text-[var(--slate)] ">
-            {ceremonyLabel(ceremonyType ?? "naming")} bookings require a payment code issued after your payment is confirmed.
+            {ceremonyLabel(ceremonyType ?? "naming")} bookings require a donation code, issued once your donation is received.
           </p>
           {validatedCodeId ? (
             <p className="flex items-center gap-1 text-sm font-semibold text-green-600">

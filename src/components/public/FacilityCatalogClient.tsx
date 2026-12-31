@@ -196,7 +196,7 @@ export default function FacilityCatalogClient({ facilities }: { facilities: Venu
               </p>
               <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm">
                 <span className="font-bold text-stone-900">
-                  {venue.priceFrom === null ? "Price on request" : `From ${formatCurrency(venue.priceFrom)}`}
+                  {venue.priceFrom === null ? "Donation on request" : `Donation from ${formatCurrency(venue.priceFrom)}`}
                 </span>
                 <span className="flex items-center gap-1 text-stone-500">
                   <Users className="h-4 w-4" aria-hidden />

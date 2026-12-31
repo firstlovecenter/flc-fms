@@ -275,7 +275,7 @@ function DefineAndApplyTab({
             <Input type="number" min={1} className="text-sm" value={form.maxBookings} onChange={(e) => set("maxBookings", e.target.value)} />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[var(--slate)] mb-1">Price Override (/hr)</label>
+            <label className="block text-xs font-medium text-[var(--slate)] mb-1">Donation Override (/hr)</label>
             <Input
               type="number" min={0} step={0.01} className="text-sm"
               placeholder="Leave blank to use venue rate"
@@ -300,7 +300,7 @@ function DefineAndApplyTab({
               checked={form.isFree}
               onChange={(e) => { set("isFree", e.target.checked); if (e.target.checked) set("pricePerHourOverride", ""); }}
             />
-            <span className="text-[var(--slate)]">Free slot</span>
+            <span className="text-[var(--slate)]">No donation for this slot</span>
           </label>
         </div>
       </Card>

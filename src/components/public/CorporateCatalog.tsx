@@ -54,15 +54,15 @@ export default function CorporateCatalog({
               <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm">
                 <span className="font-bold text-stone-900">
                   {venue.price === null ? (
-                    "Price on request"
+                    "Donation on request"
                   ) : (
                     <>
                       {formatCurrency(venue.price)}
-                      <span className="block text-xs font-normal text-stone-500">for one time slot</span>
+                      <span className="block text-xs font-normal text-stone-500">donation for one time slot</span>
                     </>
                   )}
                 </span>
-                <span className="flex items-center gap-1 text-stone-500">
+                <span className="flex shrink-0 items-center gap-1 text-stone-500">
                   <Users className="h-4 w-4" aria-hidden />
                   Up to {venue.capacity.toLocaleString()}
                 </span>
@@ -90,7 +90,7 @@ export default function CorporateCatalog({
       <aside className="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
         <h2 className="text-lg font-bold text-stone-900">Planning something larger?</h2>
         <p className="mt-2 text-sm text-stone-600">
-          For several venues, more than one day, or a venue without a listed price, talk to our office and we will
+          For several venues, more than one day, or a venue without a listed donation, talk to our office and we will
           work it out with you.
         </p>
         <ContactOfficeLink

@@ -80,7 +80,7 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
           <p className="text-xs text-[var(--muted-foreground)] mt-1">What counts as one unit? Shown as &quot;GH₵X / {"{unit}"}&quot;</p>
         </div>
         <div>
-          <Label htmlFor="item-price">Price per Unit (GH₵) *</Label>
+          <Label htmlFor="item-price">Donation per Unit (GH₵) *</Label>
           <Input id="item-price" name="pricePerUnit" type="number" step="0.01" min="0" required defaultValue={defaultValues?.pricePerUnit ?? "0"} />
         </div>
         <div>

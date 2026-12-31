@@ -1,4 +1,5 @@
 import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { AC_AMOUNT_NOTE, AC_FACT, acArrangement } from "@/lib/air-conditioning";
 import { corporateFacts, readCorporateDetails } from "@/lib/corporate";
 import { notFound, redirect } from "next/navigation";
 import { Briefcase, Clock, FileText, LogIn, Package, Wallet } from "lucide-react";
@@ -68,7 +69,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
                 { label: "Duration", value: `${durationHours(booking.startTime, booking.endTime)} hours` },
                 booking.facility ? { label: "Facility", value: booking.facility.name } : null,
                 booking.facility ? { label: "Capacity", value: booking.facility.capacity.toLocaleString() } : null,
-                { label: "AC requested", value: booking.acRequested ? "Yes — cash donation at the Front Office" : "No" },
+                { label: "Air conditioning", value: AC_FACT[acArrangement(booking)] },
               ]}
             />
           </Card>
@@ -136,10 +137,10 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
         {/* ── Side ───────────────────────────────────────────── */}
         <aside className="space-y-5">
           <StatCard
-            label="Booking amount"
+            label="Donation"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}
-            sub={booking.isBillingWaived ? "Billing waived" : booking.acRequested ? "Plus AC — cash donation at the Front Office" : "No AC requested"}
+            sub={booking.isBillingWaived ? "Donation waived" : AC_AMOUNT_NOTE[acArrangement(booking)]}
           />
 
           <Card className="gap-0 p-5">

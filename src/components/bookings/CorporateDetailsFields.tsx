@@ -57,7 +57,7 @@ export default function CorporateDetailsFields({
             value={value.taxId}
             onChange={set("taxId")}
             maxLength={30}
-            placeholder="If you need it on your invoice"
+            placeholder="If you need it on your receipt"
           />
         </div>
         {askContactName && (

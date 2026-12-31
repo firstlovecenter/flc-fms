@@ -219,7 +219,7 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
         {selected && (
           <>
             <div className="rounded-xl bg-muted/60 p-4">
-              <p className="text-xs text-[var(--muted-foreground)]">Amount</p>
+              <p className="text-xs text-[var(--muted-foreground)]">Donation</p>
               <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--foreground)]">{formatCurrency(selected.totalAmount)}</p>
               <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
                 {selected.acRequested ? "AC requested — cash donation at the Front Office." : "No AC requested."}

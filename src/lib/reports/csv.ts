@@ -20,7 +20,7 @@ export function financialToCSV(data: {
   expenseByCategory: { category: string; total: number; count: number }[];
 }): string {
   const monthly = toCSV(
-    ["Month", "Income (GH₵)", "Expenses (GH₵)", "Booking Revenue (GH₵)", "Net (GH₵)"],
+    ["Month", "Income (GH₵)", "Expenses (GH₵)", "Facility Donations (GH₵)", "Net (GH₵)"],
     data.monthly.map((m) => [
       m.label,
       m.income.toFixed(2),
@@ -52,17 +52,17 @@ export function bookingsToCSV(data: {
   avgValue: number;
 }): string {
   const status = toCSV(
-    ["Status", "Count", "Revenue (GH₵)"],
+    ["Status", "Count", "Donations (GH₵)"],
     data.statusBreakdown.map((s) => [s.status, s.count, s.revenue.toFixed(2)])
   );
 
   const facility = toCSV(
-    ["Facility", "Bookings", "Revenue (GH₵)"],
+    ["Facility", "Bookings", "Donations (GH₵)"],
     data.facilityBreakdown.map((f) => [f.facilityName, f.count, f.revenue.toFixed(2)])
   );
 
   const category = toCSV(
-    ["Category", "Count", "Revenue (GH₵)"],
+    ["Category", "Count", "Donations (GH₵)"],
     data.categoryBreakdown.map((c) => [c.category, c.count, c.revenue.toFixed(2)])
   );
 
@@ -83,7 +83,7 @@ export function facilitiesToCSV(data: {
   maintenanceCount: number;
 }[]): string {
   return toCSV(
-    ["Facility", "Capacity", "Active", "Under Maintenance", "Bookings", "Revenue (GH₵)", "Utilization %", "Maintenance Requests"],
+    ["Facility", "Capacity", "Active", "Under Maintenance", "Bookings", "Donations (GH₵)", "Utilization %", "Maintenance Requests"],
     data.map((f) => [
       f.name,
       f.capacity,
@@ -159,7 +159,7 @@ export function ceremonyToCSV(data: {
       ["Used (Booked)", data.used],
       ["Expired", data.expired],
       ["Conversion Rate %", data.conversionRate],
-      ["Total Revenue Collected", data.totalRevenue],
+      ["Total Donations Received", data.totalRevenue],
     ]
   );
 
@@ -169,7 +169,7 @@ export function ceremonyToCSV(data: {
   );
 
   const venue = toCSV(
-    ["Venue", "Codes", "Amount Paid"],
+    ["Venue", "Codes", "Donation"],
     data.revenueByVenue.map((v) => [v.facilityName, v.count, v.totalPaid])
   );
 

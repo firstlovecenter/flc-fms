@@ -46,7 +46,7 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
           { label: "Active",           value: data.activated,      cls: "text-blue-700" },
           { label: "Used / Booked",    value: data.used,           cls: "text-emerald-700" },
           { label: "Conversion Rate",  value: `${data.conversionRate}%`, cls: "text-[var(--foreground)]" },
-          { label: "Revenue Collected", value: formatCurrency(data.totalRevenue), cls: "text-emerald-700" },
+          { label: "Donations Received", value: formatCurrency(data.totalRevenue), cls: "text-emerald-700" },
         ].map(({ label, value, cls }) => (
           <Card key={label} className="p-4 border border-[var(--border)]">
             <p className="text-xs font-medium text-[var(--muted-foreground)]">{label}</p>
@@ -121,9 +121,9 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
         </div>
       </Card>
 
-      {/* Revenue by venue */}
+      {/* Donations by venue */}
       <Card className="p-6">
-        <h3 className="font-semibold text-[var(--foreground)] mb-4">Revenue by Venue</h3>
+        <h3 className="font-semibold text-[var(--foreground)] mb-4">Donations by Venue</h3>
         {data.revenueByVenue.length === 0 ? (
           <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No data.</p>
         ) : (
@@ -133,7 +133,7 @@ export default function CeremonyTab({ data, downloadUrl }: Props) {
                 <tr className="border-b border-[var(--border)]">
                   <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Venue</th>
                   <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Codes</th>
-                  <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Amount Paid</th>
+                  <th className="whitespace-nowrap px-5 py-3 text-xs font-medium text-neutral-500 text-right">Donation</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

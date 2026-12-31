@@ -112,14 +112,14 @@ export default async function PublicHomePage() {
             </ul>
             {corporateFrom !== null && (
               <p className="mt-6 text-sm text-stone-500">
-                From <strong className="text-lg text-stone-900">{formatCurrency(corporateFrom)}</strong> for one time slot
+                Donations from <strong className="text-lg text-stone-900">{formatCurrency(corporateFrom)}</strong> for one time slot, air conditioning included
               </p>
             )}
             <Link
               href="/catalog?vtype=corporate"
               className="mt-6 inline-flex items-center gap-2 font-semibold text-red-700 underline"
             >
-              See corporate venues and prices
+              See corporate venues and donations
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
@@ -154,7 +154,7 @@ export default async function PublicHomePage() {
             cta="See ceremony venues"
           />
           <CategoryCard
-            title="Items to hire"
+            title="Items to borrow"
             description="Chairs, tables, canopies and sound equipment."
             icon={Package}
             href={items.length > 0 ? "/catalog?tab=items" : undefined}
@@ -163,7 +163,7 @@ export default async function PublicHomePage() {
           />
           <CategoryCard
             title="Packages"
-            description="Everything for one kind of gathering, at one price."
+            description="Everything for one kind of gathering, for one donation."
             icon={Layers}
             href={bundles.length > 0 ? "/catalog?tab=packages" : undefined}
             image={firstImage(bundles)}

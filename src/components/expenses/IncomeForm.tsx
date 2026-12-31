@@ -83,7 +83,7 @@ export default function IncomeForm({ accounts }: { accounts: AccountOption[] }) 
 
       <div>
         <Label htmlFor="income-title">Title *</Label>
-        <Input id="income-title" {...register("title")} placeholder="e.g. Hall hire, 5 Jan 2027" />
+        <Input id="income-title" {...register("title")} placeholder="e.g. Hall donation, 5 Jan 2027" />
         {errors.title && <p className="text-red-700 text-xs mt-1">{errors.title.message}</p>}
       </div>
 
@@ -117,7 +117,7 @@ export default function IncomeForm({ accounts }: { accounts: AccountOption[] }) 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <Label htmlFor="income-source">Source</Label>
-          <Input id="income-source" {...register("source")} placeholder="e.g. Hall hire, Wire Transfer" />
+          <Input id="income-source" {...register("source")} placeholder="e.g. Hall donation, Wire Transfer" />
         </div>
         <div>
           <Label htmlFor="income-received-at">Date Received *</Label>

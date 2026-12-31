@@ -14,7 +14,7 @@ export default async function NewBundlePage() {
       <PageHeader
         back={{ href: "/items", label: "Items & packages" }}
         title="Create package"
-        description="Combine multiple items into a single curated package with a flat rate price."
+        description="Combine multiple items into a single curated package with one set donation."
       />
       <Card className="p-6">
         <AddBundleForm availableItems={items} />

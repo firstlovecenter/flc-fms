@@ -185,7 +185,7 @@ function CodeForm({
           </NativeSelect>
         </div>
         <div>
-          <Label className="text-xs">Amount Paid (GH₵) *</Label>
+          <Label className="text-xs">Donation Received (GH₵) *</Label>
           <Input
             type="number"
             min="0"
@@ -704,7 +704,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Contact</th>
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Type</th>
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden md:table-cell">Venue</th>
-                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Amount</th>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Donation</th>
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">Status</th>
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden lg:table-cell">Requested</th>
                 <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500 hidden lg:table-cell">Expires</th>
@@ -855,7 +855,7 @@ export default function CeremonyCodesClient({ initialCodes, total, initialDateOv
                               <span className="text-[var(--muted-foreground)] font-medium uppercase tracking-wide">Receipt</span>
                               <div className="mt-0.5">
                                 <a href={c.receiptUrl} target="_blank" rel="noopener noreferrer"
-                                  className="text-[var(--brand)] hover:underline">View payment receipt →</a>
+                                  className="text-[var(--brand)] hover:underline">View donation receipt →</a>
                               </div>
                             </div>
                           )}

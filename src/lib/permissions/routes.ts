@@ -48,7 +48,7 @@ export const STAFF_NAV_GROUPS: NavGroupDef[] = [
     label: "Spaces & Assets",
     items: [
       { href: "/facilities", label: "Facilities", accent: "facilities", permission: "facilities:view" },
-      { href: "/facilities/corporate-prices", label: "Corporate Prices", accent: "facilities", permission: "facilities:manage" },
+      { href: "/facilities/corporate-donations", label: "Corporate Donations", accent: "facilities", permission: "facilities:manage" },
       { href: "/items", label: "Items & Packages", accent: "inventory", permission: "items:view" },
       { href: "/storerooms", label: "Storerooms", accent: "inventory", permission: ["storerooms:manage", "checkin:perform"] },
       { href: "/inventory", label: "Inventory", accent: "inventory", permission: "inventory:view" },
@@ -106,7 +106,7 @@ export const ROUTE_PERMISSIONS: { pattern: string; permission: Permission | Perm
   { pattern: "/facilities/new", permission: "facilities:manage" },
   { pattern: "/facilities/bulk-slots", permission: "facilities:manage" },
   { pattern: "/facilities/categories", permission: "facilities:manage" },
-  { pattern: "/facilities/corporate-prices", permission: "facilities:manage" },
+  { pattern: "/facilities/corporate-donations", permission: "facilities:manage" },
   { pattern: "/facilities/", permission: "facilities:view" },
   { pattern: "/facilities", permission: "facilities:view", exact: true },
   { pattern: "/items/new", permission: "items:manage" },

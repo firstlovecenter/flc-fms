@@ -15,7 +15,7 @@ export default async function NewItemPage() {
       <PageHeader
         back={{ href: "/items", label: "Items & packages" }}
         title="Add bookable item"
-        description="Single items guests can rent for their events, such as chairs, tables, tents and audio equipment."
+        description="Single items guests can borrow for their events, such as chairs, tables, tents and audio equipment."
       />
       <Card className="p-6">
         <AddItemForm storerooms={storerooms} />

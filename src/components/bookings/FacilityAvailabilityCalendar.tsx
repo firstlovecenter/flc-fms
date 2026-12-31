@@ -202,7 +202,7 @@ export default function FacilityAvailabilityCalendar({
                             fontWeight: 600,
                             borderRadius: "var(--r-xs)",
                           }}>
-                            ✓ FREE
+                            ✓ No donation
                           </span>
                         ) : (
                           <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--brand)" }}>
@@ -304,7 +304,7 @@ export default function FacilityAvailabilityCalendar({
               }}>
                 {selectedSlot?.isFree ? (
                   <div style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--tone-success)" }}>
-                    ✓ This booking is FREE
+                    ✓ No donation is needed for this booking
                   </div>
                 ) : (
                   <div>

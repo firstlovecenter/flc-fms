@@ -153,7 +153,7 @@ const StaffCreateSchema = z.object({
   email: z.string().email("A valid email is required"),
   ceremonyType: z.enum(["WEDDING", "NAMING"]),
   facilityId: z.string().min(1, "Please select a venue"),
-  amountPaid: z.coerce.number().positive("Amount paid must be greater than zero"),
+  amountPaid: z.coerce.number().positive("Donation must be greater than zero"),
   notes: z.string().optional(),
   receiptUrl: z.string().url().optional(),
 });
@@ -230,7 +230,7 @@ const UpdateSchema = z.object({
   email: z.string().email("A valid email is required"),
   ceremonyType: z.enum(["WEDDING", "NAMING"]),
   facilityId: z.string().min(1, "Please select a venue"),
-  amountPaid: z.coerce.number().positive("Amount paid must be greater than zero"),
+  amountPaid: z.coerce.number().positive("Donation must be greater than zero"),
   notes: z.string().optional(),
 });
 

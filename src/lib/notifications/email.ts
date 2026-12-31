@@ -1,3 +1,4 @@
+import type { AcArrangement } from "@/lib/air-conditioning";
 import { sendMail } from "@/lib/notifications/mail-transport";
 import { prisma } from "@/lib/db/prisma";
 
@@ -180,6 +181,22 @@ export async function sendEmail({ to, subject, html }: SendEmailParams): Promise
 
 // ── Templated senders ─────────────────────────────────────────────────────────
 
+function acNoteHtml(ac: AcArrangement = "none"): string {
+  if (ac === "none") return "";
+  const [colours, text] =
+    ac === "included"
+      ? ["background:#f0fdf4;border:1px solid #bbf7d0;color:#166534", "Included in your booking. No extra donation is needed for it."]
+      : [
+          "background:#fff7ed;border:1px solid #fed7aa;color:#9a3412",
+          "You indicated that you will require AC during this booking. Please make a physical cash donation at Front Office.",
+        ];
+  return `
+        <div style="margin-top:14px;padding:12px;border-radius:12px;${colours};font-size:13px;line-height:1.6">
+          <strong>Air conditioning:</strong> ${text}
+        </div>
+      `;
+}
+
 export async function sendBookingConfirmationEmail(params: {
   to: string;
   name: string;
@@ -189,7 +206,7 @@ export async function sendBookingConfirmationEmail(params: {
   endTime: Date;
   totalAmount: number;
   accountClaimUrl?: string;
-  acRequested?: boolean;
+  ac?: AcArrangement;
 }) {
   const nextSteps = [
     "Your request will be reviewed by a facility manager.",
@@ -198,13 +215,7 @@ export async function sendBookingConfirmationEmail(params: {
   if (params.accountClaimUrl) {
     nextSteps.push(`<a href="${esc(params.accountClaimUrl)}" style="color:#c8a35a;font-weight:600">Create an account</a> using the same email to track your booking status and receive updates.`);
   }
-  const acNote = params.acRequested
-    ? `
-        <div style="margin-top:14px;padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6">
-          <strong>Air conditioning:</strong> You indicated that you will require AC during this booking. Please make a physical cash donation at Front Office.
-        </div>
-      `
-    : "";
+  const acNote = acNoteHtml(params.ac);
   await sendEmail({
     to: params.to,
     subject: `Booking Received: ${params.bookingTitle}`,
@@ -218,7 +229,7 @@ export async function sendBookingConfirmationEmail(params: {
         { label: "Facility", value: esc(params.facilityName) },
         { label: "Start", value: esc(dt(params.startTime)) },
         { label: "End", value: esc(dt(params.endTime)) },
-        { label: "Estimated amount", value: esc(money(params.totalAmount)) },
+        { label: "Donation", value: esc(money(params.totalAmount)) },
       ],
       detailsHtml: `
         ${acNote}
@@ -238,16 +249,10 @@ export async function sendBookingApprovedEmail(params: {
   facilityName: string;
   startTime: Date;
   totalAmount: number;
-  acRequested?: boolean;
+  ac?: AcArrangement;
 }) {
   const isWaived = params.totalAmount === 0;
-  const acNote = params.acRequested
-    ? `
-        <div style="margin-top:14px;padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6">
-          <strong>Air conditioning:</strong> You indicated that you will require AC during this booking. Please make a physical cash donation at Front Office.
-        </div>
-      `
-    : "";
+  const acNote = acNoteHtml(params.ac);
 
   await sendEmail({
     to: params.to,
@@ -261,11 +266,11 @@ export async function sendBookingApprovedEmail(params: {
         { label: "Booking title", value: esc(params.bookingTitle) },
         { label: "Facility", value: esc(params.facilityName) },
         { label: "Start time", value: esc(dt(params.startTime)) },
-        { label: "Amount due", value: esc(money(params.totalAmount)) },
+        { label: "Donation", value: esc(money(params.totalAmount)) },
       ],
       detailsHtml: [
         isWaived
-          ? `<p style="margin-top:14px;color:#166534;font-size:14px;font-weight:700">Billing has been waived for this booking.</p>`
+          ? `<p style="margin-top:14px;color:#166534;font-size:14px;font-weight:700">The donation has been waived for this booking.</p>`
           : "",
         acNote,
       ].filter(Boolean).join("") || undefined,
@@ -488,7 +493,7 @@ export async function sendCeremonyCodeEmail(params: {
       preheader: `Your ${params.ceremonyType} booking code is ready.`,
       badge: `${params.ceremonyType} Booking`,
       title: "Your booking code is ready",
-      intro: `Hi ${esc(params.name)}, your payment has been confirmed. Use the code below to complete your ${params.ceremonyType.toLowerCase()} booking on our website.`,
+      intro: `Hi ${esc(params.name)}, your donation has been received. Thank you. Use the code below to complete your ${params.ceremonyType.toLowerCase()} booking on our website.`,
       detailsHtml: `
         <div style="margin:22px 0;text-align:center">
           <div style="display:inline-block;padding:18px 32px;border-radius:14px;background:#171717;color:#ffffff">

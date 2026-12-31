@@ -16,6 +16,7 @@ import CancelBookingButton from "@/components/bookings/CancelBookingButton";
 import CompleteBookingButton from "@/components/bookings/CompleteBookingButton";
 import SendSMSButton from "@/components/bookings/SendSMSButton";
 import DeleteBookingButton from "@/components/bookings/DeleteBookingButton";
+import { AC_AMOUNT_NOTE, acArrangement } from "@/lib/air-conditioning";
 import { corporateFacts, isCorporateCategory, type CorporateDetails } from "@/lib/corporate";
 import { updateBookingByManager } from "@/actions/booking.actions";
 import { RecordSheet, SheetSection, DetailGrid } from "@/components/layout/RecordSheet";
@@ -433,10 +434,10 @@ export default function BookingsListClient({
             {!editing ? (
               <>
                 <div className="rounded-xl bg-muted/60 p-4">
-                  <p className="text-xs text-[var(--muted-foreground)]">Amount</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">Donation</p>
                   <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--foreground)]">{formatCurrency(selected.totalAmount)}</p>
                   <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
-                    {selected.acRequested ? "AC requested — cash donation at the Front Office." : "No AC requested."}
+                    {AC_AMOUNT_NOTE[acArrangement(selected)]}
                   </p>
                 </div>
 

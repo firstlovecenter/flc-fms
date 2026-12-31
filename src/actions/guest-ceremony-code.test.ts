@@ -56,11 +56,11 @@ describe("guest ceremony payment codes", () => {
 
   it("refuses a naming code for a wedding", async () => {
     tx.ceremonyBookingCode.findFirst.mockResolvedValue({ ceremonyType: "NAMING", facilityId: "hall", expiresAt: null });
-    expect(await book("WEDDING")).toEqual({ error: "This payment code is for a different ceremony type." });
+    expect(await book("WEDDING")).toEqual({ error: "This donation code is for a different ceremony type." });
   });
 
   it("gets past the type check when the code matches, and still checks the venue", async () => {
     tx.ceremonyBookingCode.findFirst.mockResolvedValue({ ceremonyType: "WEDDING", facilityId: "other", expiresAt: null });
-    expect(await book("WEDDING")).toEqual({ error: "This payment code was issued for a different venue." });
+    expect(await book("WEDDING")).toEqual({ error: "This donation code was issued for a different venue." });
   });
 });

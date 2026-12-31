@@ -37,7 +37,7 @@ export default async function FacilitiesPage() {
     <div className="space-y-5">
       <PageHeader
         title="Facilities"
-        description="Halls, rooms and spaces on campus that can be booked. Open one to set its pricing, time slots and access code."
+        description="Halls, rooms and spaces on campus that can be booked. Open one to set its donations, time slots and access code."
         meta={`${facilities.length} ${facilities.length === 1 ? "facility" : "facilities"} · ${active} active${inMaintenance ? ` · ${inMaintenance} under maintenance` : ""}`}
         actions={canManage ? (
           <>
@@ -46,8 +46,8 @@ export default async function FacilitiesPage() {
                 <Tags size={15} /> Categories
               </Link>
             )}
-            <Link href="/facilities/corporate-prices" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
-              <Briefcase size={15} /> Corporate prices
+            <Link href="/facilities/corporate-donations" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
+              <Briefcase size={15} /> Corporate donations
             </Link>
             <Link href="/facilities/bulk-slots" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
               <Layers size={15} /> Bulk slots
@@ -78,7 +78,7 @@ export default async function FacilitiesPage() {
               <tr>
                 <th data-mobile="title" className={TH}>Facility</th>
                 <th data-mobile="meta" className={cn(TH, "text-right")}>Capacity</th>
-                <th data-mobile="meta" className={cn(TH, "text-right sm:max-lg:hidden")}>Pricing</th>
+                <th data-mobile="meta" className={cn(TH, "text-right sm:max-lg:hidden")}>Donation</th>
                 <th data-mobile="meta" className={cn(TH, "text-right sm:max-lg:hidden")}>Time slots</th>
                 <th data-mobile="meta" className={cn(TH, "text-right")}>Open bookings</th>
                 <th data-mobile="badge" className={TH}>Status</th>

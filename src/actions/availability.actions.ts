@@ -178,7 +178,7 @@ export async function getFacilityAvailability(
     if (!categoryPricing2) {
       return {
         success: false,
-        error: "No category pricing configured for this facility.",
+        error: "No category donation set for this facility.",
         slots: [],
       };
     }
@@ -565,7 +565,7 @@ export async function getFacilityPricing(
     if (!pricing) {
       return {
         success: false,
-        error: "No pricing configured for this category",
+        error: "No donation set for this category",
       };
     }
 
@@ -982,7 +982,7 @@ export async function estimateFacilityBookingAmount(
     if (!pricing) {
       return {
         success: false,
-        error: "No pricing configured for this booking category",
+        error: "No donation set for this booking category",
       };
     }
 

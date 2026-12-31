@@ -43,7 +43,7 @@ function parsePrice(text: string): number | null | undefined {
 function problemWith(draft: Draft): string | null {
   const price = parsePrice(draft.price);
   if (price === undefined) return "Enter an amount above 0, like 1500 or 1500.50.";
-  if (draft.offered && price === null) return "Set a price first.";
+  if (draft.offered && price === null) return "Set a donation first.";
   return null;
 }
 
@@ -84,20 +84,20 @@ export default function CorporatePriceList({ venues }: { venues: Venue[] }) {
           }),
         );
         if ("error" in result) {
-          setMessage({ type: "error", text: result.error ?? "The prices were not saved. Try again." });
+          setMessage({ type: "error", text: result.error ?? "The donations were not saved. Try again." });
           return;
         }
         setMessage({ type: "success", text: `Saved ${result.saved} ${result.saved === 1 ? "venue" : "venues"}.` });
         router.refresh();
         setDrafts({});
       } catch {
-        setMessage({ type: "error", text: "The prices were not saved. Check your connection and try again." });
+        setMessage({ type: "error", text: "The donations were not saved. Check your connection and try again." });
       }
     });
   }
 
   if (venues.length === 0) {
-    return <EmptyState title="No active venues" description="Add a facility first, then set its corporate price here." />;
+    return <EmptyState title="No active venues" description="Add a facility first, then set its corporate donation here." />;
   }
 
   return (
@@ -108,7 +108,7 @@ export default function CorporatePriceList({ venues }: { venues: Venue[] }) {
             <thead className="border-b bg-neutral-50">
               <tr>
                 <th data-mobile="title" className={TH}>Venue</th>
-                <th className={TH}>Price for one time slot (GHS)</th>
+                <th className={TH}>Donation for one time slot (GHS)</th>
                 <th className={TH}>Offered to companies</th>
                 <th className={TH}>Time slots</th>
               </tr>
@@ -129,7 +129,7 @@ export default function CorporatePriceList({ venues }: { venues: Venue[] }) {
                     <td className={TD}>
                       <Input
                         id={priceId}
-                        aria-label={`Corporate price for ${venue.name}`}
+                        aria-label={`Corporate donation for ${venue.name}`}
                         aria-invalid={problem ? true : undefined}
                         aria-describedby={problem ? `${priceId}-problem` : undefined}
                         inputMode="decimal"
@@ -173,13 +173,13 @@ export default function CorporatePriceList({ venues }: { venues: Venue[] }) {
       </div>
 
       <p className="text-sm text-[var(--muted-foreground)]">
-        A venue without a price shows “Price on request” and cannot be booked online. The first time you offer a venue it
-        copies its regular time slots; open its time slots to change the hours or give one slot its own price.
+        A venue without a donation shows “Donation on request” and cannot be booked online. The first time you offer a venue it
+        copies its regular time slots; open its time slots to change the hours or give one slot its own donation.
       </p>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button type="submit" disabled={isPending || hasProblem || changed.length === 0} className="gap-2">
-          <Save size={15} aria-hidden /> {isPending ? "Saving…" : "Save prices"}
+          <Save size={15} aria-hidden /> {isPending ? "Saving…" : "Save donations"}
         </Button>
         {message && (
           <p

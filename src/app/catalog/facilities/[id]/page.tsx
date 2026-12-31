@@ -118,14 +118,14 @@ export default async function PublicFacilityDetailPage({ params }: Props) {
             <Clock className="h-4 w-4 text-red-600" aria-hidden />
             {venue.availableFrom} to {venue.availableTo}
           </p>
-          <p className="mt-4 text-sm text-stone-500">{priceFrom === null ? "Price" : "From"}</p>
+          <p className="mt-4 text-sm text-stone-500">{priceFrom === null ? "Donation" : "Donation from"}</p>
           <p className="mt-1 text-3xl font-bold text-red-600">
             {priceFrom === null ? "On request" : formatCurrency(priceFrom)}
           </p>
           {corporatePrice > 0 && (
             <p className="mt-4 border-t border-stone-200 pt-4 text-sm text-stone-600">
               Corporate events:{" "}
-              <strong className="text-stone-900">{formatCurrency(corporatePrice)}</strong> for one time slot
+              <strong className="text-stone-900">{formatCurrency(corporatePrice)}</strong> donation for one time slot, air conditioning included
             </p>
           )}
           {closed ? (

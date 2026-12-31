@@ -108,7 +108,7 @@ export default async function FacilityDetailPage(props: { params: Promise<{ id: 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Category pricing */}
         <Card className="p-5">
-          <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide mb-3">Category Pricing</h3>
+          <h3 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide mb-3">Donations by Category</h3>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-[var(--slate)]">Active categories</span>

@@ -189,7 +189,7 @@ export default function GuestItemBookingForm({
               </div>
             ))}
             <div className="flex justify-between pt-3 border-t border-[var(--border)] font-bold text-[var(--foreground)] ">
-              <span>Estimated Total</span>
+              <span>Total Donation</span>
               <span>GH₵{total.toFixed(2)}</span>
             </div>
             <p className="text-xs text-[var(--muted-foreground)] ">

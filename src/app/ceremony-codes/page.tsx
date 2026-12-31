@@ -65,7 +65,7 @@ export default async function CeremonyCodesPage(props: {
     <div className="w-full space-y-5">
       <PageHeader
         title="Ceremony Codes"
-        description="Manage payment codes for wedding and baby naming ceremony bookings."
+        description="Manage donation codes for wedding and baby naming ceremony bookings."
         actions={
           <Link href="/ceremony-codes/officiants" className={cn(buttonVariants({ variant: "outline" }))}>
             Officiants

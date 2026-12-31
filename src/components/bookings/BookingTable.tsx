@@ -57,7 +57,7 @@ export default function BookingTable({
             <th data-mobile="title" className={TH}>Booking</th>
             <th data-mobile="meta" className={TH}>Facility</th>
             {showBooker && <th data-mobile="meta" className={cn(TH, "sm:max-lg:hidden")}>Booker</th>}
-            <th data-mobile="meta" className={cn(TH, "text-right")}>Amount</th>
+            <th data-mobile="meta" className={cn(TH, "text-right")}>Donation</th>
             <th data-mobile="badge" className={TH}>Status</th>
             <th className={cn(TH, "w-px")}><span className="sr-only">Actions</span></th>
           </tr>

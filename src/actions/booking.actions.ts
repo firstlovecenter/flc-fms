@@ -7,6 +7,7 @@ import {
   corporateBookingError,
   isCorporateCategory,
 } from "@/lib/corporate";
+import { acArrangement, needsAc } from "@/lib/air-conditioning";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -199,7 +200,7 @@ async function computeConfiguredBookingAmount(
   ]);
 
   if (!activeCategory) return { error: "This booking category is no longer available." as const };
-  if (!pricing) return { error: "No pricing configured for this booking category." as const };
+  if (!pricing) return { error: "No donation set for this booking category." as const };
 
   const slot = await findApplicableTimeSlot(db, facilityId, category, startTime, endTime);
   if (!slot) return { error: "No category-specific slot mapping found for the selected date/time." as const };
@@ -363,10 +364,10 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
         return { error: "Invalid or expired ceremony code." };
       }
       if (codeRecord.ceremonyType !== validated.category.toUpperCase()) {
-        return { error: "This payment code is for a different ceremony type." };
+        return { error: "This donation code is for a different ceremony type." };
       }
       if (codeRecord.facilityId && codeRecord.facilityId !== validated.facilityId) {
-        return { error: "This payment code was issued for a different venue." };
+        return { error: "This donation code was issued for a different venue." };
       }
     }
     if (isCeremonyBooking) {
@@ -445,7 +446,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
         description:  validated.description,
         startTime:    validated.startTime,
         endTime:      validated.endTime,
-        acRequested:  validated.useAirConditioner,
+        acRequested:  needsAc(validated.category, validated.useAirConditioner),
         notes:        [validated.notes, `Contact email: ${validated.contactEmail}`, `Contact phone: ${validated.contactPhone}`].filter(Boolean).join("\n") || null,
         totalAmount,
         resolvedUnitPrice: unitPrice,
@@ -501,7 +502,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
           facilityName: booking.facility?.name ?? "N/A",
           startTime:    booking.startTime,
           totalAmount:  Number(booking.totalAmount),
-          acRequested:  booking.acRequested,
+          ac:  acArrangement(booking),
         })
       : sendBookingConfirmationEmail({
           to:           validated.contactEmail,
@@ -511,7 +512,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
           startTime:    booking.startTime,
           endTime:      booking.endTime,
           totalAmount:  Number(booking.totalAmount),
-          acRequested:  booking.acRequested,
+          ac:  acArrangement(booking),
         }),
     ...(contactPatron ? [sendPushToPatron(contactPatron.id, {
       title: isApproved ? "Booking Approved ✓" : "Booking Request Submitted",
@@ -649,10 +650,10 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
         return { error: "Invalid or expired ceremony code." };
       }
       if (codeRecord.ceremonyType !== validated.category.toUpperCase()) {
-        return { error: "This payment code is for a different ceremony type." };
+        return { error: "This donation code is for a different ceremony type." };
       }
       if (codeRecord.facilityId && codeRecord.facilityId !== validated.facilityId) {
-        return { error: "This payment code was issued for a different venue." };
+        return { error: "This donation code was issued for a different venue." };
       }
       if (codeRecord.amountPaid != null) {
         ceremonyPrice = Number(codeRecord.amountPaid);
@@ -697,7 +698,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
         description:  validated.description,
         startTime:    validated.startTime,
         endTime:      validated.endTime,
-        acRequested:  validated.useAirConditioner,
+        acRequested:  needsAc(validated.category, validated.useAirConditioner),
         notes:        [validated.notes, `Contact email: ${validated.contactEmail}`].filter(Boolean).join("\n") || null,
         totalAmount:  ceremonyPrice ?? amountData.totalAmount,
         resolvedUnitPrice: ceremonyPrice ?? amountData.unitPrice,
@@ -740,7 +741,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
         facilityName: booking.facility?.name ?? "N/A",
         startTime:    booking.startTime,
         totalAmount:  Number(booking.totalAmount),
-        acRequested:  booking.acRequested,
+        ac:  acArrangement(booking),
       })] : []),
       sendPushToPatron(session.sub, {
         title: "Booking Confirmed",
@@ -765,7 +766,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
         startTime:    booking.startTime,
         endTime:      booking.endTime,
         totalAmount:  Number(booking.totalAmount),
-        acRequested:  booking.acRequested,
+        ac:  acArrangement(booking),
       })] : []),
       sendPushToPatron(session.sub, {
         title: "Booking Request Submitted",
@@ -922,10 +923,10 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
         return { error: "Invalid or expired ceremony code." };
       }
       if (codeRecord.ceremonyType !== validated.category.toUpperCase()) {
-        return { error: "This payment code is for a different ceremony type." };
+        return { error: "This donation code is for a different ceremony type." };
       }
       if (codeRecord.facilityId && codeRecord.facilityId !== validated.facilityId) {
-        return { error: "This payment code was issued for a different venue." };
+        return { error: "This donation code was issued for a different venue." };
       }
       if (codeRecord.amountPaid != null) {
         ceremonyPrice = Number(codeRecord.amountPaid);
@@ -970,7 +971,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
         description:  validated.description,
         startTime:    validated.startTime,
         endTime:      validated.endTime,
-        acRequested:  validated.useAirConditioner,
+        acRequested:  needsAc(validated.category, validated.useAirConditioner),
         notes:        [validated.notes, guestMeta].filter(Boolean).join("\n") || null,
         totalAmount:  ceremonyPrice ?? amountData.totalAmount,
         resolvedUnitPrice: ceremonyPrice ?? amountData.unitPrice,
@@ -1014,7 +1015,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
         facilityName: booking.facility?.name ?? "N/A",
         startTime:    booking.startTime,
         totalAmount:  Number(booking.totalAmount),
-        acRequested:  booking.acRequested,
+        ac:  acArrangement(booking),
       }),
       sendPushToPatron(patron.id, {
         title: "Booking Confirmed",
@@ -1041,7 +1042,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
         endTime:         booking.endTime,
         totalAmount:     Number(booking.totalAmount),
         accountClaimUrl: claimUrl,
-        acRequested:     booking.acRequested,
+        ac:     acArrangement(booking),
       }),
       sendPushToPatron(patron.id, {
         title: "Booking Request Submitted",
@@ -1118,7 +1119,7 @@ export async function approveBooking(bookingId: string, waiveBilling = false) {
       facilityName: booking.facility?.name ?? "N/A",
       startTime:    booking.startTime,
       totalAmount:  Number(booking.totalAmount),
-      acRequested:  booking.acRequested,
+      ac:  acArrangement(booking),
     })] : []),
     booking.patronId
       ? sendPushToPatron(booking.patronId, {
@@ -1458,7 +1459,7 @@ export async function updateBookingByManager(bookingId: string, data: z.input<ty
         description:  validated.description,
         startTime:    validated.startTime,
         endTime:      validated.endTime,
-        acRequested:  validated.useAirConditioner,
+        acRequested:  needsAc(validated.category, validated.useAirConditioner),
         notes:        validated.notes ?? null,
         totalAmount,
         resolvedUnitPrice: unitPrice,

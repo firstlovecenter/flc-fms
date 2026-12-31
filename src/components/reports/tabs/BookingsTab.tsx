@@ -40,9 +40,9 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: "Total Bookings",    value: total },
-          { label: "Total Revenue",     value: money(totalRevenue) },
+          { label: "Total Donations",     value: money(totalRevenue) },
           { label: "Avg Booking Value", value: money(data.avgValue) },
-          { label: "Paid Bookings",     value: data.totalPaid },
+          { label: "Donations Received",     value: data.totalPaid },
         ].map(({ label, value }) => (
           <Card key={label} className="p-4 border border-[var(--border)]">
             <p className="text-xs font-medium text-[var(--muted-foreground)]">{label}</p>
@@ -102,22 +102,22 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
 
       {/* Top Facilities bar */}
       <Card className="p-6">
-        <h3 className="font-semibold text-[var(--foreground)] mb-4">Revenue by Facility</h3>
+        <h3 className="font-semibold text-[var(--foreground)] mb-4">Donations by Facility</h3>
         {data.facilityBreakdown.length === 0 ? (
           <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No facility bookings in this period.</p>
         ) : (
           <ResponsiveContainer width="100%" height={240}>
             <BarChart
-              data={data.facilityBreakdown.map((f) => ({ name: f.facilityName, Bookings: f.count, Revenue: f.revenue }))}
+              data={data.facilityBreakdown.map((f) => ({ name: f.facilityName, Bookings: f.count, Donations: f.revenue }))}
               layout="vertical"
               margin={{ left: 100, right: 16 }}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" horizontal={false} />
               <XAxis type="number" tickFormatter={fmt} tick={{ fontSize: 10, fill: "#6b7280" }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} />
-              <Tooltip formatter={(v: number, name) => name === "Revenue" ? fmt(v) : v} contentStyle={{ borderRadius: 8, fontSize: 12 }} />
+              <Tooltip formatter={(v: number, name) => name === "Donations" ? fmt(v) : v} contentStyle={{ borderRadius: 8, fontSize: 12 }} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="Revenue"  fill="#dc2626" radius={[0, 3, 3, 0]} />
+              <Bar dataKey="Donations"  fill="#dc2626" radius={[0, 3, 3, 0]} />
               <Bar dataKey="Bookings" fill="#f8c022" radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>

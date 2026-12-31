@@ -97,7 +97,7 @@ export default function BookingActions({ bookingId }: { bookingId: string }) {
             onChange={(e) => setWaiveBilling(e.target.checked)}
             className="rounded border-border"
           />
-          Waive billing
+          Waive donation
         </label>
       </div>
     </div>

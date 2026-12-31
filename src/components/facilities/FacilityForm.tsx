@@ -16,7 +16,7 @@ const schema = z.object({
   name:          z.string().min(2, "Name is required"),
   description:   z.string().optional(),
   capacity:      z.coerce.number().int().positive("Capacity must be positive"),
-  acUsageFee:    z.coerce.number().min(0, "AC usage fee cannot be negative"),
+  acUsageFee:    z.coerce.number().min(0, "AC donation cannot be negative"),
   requiresBookingTerms: z.boolean().default(true),
   requiresItemBookingTerms: z.boolean().default(false),
   hasAccessCode: z.boolean().default(false),
@@ -237,7 +237,7 @@ export default function FacilityForm({ facility, categories }: Props) {
           {errors.capacity && <p className="text-red-700 text-xs mt-1">{errors.capacity.message}</p>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-[var(--slate)] mb-1">AC Usage Fee (Optional Add-on)</label>
+          <label className="block text-sm font-medium text-[var(--slate)] mb-1">AC Donation (Optional Add-on)</label>
           <Input {...register("acUsageFee")} type="text" inputMode="decimal" placeholder="0" />
           {errors.acUsageFee && <p className="text-red-700 text-xs mt-1">{errors.acUsageFee.message}</p>}
           <p className="text-xs text-[var(--muted-foreground)] mt-1">Reference rate for Front Office cash donations — not billed online.</p>
@@ -336,7 +336,7 @@ export default function FacilityForm({ facility, categories }: Props) {
       {/* Category mappings */}
       <div className="space-y-3 pt-1">
         <h3 className="text-sm font-semibold text-[var(--slate)] uppercase tracking-wide">Category Pairing *</h3>
-        <p className="text-xs text-[var(--muted-foreground)]">Enable one or more categories and set pricing for this facility.</p>
+        <p className="text-xs text-[var(--muted-foreground)]">Enable one or more categories and set the donation for this facility.</p>
         <div className="space-y-2">
           {categoryMappings.map((mapping) => {
             const categoryName = categories.find((c) => c.slug === mapping.category)?.name ?? mapping.category;
@@ -359,12 +359,12 @@ export default function FacilityForm({ facility, categories }: Props) {
                       type="number"
                       min="0"
                       step="0.01"
-                      placeholder="Price (GH₵)"
+                      placeholder="Donation (GH₵)"
                       value={mapping.price}
                       onChange={(e) => updateMapping(mapping.category, { price: e.target.value })}
                     />
                     <div>
-                      <label className="block text-xs font-medium text-[var(--slate)] mb-2">Free Days of the Week</label>
+                      <label className="block text-xs font-medium text-[var(--slate)] mb-2">Days Without a Donation</label>
                       <div className="flex gap-2 flex-wrap">
                         {DAYS.map(({ label, value }) => {
                           const freeDayNumbers = mapping.freeDays.split(",").map(d => Number(d.trim())).filter(d => Number.isInteger(d) && d >= 0 && d <= 6);

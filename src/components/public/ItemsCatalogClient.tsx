@@ -81,7 +81,7 @@ export default function ItemsCatalogClient({
                 <div className="mt-4 flex items-center justify-between gap-3 border-t pt-4 text-sm">
                   <span className="text-stone-500">
                     <span className="font-bold text-stone-900">{formatCurrency(Number(item.pricePerUnit))}</span>{" "}
-                    per {item.unit}
+                    donation per {item.unit}
                   </span>
                   <span className="text-stone-500">{item.quantity.toLocaleString()} in stock</span>
                 </div>
@@ -126,8 +126,8 @@ export default function ItemsCatalogClient({
                   </details>
                 </div>
                 <div className="mt-4 border-t pt-4 text-sm text-stone-500">
-                  <span className="font-bold text-stone-900">{formatCurrency(Number(bundle.price))}</span> for the
-                  package
+                  <span className="font-bold text-stone-900">{formatCurrency(Number(bundle.price))}</span> donation for
+                  the package
                 </div>
                 <Button
                   type="button"
@@ -238,7 +238,7 @@ function Selection({
             >
               Continue to booking <ArrowRight aria-hidden />
             </Link>
-            <p className="mt-3 text-center text-xs text-stone-500">Our team confirms the final price.</p>
+            <p className="mt-3 text-center text-xs text-stone-500">Our team confirms the final donation.</p>
           </div>
         </div>
       )}

@@ -97,7 +97,7 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
             </div>
           )}
           <p>
-            <span className="text-[var(--muted-foreground)]">Price:</span>{" "}
+            <span className="text-[var(--muted-foreground)]">Donation:</span>{" "}
             <strong>GH₵ {Number(config.price).toFixed(2)}</strong>
           </p>
           <p>
@@ -130,7 +130,7 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
           />
 
           <div>
-            <Label htmlFor={`ceremony-${type.toLowerCase()}-price`} className="text-xs">Flat Price (GH₵) *</Label>
+            <Label htmlFor={`ceremony-${type.toLowerCase()}-price`} className="text-xs">Donation (GH₵) *</Label>
             <Input
               id={`ceremony-${type.toLowerCase()}-price`}
               type="number"

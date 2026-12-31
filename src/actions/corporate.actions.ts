@@ -13,10 +13,10 @@ const REGULAR_CATEGORY = "GENERAL";
 const PriceRowSchema = z
   .object({
     facilityId: z.string().min(1),
-    price: z.number().positive("Prices must be more than 0.").max(99_999_999.99).multipleOf(0.01).nullable(),
+    price: z.number().positive("Donations must be more than 0.").max(99_999_999.99).multipleOf(0.01).nullable(),
     offered: z.boolean(),
   })
-  .refine((row) => !row.offered || row.price !== null, "Set a price before offering a venue to companies.");
+  .refine((row) => !row.offered || row.price !== null, "Set a donation before offering a venue to companies.");
 
 const PriceListSchema = z.array(PriceRowSchema).min(1).max(500);
 
@@ -50,7 +50,7 @@ export async function getCorporatePriceList() {
 export async function saveCorporatePrices(input: z.input<typeof PriceListSchema>) {
   const session = await requirePerm("facilities:manage");
   const parsed = PriceListSchema.safeParse(input);
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the prices and try again." };
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the donations and try again." };
 
   const rows = parsed.data;
   const ids = rows.map((row) => row.facilityId);

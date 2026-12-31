@@ -134,7 +134,7 @@ export default function AddBundleForm({
         </div>
         <div>
           <Label htmlFor="bundle-price">
-            Flat Price (GH₵) *
+            Donation (GH₵) *
             {suggested > 0 && (
               <span className="ml-2 text-xs font-normal text-[var(--muted-foreground)]">
                 (items total: GH₵{suggested.toFixed(2)})
@@ -142,7 +142,7 @@ export default function AddBundleForm({
             )}
           </Label>
           <Input id="bundle-price" name="price" type="number" step="0.01" min="0" required defaultValue={suggested > 0 ? suggested.toFixed(2) : ""} />
-          <p className="text-xs text-[var(--muted-foreground)] mt-1">Set below items total for a bundle discount</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Set it below the items total to ask for less as a package</p>
         </div>
         <div>
           <Label htmlFor="bundle-sort-order">Sort Order</Label>

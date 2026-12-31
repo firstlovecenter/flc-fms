@@ -12,8 +12,8 @@ export default async function CorporatePricesPage() {
     <div className="page-narrow-lg space-y-6">
       <PageHeader
         back={{ href: "/facilities", label: "Facilities" }}
-        title="Corporate prices"
-        description="What companies and other organisations pay for one time slot at each venue. Changes show on the public site as soon as you save."
+        title="Corporate donations"
+        description="The donation companies and other organisations make for one time slot at each venue, air conditioning included. Changes show on the public site as soon as you save."
       />
       {!open && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">

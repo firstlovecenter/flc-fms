@@ -17,7 +17,7 @@ export const PERMISSION_META = {
   "finance:savings":        { label: "Manage Savings",         description: "Transfer money between an account and savings." },
   "finance:manage_accounts":{ label: "Manage Accounts",        description: "Create and manage independent money accounts (bank, mobile money, cash, etc.) that income, expenses, and savings transfers are recorded against." },
   "facilities:view":        { label: "View Facilities",        description: "View facility listings and details." },
-  "facilities:manage":      { label: "Manage Facilities",      description: "Edit facility details, slots, pricing, and maintenance locks." },
+  "facilities:manage":      { label: "Manage Facilities",      description: "Edit facility details, slots, donations, and maintenance locks." },
   "items:view":             { label: "View Items & Packages",  description: "View bookable items and bundles." },
   "items:manage":           { label: "Manage Items & Packages",description: "Create and edit bookable items and bundles." },
   "inventory:view":         { label: "View Inventory",         description: "View inventory stock and checkouts." },

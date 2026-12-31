@@ -120,7 +120,7 @@ export async function deleteBookingCategory(id: string) {
   if (pricingCount > 0 || bookingCount > 0 || timeSlotCount > 0) {
     return {
       error:
-        "This category is in use by facility pricing, time slots, or bookings. Deactivate it instead of deleting.",
+        "This category is in use by facility donations, time slots, or bookings. Deactivate it instead of deleting.",
     };
   }
 

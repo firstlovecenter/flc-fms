@@ -42,7 +42,7 @@ export default function FacilitiesTab({ data, downloadUrl }: Props) {
         {[
           { label: "Total Facilities",    value: data.length },
           { label: "Total Bookings",      value: totalBookings },
-          { label: "Total Revenue",       value: money(totalRevenue) },
+          { label: "Total Donations",       value: money(totalRevenue) },
           { label: "Under Maintenance",   value: underMaint },
         ].map(({ label, value }) => (
           <Card key={label} className="p-4 border border-[var(--border)]">
@@ -81,7 +81,7 @@ export default function FacilitiesTab({ data, downloadUrl }: Props) {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--border)]">
-              {["Facility", "Capacity", "Bookings", "Revenue", "Utilization", "Maintenance", "Status"].map((h) => (
+              {["Facility", "Capacity", "Bookings", "Donations", "Utilization", "Maintenance", "Status"].map((h) => (
                 <th key={h} className="whitespace-nowrap px-5 py-3 text-left text-xs font-medium text-neutral-500">{h}</th>
               ))}
             </tr>

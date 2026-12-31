@@ -211,7 +211,7 @@ export default async function TransactionsPage(
             icon={<Wallet size={16} />}
             sub={availableBalance >= 0 ? "Operating account, after savings" : "Overdrawn — check approvals"}
           />
-          <StatCard label="Total income" value={formatCurrency(totalIncome)} icon={<ArrowDownLeft size={16} />} href={tabHref("income")} sub="Recorded + paid bookings" />
+          <StatCard label="Total income" value={formatCurrency(totalIncome)} icon={<ArrowDownLeft size={16} />} href={tabHref("income")} sub="Recorded + booking donations" />
           <StatCard label="Approved expenses" value={formatCurrency(totalApprovedExpenses)} icon={<ArrowUpRight size={16} />} href={`${tabHref("expenses")}&status=APPROVED`} sub="All time" />
           <StatCard
             label="Pending expenses"
@@ -265,7 +265,7 @@ export default async function TransactionsPage(
               actions={<Link href={tabHref("income")} className="link-brand text-[0.88rem]">View all →</Link>}
             />
             {incomeRecords.length === 0 ? (
-              <EmptyState icon={<ArrowDownLeft />} title="No income yet" description="Recorded income and paid bookings appear here." />
+              <EmptyState icon={<ArrowDownLeft />} title="No income yet" description="Recorded income and booking donations appear here." />
             ) : (
               <ul className="divide-y divide-border/70 rounded-xl border border-border bg-card shadow-xs">
                 {incomeRecords.slice(0, 5).map((r) => (

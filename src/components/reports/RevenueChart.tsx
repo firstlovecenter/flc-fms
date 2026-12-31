@@ -23,7 +23,7 @@ export default function RevenueChart({ data }: { data: MonthData[] }) {
   const chartData = data.map((d) => ({
     month:          d.label,
     "Income":       d.income,
-    "Booking Rev.": d.bookingRevenue,
+    "Facility Donations": d.bookingRevenue,
     "Expenses":     d.expenses,
   }));
 
@@ -39,7 +39,7 @@ export default function RevenueChart({ data }: { data: MonthData[] }) {
         />
         <Legend wrapperStyle={{ fontSize: 12, paddingTop: 12 }} />
         <Bar dataKey="Income"        fill="#22c55e" radius={[3, 3, 0, 0]} />
-        <Bar dataKey="Booking Rev."  fill="#5dbcd2" radius={[3, 3, 0, 0]} />
+        <Bar dataKey="Facility Donations"  fill="#5dbcd2" radius={[3, 3, 0, 0]} />
         <Bar dataKey="Expenses"      fill="#ef4444" radius={[3, 3, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>

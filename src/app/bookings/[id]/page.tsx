@@ -1,4 +1,5 @@
 import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { AC_AMOUNT_NOTE, AC_FACT, acArrangement } from "@/lib/air-conditioning";
 import { corporateFacts, readCorporateDetails } from "@/lib/corporate";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -125,7 +126,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
                   ) : "N/A",
                 },
                 { label: "Capacity", value: booking.facility ? booking.facility.capacity.toLocaleString() : "N/A" },
-                { label: "AC requested", value: booking.acRequested ? "Yes — cash donation at the Front Office" : "No" },
+                { label: "Air conditioning", value: AC_FACT[acArrangement(booking)] },
               ]}
             />
           </Card>
@@ -209,10 +210,10 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
         {/* ── Side ───────────────────────────────────────────── */}
         <aside className="space-y-5">
           <StatCard
-            label="Booking amount"
+            label="Donation"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}
-            sub={booking.acRequested ? "Plus AC — cash donation at the Front Office" : "No AC requested"}
+            sub={AC_AMOUNT_NOTE[acArrangement(booking)]}
           />
 
           {hasActions && (
@@ -231,7 +232,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
                   {booking.approvedAt && <span className="text-[var(--muted-foreground)]"> · {formatDateTime(booking.approvedAt)}</span>}
                 </p>
               ) : (
-                <p className="text-sm text-[var(--muted-foreground)]">Auto-approved via payment code — no staff approver on record.</p>
+                <p className="text-sm text-[var(--muted-foreground)]">Auto-approved via donation code — no staff approver on record.</p>
               )
             ) : booking.status === "PENDING" ? (
               <p className="text-sm text-[var(--muted-foreground)]">Waiting for a booking manager to approve or reject.</p>
