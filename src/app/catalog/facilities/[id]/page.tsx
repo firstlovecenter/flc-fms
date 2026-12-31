@@ -6,6 +6,8 @@ import { ArrowLeft, Building2, CalendarDays, CheckCircle2, Clock, Users } from "
 import { prisma } from "@/lib/db/prisma";
 import PublicShell from "@/components/public/PublicShell";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { isCorporateCategory } from "@/lib/corporate";
+import { isCorporateBookingOpen } from "@/lib/corporate-venues";
 import { getSiteSettings } from "@/actions/site-settings.actions";
 import { cn, formatCurrency } from "@/lib/utils";
 
@@ -28,7 +30,7 @@ const getVenue = cache((id: string) =>
       availableTo: true,
       underMaintenance: true,
       maintenanceEndsAt: true,
-      pricing: { where: { isActive: true }, select: { price: true } },
+      pricing: { where: { isActive: true }, select: { category: true, price: true } },
     },
   })
 );
@@ -48,7 +50,7 @@ export default async function PublicFacilityDetailPage({ params }: Props) {
   if (!venue) notFound();
 
   const now = new Date();
-  const [taken, siteSettings] = await Promise.all([
+  const [taken, siteSettings, corporateOpen] = await Promise.all([
     prisma.booking.findMany({
       where: {
         facilityId: venue.id,
@@ -61,9 +63,16 @@ export default async function PublicFacilityDetailPage({ params }: Props) {
       select: { id: true, startTime: true, endTime: true, status: true },
     }),
     getSiteSettings(),
+    isCorporateBookingOpen(),
   ]);
 
-  const prices = venue.pricing.map((p) => Number(p.price)).filter((price) => price > 0);
+  const prices = venue.pricing
+    .filter((p) => !isCorporateCategory(p.category))
+    .map((p) => Number(p.price))
+    .filter((price) => price > 0);
+  const corporatePrice = corporateOpen
+    ? Number(venue.pricing.find((p) => isCorporateCategory(p.category))?.price ?? 0)
+    : 0;
   const priceFrom = prices.length > 0 ? Math.min(...prices) : null;
   const closed = venue.underMaintenance && !(venue.maintenanceEndsAt && venue.maintenanceEndsAt < now);
   const [cover, ...photos] = venue.images;
@@ -113,18 +122,34 @@ export default async function PublicFacilityDetailPage({ params }: Props) {
           <p className="mt-1 text-3xl font-bold text-red-600">
             {priceFrom === null ? "On request" : formatCurrency(priceFrom)}
           </p>
+          {corporatePrice > 0 && (
+            <p className="mt-4 border-t border-stone-200 pt-4 text-sm text-stone-600">
+              Corporate events:{" "}
+              <strong className="text-stone-900">{formatCurrency(corporatePrice)}</strong> for one time slot
+            </p>
+          )}
           {closed ? (
             <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               Closed for maintenance
               {venue.maintenanceEndsAt ? ` until ${dateFormat.format(venue.maintenanceEndsAt)}.` : "."}
             </p>
           ) : (
-            <Link
-              href={`/guest/book?facilityId=${venue.id}`}
-              className={cn(buttonVariants({ variant: "brand" }), "mt-5 w-full")}
-            >
-              Book this venue
-            </Link>
+            <>
+              <Link
+                href={`/guest/book?type=${corporatePrice > 0 ? "corporate" : "regular"}&facilityId=${venue.id}`}
+                className={cn(buttonVariants({ variant: "brand" }), "mt-5 w-full")}
+              >
+                {corporatePrice > 0 ? "Book for a corporate event" : "Book this venue"}
+              </Link>
+              {corporatePrice > 0 && (
+                <Link
+                  href={`/guest/book?type=regular&facilityId=${venue.id}`}
+                  className={cn(buttonVariants({ variant: "outline" }), "mt-3 w-full")}
+                >
+                  Book for another event
+                </Link>
+              )}
+            </>
           )}
           <p className="mt-3 text-xs text-stone-500">Our team reviews every request before it is confirmed.</p>
         </aside>

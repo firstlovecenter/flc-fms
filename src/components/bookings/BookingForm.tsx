@@ -17,6 +17,8 @@ type Facility = {
 
 export default function BookingForm({
   facilities,
+  corporateVenues,
+  defaultType,
   defaultFacilityId,
   currentUserRole,
   currentStaffEmail,
@@ -28,6 +30,8 @@ export default function BookingForm({
   allowPriceOverride,
 }: {
   facilities: Facility[];
+  corporateVenues?: Facility[];
+  defaultType?: "corporate" | "regular";
   defaultFacilityId?: string;
   currentUserRole?: string;
   currentStaffEmail?: string;
@@ -41,6 +45,8 @@ export default function BookingForm({
   return (
     <GuestBookingForm
       facilities={facilities}
+      corporateVenues={corporateVenues}
+      defaultType={defaultType}
       defaultFacilityId={defaultFacilityId}
       mode="staff"
       currentUserRole={currentUserRole}

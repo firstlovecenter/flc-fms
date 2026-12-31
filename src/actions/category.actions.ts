@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { requirePerm } from "@/lib/auth/guards";
 import { auditLog } from "@/lib/audit";
+import { isCorporateCategory } from "@/lib/corporate";
 
 const CategorySchema = z.object({
   name: z.string().min(2).max(100),
@@ -66,7 +67,9 @@ export async function createBookingCategory(data: z.infer<typeof CategorySchema>
 export async function updateBookingCategory(id: string, data: z.infer<typeof CategorySchema>) {
   const session = await requirePerm("facilities:manage");
   const validated = CategorySchema.parse(data);
-  const slug = slugify(validated.name);
+  const current = await prisma.bookingCategory.findUniqueOrThrow({ where: { id } });
+  // The app finds corporate bookings by this slug, so renaming keeps it.
+  const slug = isCorporateCategory(current.slug) ? current.slug : slugify(validated.name);
 
   if (!slug) {
     return { error: "Category name must contain at least one letter or digit." };

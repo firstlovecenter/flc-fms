@@ -1,7 +1,8 @@
 import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { corporateFacts, readCorporateDetails } from "@/lib/corporate";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Clock, User, FileText, Phone, MessageCircle, LogIn, Wallet, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Briefcase, Clock, User, FileText, Phone, MessageCircle, LogIn, Wallet, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { formatCurrency, formatDateTime, durationHours, cn } from "@/lib/utils";
@@ -53,6 +54,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
   const isSuperAdmin = session.role === "SUPER_ADMIN";
   const contact   = booking.patron ?? booking.user;
   const cd = booking.ceremonyDetails as CeremonyDetails | null;
+  const corporate = readCorporateDetails(booking.corporateDetails);
 
   const actions = (
     <>
@@ -159,6 +161,13 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
           </Card>
 
           <BookingStoreroomCard bookingId={booking.id} canManage={canManage} />
+
+          {corporate && (
+            <Card className="gap-0 p-5 sm:p-6">
+              <SectionTitle icon={<Briefcase size={14} />}>Corporate booking</SectionTitle>
+              <Facts items={corporateFacts(corporate)} />
+            </Card>
+          )}
 
           {cd && (
             <Card className="gap-0 p-5 sm:p-6">

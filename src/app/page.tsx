@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { Building2, Heart, Layers, Package } from "lucide-react";
+import { ArrowRight, Building2, Heart, Layers, Package } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import PublicShell from "@/components/public/PublicShell";
 import VisitorHero from "@/components/public/VisitorHero";
 import CategoryCard from "@/components/public/CategoryCard";
+import { getCorporateListing } from "@/lib/corporate-venues";
+import { CORPORATE_EVENT_TYPES } from "@/lib/corporate";
+import { formatCurrency } from "@/lib/utils";
 import { getSiteSettings } from "@/actions/site-settings.actions";
 
 // Photos and what is on offer come from live data; without this the page would
@@ -16,7 +19,8 @@ function firstImage(rows: { images: string[] }[]) {
 }
 
 export default async function PublicHomePage() {
-  const [facilities, ceremonies, items, bundles, siteSettings] = await Promise.all([
+  const [corporate, facilities, ceremonies, items, bundles, siteSettings] = await Promise.all([
+    getCorporateListing(),
     prisma.facility.findMany({
       where: { isActive: true, deletedAt: null },
       select: { capacity: true, images: true },
@@ -41,6 +45,9 @@ export default async function PublicHomePage() {
   ]);
 
   const ceremonyView = ceremonies.some((c) => c.type === "WEDDING") ? "wedding" : "naming";
+  const corporatePrices = corporate.flatMap((venue) => venue.price ?? []);
+  const corporateFrom = corporatePrices.length > 0 ? Math.min(...corporatePrices) : null;
+  const corporateImage = firstImage(corporate);
   const largest = Math.max(0, ...facilities.map((f) => f.capacity));
 
   return (
@@ -52,21 +59,21 @@ export default async function PublicHomePage() {
         <VisitorHero
           image="/left-split-bg.jpg"
           focalPoint="50% 42%"
-          title="Host your gathering at First Love Center"
+          title="Host your next corporate event at First Love Center"
           subtitle={
             largest > 0
-              ? `Halls for conferences, weddings, baby naming ceremonies and meetings, with room for up to ${largest.toLocaleString()} people.`
-              : "Halls for conferences, weddings, baby naming ceremonies and meetings."
+              ? `Venues for company meetings, conferences, training and launches, with room for up to ${largest.toLocaleString()} people.`
+              : "Venues for company meetings, conferences, training and launches."
           }
         >
           <Link
-            href="/guest/book"
+            href="/guest/book?type=corporate"
             className="rounded-xl bg-red-700 px-6 py-3 font-semibold text-white hover:bg-red-800"
           >
-            Book a venue
+            Book a corporate event
           </Link>
           <Link
-            href="/catalog"
+            href="/catalog?vtype=corporate"
             className="rounded-xl bg-white px-6 py-3 font-semibold text-stone-900 hover:bg-stone-100"
           >
             See our venues
@@ -74,23 +81,65 @@ export default async function PublicHomePage() {
         </VisitorHero>
       }
     >
+      {corporate.length > 0 && (
+        <section
+          aria-labelledby="corporate-heading"
+          className="mb-12 grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm sm:mb-16 lg:grid-cols-2"
+        >
+          <div className="flex min-h-56 items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200 lg:order-last">
+            {corporateImage ? (
+              <img src={corporateImage} alt="" className="h-56 w-full object-cover sm:h-72 lg:h-full" />
+            ) : (
+              <Building2 className="h-16 w-16 text-stone-400" aria-hidden />
+            )}
+          </div>
+          <div className="p-6 sm:p-10">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-red-600">
+              For companies and organisations
+            </p>
+            <h2 id="corporate-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Corporate events
+            </h2>
+            <p className="mt-3 text-stone-600">
+              Choose a venue and a time, tell us about your organisation, and our team confirms by email.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {CORPORATE_EVENT_TYPES.filter((type) => type !== "Other").map((type) => (
+                <li key={type} className="rounded-full bg-stone-100 px-3 py-1.5 text-sm text-stone-700">
+                  {type}
+                </li>
+              ))}
+            </ul>
+            {corporateFrom !== null && (
+              <p className="mt-6 text-sm text-stone-500">
+                From <strong className="text-lg text-stone-900">{formatCurrency(corporateFrom)}</strong> for one time slot
+              </p>
+            )}
+            <Link
+              href="/catalog?vtype=corporate"
+              className="mt-6 inline-flex items-center gap-2 font-semibold text-red-700 underline"
+            >
+              See corporate venues and prices
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section aria-labelledby="campus-services-heading">
         <div className="mb-7">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-red-600">
-            Your visit starts here
-          </p>
           <h2 id="campus-services-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            What are you planning?
+            Planning something else?
           </h2>
           <p className="mt-1.5 text-sm text-stone-500">
-            Send a request for a venue, or hire what you need for your day.
+            Venues for every other gathering, and what you need for your day.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           <CategoryCard
             title="Halls and venues"
-            description="Spaces for conferences, meetings and gatherings of every size."
+            description="Spaces for personal, community and group events of every size."
             icon={Building2}
             href={facilities.length > 0 ? "/catalog" : undefined}
             image={firstImage(facilities)}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import FacilityForm from "@/components/facilities/FacilityForm";
+import { isCorporateCategory } from "@/lib/corporate";
 import { getBookingCategories } from "@/actions/category.actions";
 
 export default async function EditFacilityPage(props: { params: Promise<{ id: string }> }) {
@@ -43,7 +44,7 @@ export default async function EditFacilityPage(props: { params: Promise<{ id: st
       />
       <FacilityForm
         facility={{ ...facility, acUsageFee: Number(facility.acUsageFee), pricing }}
-        categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+        categories={categories.filter((c) => !isCorporateCategory(c.slug)).map((c) => ({ slug: c.slug, name: c.name }))}
       />
     </div>
   );

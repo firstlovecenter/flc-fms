@@ -158,6 +158,7 @@ model Booking {
   updatedAt             DateTime             @updatedAt
   isBillingWaived       Boolean              @default(false)
   ceremonyDetails       Json?
+  corporateDetails      Json?
   approvedById          String?
   approvedAt            DateTime?
   lineItems             BookingLineItem[]

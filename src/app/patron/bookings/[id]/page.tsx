@@ -1,6 +1,7 @@
 import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { corporateFacts, readCorporateDetails } from "@/lib/corporate";
 import { notFound, redirect } from "next/navigation";
-import { Clock, FileText, LogIn, Package, Wallet } from "lucide-react";
+import { Briefcase, Clock, FileText, LogIn, Package, Wallet } from "lucide-react";
 import { getSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { formatCurrency, formatDateTime, durationHours } from "@/lib/utils";
@@ -34,6 +35,7 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
   if (!booking) notFound();
 
   const cd = booking.ceremonyDetails as CeremonyDetails | null;
+  const corporate = readCorporateDetails(booking.corporateDetails);
 
   const canCheckIn = booking.status === "APPROVED" && !booking.checkInRequested && !booking.checkIn;
   const canCancel = ["PENDING", "APPROVED"].includes(booking.status);
@@ -84,6 +86,13 @@ export default async function PatronBookingDetailPage(props: { params: Promise<{
                   </li>
                 ))}
               </ul>
+            </Card>
+          )}
+
+          {corporate && (
+            <Card className="gap-0 p-5 sm:p-6">
+              <SectionTitle icon={<Briefcase size={14} />}>Corporate booking</SectionTitle>
+              <Facts items={corporateFacts(corporate)} />
             </Card>
           )}
 

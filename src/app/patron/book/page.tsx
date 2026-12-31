@@ -2,9 +2,10 @@ import { requirePatron } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import PatronBookingForm from "@/components/patron/PatronBookingForm";
 import PageHeader from "@/components/layout/PageHeader";
+import { getCorporateBookableVenues } from "@/lib/corporate-venues";
 import { getSiteSettings } from "@/actions/site-settings.actions";
 
-export default async function PatronBookPage(props: { searchParams: Promise<{ facilityId?: string }> }) {
+export default async function PatronBookPage(props: { searchParams: Promise<{ facilityId?: string; type?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await requirePatron();
 
@@ -13,7 +14,7 @@ export default async function PatronBookPage(props: { searchParams: Promise<{ fa
     select: { email: true },
   });
 
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, corporateVenues] = await Promise.all([getSiteSettings(), getCorporateBookableVenues()]);
 
   const facilities = await prisma.facility.findMany({
     where: { isActive: true, underMaintenance: false },
@@ -58,6 +59,8 @@ export default async function PatronBookPage(props: { searchParams: Promise<{ fa
       />
       <PatronBookingForm
         facilities={serialized}
+        corporateVenues={corporateVenues}
+        defaultType={searchParams.type === "corporate" ? "corporate" : "regular"}
         defaultFacilityId={searchParams.facilityId}
         defaultContactEmail={patron?.email ?? ""}
         officePhone={siteSettings.officePhone || undefined}

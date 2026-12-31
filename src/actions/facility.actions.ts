@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { requirePerm } from "@/lib/auth/guards";
 import { auditLog } from "@/lib/audit";
+import { CORPORATE_CATEGORY, isCorporateCategory } from "@/lib/corporate";
 import { timeRangesOverlap } from "@/lib/time-utils";
 
 /**
@@ -44,7 +45,10 @@ const FacilitySchema = z.object({
     freeDays: z.array(z.coerce.number().int().min(0).max(6)).default([]),
     description: z.string().max(500).optional().nullable(),
     isActive: z.boolean().default(true),
-  })).default([]),
+  }))
+    // Corporate prices are set on their own page, which never allows a price of 0.
+    .transform((mappings) => mappings.filter((m) => !isCorporateCategory(m.category)))
+    .default([]),
 });
 
 const UpdateFacilitySchema = FacilitySchema.partial();
@@ -103,7 +107,7 @@ export async function updateFacility(id: string, data: Partial<z.input<typeof Fa
       const incoming = new Set(categoryMappings.map((m) => m.category));
 
       await tx.facilityPricing.updateMany({
-        where: { facilityId: id, category: { notIn: Array.from(incoming) } },
+        where: { facilityId: id, category: { notIn: [...incoming, CORPORATE_CATEGORY] } },
         data: { isActive: false },
       });
 

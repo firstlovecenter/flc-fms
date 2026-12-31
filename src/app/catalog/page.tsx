@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db/prisma";
 import PublicShell from "@/components/public/PublicShell";
 import VisitorHero from "@/components/public/VisitorHero";
 import FacilityCatalogClient from "@/components/public/FacilityCatalogClient";
+import CorporateCatalog from "@/components/public/CorporateCatalog";
 import CeremonyCatalog from "@/components/public/CeremonyCatalog";
 import ItemsCatalogClient from "@/components/public/ItemsCatalogClient";
 import CatalogTabs from "@/components/public/CatalogTabs";
@@ -12,6 +13,8 @@ import { ListingEmpty } from "@/components/public/listing";
 import { catalogViewFrom, type CatalogView } from "@/components/public/catalog-views";
 import { getCeremonyVenueConfigs } from "@/actions/ceremony-venue.actions";
 import { getCeremonyVenueAvailabilitySummaries } from "@/actions/availability.actions";
+import { isCorporateCategory } from "@/lib/corporate";
+import { getCorporateListing } from "@/lib/corporate-venues";
 import { getSiteSettings } from "@/actions/site-settings.actions";
 
 export const metadata: Metadata = {
@@ -20,6 +23,14 @@ export const metadata: Metadata = {
 };
 
 const COPY: Record<CatalogView, { title: string; subtitle: string; heading: string; hint: string; one: string; many: string }> = {
+  corporate: {
+    title: "Host your corporate event",
+    subtitle: "Venues for company meetings, conferences, training, launches and dinners. Pick one, choose a time and send your request.",
+    heading: "Corporate venues",
+    hint: "Prices are for one time slot.",
+    one: "venue",
+    many: "venues",
+  },
   venues: {
     title: "Choose your venue",
     subtitle: "Halls for conferences, meetings and gatherings. Pick one to see its details, then send your request.",
@@ -82,7 +93,11 @@ async function loadVenues() {
   const now = new Date();
   return rows
     .map(({ pricing, maintenanceEndsAt, underMaintenance, ...venue }) => {
-      const prices = pricing.map((p) => Number(p.price)).filter((price) => price > 0);
+      // Corporate prices have their own listing; here they would look like everyone's price.
+      const prices = pricing
+        .filter((p) => !isCorporateCategory(p.category))
+        .map((p) => Number(p.price))
+        .filter((price) => price > 0);
       return {
         ...venue,
         // Maintenance whose end date has passed no longer closes the venue.
@@ -125,6 +140,10 @@ async function loadListing(
   office: { officePhone?: string; officeEmail?: string }
 ): Promise<{ count: number; listing: ReactNode }> {
   switch (view) {
+    case "corporate": {
+      const venues = await getCorporateListing();
+      return { count: venues.length, listing: <CorporateCatalog venues={venues} {...office} /> };
+    }
     case "venues": {
       const venues = await loadVenues();
       return { count: venues.length, listing: <FacilityCatalogClient facilities={venues} /> };

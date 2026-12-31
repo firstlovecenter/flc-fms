@@ -8,6 +8,8 @@ import PageHeader from "@/components/layout/PageHeader";
 import { FilterPills, ListPagination, SegmentLinks } from "@/components/layout/ListControls";
 import BookingsListClient from "@/components/bookings/BookingsListClient";
 import CeremonyBookingsTable, { type CeremonyBookingRow } from "@/components/bookings/CeremonyBookingsTable";
+import type { Prisma } from "@prisma/client";
+import { CORPORATE_CATEGORY, readCorporateDetails } from "@/lib/corporate";
 import { CEREMONY_CATEGORIES, type CeremonyDetails } from "@/lib/ceremony-utils";
 
 const STATUSES = ["ALL", "PENDING", "APPROVED", "REJECTED", "COMPLETED", "CANCELLED"] as const;
@@ -20,7 +22,28 @@ const STATUS_LABELS: Record<(typeof STATUSES)[number], string> = {
   CANCELLED: "Cancelled",
 };
 
-type Tab = "regular" | "ceremony";
+const TABS = {
+  corporate: "Corporate",
+  regular: "Regular",
+  ceremony: "Ceremonies",
+} as const;
+
+type Tab = keyof typeof TABS;
+
+const IS_CEREMONY: Prisma.BookingWhereInput = {
+  OR: [{ ceremonyCode: { isNot: null } }, { category: { in: [...CEREMONY_CATEGORIES] } }],
+};
+
+/** Which bookings each tab lists. Every booking is in exactly one. */
+const TAB_WHERE: Record<Tab, Prisma.BookingWhereInput> = {
+  corporate: { deletedAt: null, category: CORPORATE_CATEGORY },
+  ceremony: { deletedAt: null, ...IS_CEREMONY },
+  regular: {
+    deletedAt: null,
+    ceremonyCode: null,
+    category: { notIn: [...CEREMONY_CATEGORIES, CORPORATE_CATEGORY] },
+  },
+};
 
 export default async function BookingsPage(
   props: {
@@ -30,7 +53,8 @@ export default async function BookingsPage(
   const searchParams = await props.searchParams;
   const session = await requirePerm("bookings:view");
 
-  const tab    = (searchParams.tab ?? "regular") as Tab;
+  const tab: Tab = searchParams.tab && searchParams.tab in TABS ? (searchParams.tab as Tab) : "regular";
+  const tabWhere = TAB_WHERE[tab];
   const status = searchParams.status && searchParams.status !== "ALL"
     ? searchParams.status as any
     : undefined;
@@ -40,15 +64,16 @@ export default async function BookingsPage(
   const canManage = session.role === "SUPER_ADMIN" || (session.authContext?.permissions["bookings:approve"] ?? false);
   const isSuperAdmin = session.role === "SUPER_ADMIN";
 
+  const pendingIn = (which: Tab) => prisma.booking.count({ where: { ...TAB_WHERE[which], status: "PENDING" } });
+  const [corporate, regular, ceremony] = await Promise.all([
+    pendingIn("corporate"),
+    pendingIn("regular"),
+    pendingIn("ceremony"),
+  ]);
+  const pending: Record<Tab, number> = { corporate, regular, ceremony };
+
   if (tab === "ceremony") {
     // ── Ceremony tab ──────────────────────────────────────────────────────────
-    const tabWhere = {
-      OR: [
-        { ceremonyCode: { isNot: null } },
-        { category: { in: [...CEREMONY_CATEGORIES] } },
-      ],
-      deletedAt: null,
-    };
     const where = { ...tabWhere, ...(status ? { status } : {}) };
 
     const [bookings, total, statusCounts] = await prisma.$transaction([
@@ -107,7 +132,7 @@ export default async function BookingsPage(
     return (
       <div className="space-y-5">
         <BookingsHeader canManage={canManage} />
-        <ListControls tab="ceremony" status={searchParams.status} counts={statusCounts} />
+        <ListControls tab={tab} status={searchParams.status} counts={statusCounts} pending={pending} />
 
         <CeremonyBookingsTable
           bookings={ceremonyRows}
@@ -125,12 +150,7 @@ export default async function BookingsPage(
     );
   }
 
-  // ── Regular tab ─────────────────────────────────────────────────────────────
-  const tabWhere = {
-    ceremonyCode: null,
-    category: { notIn: [...CEREMONY_CATEGORIES] },
-    deletedAt: null,
-  };
+  // ── Corporate and regular tabs ─────────────────────────────────────────────────────────────
   const where = { ...tabWhere, ...(status ? { status } : {}) };
 
   const [bookings, total, facilities, categories, statusCounts] = await prisma.$transaction([
@@ -197,6 +217,7 @@ export default async function BookingsPage(
       notes:           b.notes,
       rejectionReason: b.rejectionReason,
       bookerName:      booker?.name ?? "-",
+      corporate:       readCorporateDetails(b.corporateDetails),
       bookerPhone:     booker?.phone ?? null,
       bookerEmail:     booker?.email ?? null,
       createdByStaffName: b.user?.name ?? null,
@@ -219,7 +240,7 @@ export default async function BookingsPage(
   return (
     <div className="space-y-5">
       <BookingsHeader canManage={canManage} />
-      <ListControls tab="regular" status={searchParams.status} counts={statusCounts} />
+      <ListControls tab={tab} status={searchParams.status} counts={statusCounts} pending={pending} />
 
       <BookingsListClient
         initialBookings={bookingRows}
@@ -233,7 +254,7 @@ export default async function BookingsPage(
         page={page}
         pageSize={take}
         total={total}
-        hrefFor={(p) => `/bookings?tab=regular&status=${searchParams.status ?? "ALL"}&page=${p}`}
+        hrefFor={(p) => `/bookings?tab=${tab}&status=${searchParams.status ?? "ALL"}&page=${p}`}
       />
     </div>
   );
@@ -245,9 +266,12 @@ function BookingsHeader({ canManage }: { canManage: boolean }) {
   return (
     <PageHeader
       title="Bookings"
-      description="Review requests, keep track of upcoming use, and reach bookers. Pending requests are listed first."
+      description="Review requests, keep track of upcoming use, and reach bookers. Pending requests are listed first, and the number on each tab is how many are waiting."
       actions={canManage ? (
         <>
+          <Link href="/bookings/new?type=corporate" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
+            <Plus size={15} /> Corporate
+          </Link>
           <Link href="/bookings/new?type=wedding" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
             <Plus size={15} /> Wedding
           </Link>
@@ -266,15 +290,18 @@ function BookingsHeader({ canManage }: { canManage: boolean }) {
   );
 }
 
-/** Regular / ceremony tabs, then the status pills with a count for each. */
+/** The booking type tabs, then the status pills with a count for each. */
 function ListControls({
   tab,
   status,
   counts,
+  pending,
 }: {
   tab: Tab;
   status?: string;
   counts: { status: string; _count: { _all: number } }[];
+  /** Requests waiting in each tab, so none is missed behind another. */
+  pending: Record<Tab, number>;
 }) {
   const statusParam = status && status !== "ALL" ? `&status=${status}` : "";
   const countFor = (s: string) =>
@@ -286,10 +313,12 @@ function ListControls({
       <SegmentLinks
         label="Booking type"
         value={tab}
-        tabs={[
-          { value: "regular", label: "Regular", href: `/bookings?tab=regular${statusParam}` },
-          { value: "ceremony", label: "Ceremonies", href: `/bookings?tab=ceremony${statusParam}` },
-        ]}
+        tabs={(Object.keys(TABS) as Tab[]).map((value) => ({
+          value,
+          label: TABS[value],
+          href: `/bookings?tab=${value}${statusParam}`,
+          count: pending[value] || undefined,
+        }))}
       />
       <FilterPills
         label="Status"

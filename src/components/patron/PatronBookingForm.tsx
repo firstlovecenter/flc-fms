@@ -17,12 +17,16 @@ type Facility = {
 
 export default function PatronBookingForm({
   facilities,
+  corporateVenues,
+  defaultType,
   defaultFacilityId,
   defaultContactEmail,
   officePhone,
   officeEmail,
 }: {
   facilities: Facility[];
+  corporateVenues?: Facility[];
+  defaultType?: "corporate" | "regular";
   defaultFacilityId?: string;
   defaultContactEmail?: string;
   officePhone?: string;
@@ -31,6 +35,8 @@ export default function PatronBookingForm({
   return (
     <GuestBookingForm
       facilities={facilities}
+      corporateVenues={corporateVenues}
+      defaultType={defaultType}
       defaultFacilityId={defaultFacilityId}
       defaultContactEmail={defaultContactEmail}
       mode="patron"

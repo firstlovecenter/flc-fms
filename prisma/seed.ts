@@ -189,7 +189,7 @@ async function main() {
 
   // Booking categories offered on the booking forms
   const categories = [
-    "CHURCH_SERVICE", "WEDDING", "FUNERAL", "MEETING", "CONFERENCE",
+    "CORPORATE", "CHURCH_SERVICE", "WEDDING", "FUNERAL", "MEETING", "CONFERENCE",
     "WORKSHOP", "BIRTHDAY_PARTY", "CONCERT", "REHEARSAL", "OTHER",
   ];
   for (const [sortOrder, slug] of categories.entries()) {

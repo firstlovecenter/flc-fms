@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Layers, Building2, ChevronRight, Tags } from "lucide-react";
+import { Briefcase, Plus, Layers, Building2, ChevronRight, Tags } from "lucide-react";
 import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -46,6 +46,9 @@ export default async function FacilitiesPage() {
                 <Tags size={15} /> Categories
               </Link>
             )}
+            <Link href="/facilities/corporate-prices" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
+              <Briefcase size={15} /> Corporate prices
+            </Link>
             <Link href="/facilities/bulk-slots" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>
               <Layers size={15} /> Bulk slots
             </Link>

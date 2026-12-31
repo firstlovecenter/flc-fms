@@ -1,6 +1,8 @@
 "use client";
 
 import { ceremonyLabel } from "@/lib/ceremony-labels";
+import { CORPORATE_CATEGORY, CorporateDetailsSchema, corporateBookingError } from "@/lib/corporate";
+import CorporateDetailsFields, { EMPTY_CORPORATE_FORM } from "@/components/bookings/CorporateDetailsFields";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createGuestBooking, createPatronBooking, createStaffBooking } from "@/actions/booking.actions";
@@ -17,7 +19,7 @@ import { validateCeremonyCode } from "@/actions/ceremony-code.actions";
 import { formatCurrency } from "@/lib/utils";
 import { DayPicker } from "react-day-picker";
 import { format, addDays } from "date-fns";
-import { ChevronLeft, ArrowRight, Check, Clock, Users, CalendarDays, Heart, Baby, Info } from "lucide-react";
+import { ChevronLeft, ArrowRight, Check, Clock, Users, Briefcase, CalendarDays, Heart, Baby, Info } from "lucide-react";
 import BookingTermsAndFaq from "@/components/bookings/BookingTermsAndFaq";
 import ItemBookingTerms from "@/components/items/ItemBookingTerms";
 import { Button } from "@/components/ui/button";
@@ -90,7 +92,16 @@ function formatTime(time: string): string {
 }
 
 type BookingMode = "guest" | "patron" | "staff";
-type BookingType = "regular" | "wedding" | "naming";
+type BookingType = "corporate" | "regular" | "wedding" | "naming";
+
+const BOOKING_TYPES = [
+  { key: "corporate", label: "Corporate", icon: Briefcase, hint: "Companies & organisations" },
+  { key: "regular", label: "Regular", icon: CalendarDays, hint: "Personal & group events" },
+  { key: "wedding", label: "Wedding", icon: Heart, hint: "Saturdays only" },
+  { key: "naming", label: ceremonyLabel("naming"), icon: Baby, hint: "Saturdays only" },
+] as const;
+
+const NO_VENUES: Facility[] = [];
 
 /** Sentinel select value for a Bishop who isn't on the admin-managed list. */
 const OTHER_BISHOP = "OTHER";
@@ -179,6 +190,8 @@ function BishopPicker({
 
 export default function GuestBookingForm({
   facilities,
+  corporateVenues = NO_VENUES,
+  defaultType = "regular",
   defaultFacilityId,
   mode = "guest",
   currentUserRole,
@@ -195,6 +208,10 @@ export default function GuestBookingForm({
   officeEmail,
 }: {
   facilities: Facility[];
+  /** Venues with a corporate price; `pricePerHour` holds it. */
+  corporateVenues?: Facility[];
+  /** The type chosen on arrival, unless the link is for a ceremony. */
+  defaultType?: "corporate" | "regular";
   defaultFacilityId?: string;
   mode?: BookingMode;
   currentUserRole?: string;
@@ -221,11 +238,14 @@ export default function GuestBookingForm({
   // validated code; in that case the type selector is locked.
   const lockType = initialIsCeremony && !!defaultFacilityId;
   // Staff need ceremony permission to choose Wedding/Naming; guests/patrons always can.
-  const showTypeSelector = !lockType && (mode !== "staff" || allowCeremony);
+  const bookingTypes =
+    mode !== "staff" || allowCeremony
+      ? BOOKING_TYPES
+      : BOOKING_TYPES.filter(({ key }) => key === "corporate" || key === "regular");
   const [bookingType, setBookingType] = useState<BookingType>(
     initialIsCeremony
       ? ((defaultCategory ?? "").toUpperCase() === "NAMING" ? "naming" : "wedding")
-      : "regular",
+      : defaultType,
   );
 
   // Step 1 state — Calendly picker
@@ -285,6 +305,7 @@ export default function GuestBookingForm({
   const [groomName, setGroomName] = useState("");
   const [coupleContact, setCoupleContact] = useState("");
   const [coupleEmail, setCoupleEmail] = useState("");
+  const [corporateForm, setCorporateForm] = useState(EMPTY_CORPORATE_FORM);
   // Naming
   const [fatherName, setFatherName] = useState("");
   const [fatherPhone, setFatherPhone] = useState("");
@@ -326,17 +347,19 @@ export default function GuestBookingForm({
   const [codeError, setCodeError] = useState<string | null>(null);
   const [codeChecking, setCodeChecking] = useState(false);
 
-  const isCeremonyBooking = bookingType !== "regular";
+  const isCorporateBooking = bookingType === "corporate";
+  const isCeremonyBooking = bookingType === "wedding" || bookingType === "naming";
   const ceremonyType: "wedding" | "naming" | null =
     bookingType === "wedding" ? "wedding" : bookingType === "naming" ? "naming" : null;
-  const venueList = isCeremonyBooking ? ceremonyVenues : facilities;
+  const venueList = isCorporateBooking ? corporateVenues : isCeremonyBooking ? ceremonyVenues : facilities;
   const effectiveCeremonyDays = ceremonyDays.length > 0 ? ceremonyDays : fetchedCeremonyDays;
   const resolvedCeremonyCodeId = initialCeremonyCodeId || validatedCodeId;
 
-  // Keep `category` synced to the chosen ceremony type (WEDDING / NAMING).
+  // Keep `category` synced to the types that have one of their own.
   // Regular bookings resolve their category via the facility-categories effect.
   useEffect(() => {
-    if (bookingType === "wedding") setCategory("WEDDING");
+    if (bookingType === "corporate") setCategory(CORPORATE_CATEGORY);
+    else if (bookingType === "wedding") setCategory("WEDDING");
     else if (bookingType === "naming") setCategory("NAMING");
   }, [bookingType]);
 
@@ -371,6 +394,8 @@ export default function GuestBookingForm({
   function handleBookingTypeChange(next: BookingType) {
     if (next === bookingType) return;
     setBookingType(next);
+    setBookingMode("facility-first");
+    setSetupError(null);
     setFacilityId("");
     setSelectedFacility(null);
     setSelectedDate(undefined);
@@ -426,9 +451,9 @@ export default function GuestBookingForm({
   // With a single booking category (e.g. only "General"), auto-selection
   // handles it — so the mode toggle and the category dropdown are hidden and
   // users just pick venue → date → time. They reappear if more categories exist.
-  const showModeToggle = !isCeremonyBooking && publicCategories.length > 1;
+  const showModeToggle = bookingType === "regular" && publicCategories.length > 1;
   const showCategorySelector =
-    !isCeremonyBooking &&
+    bookingType === "regular" &&
     (bookingMode === "category-first"
       ? publicCategories.length > 1
       : categories.length > 1);
@@ -467,13 +492,13 @@ export default function GuestBookingForm({
     setSlots([]);
     setSelectedSlot(null);
 
-    // Ceremony bookings use a fixed category (WEDDING/NAMING) — skip the category
+    // Corporate and ceremony bookings use a fixed category — skip the category
     // fetch, and drop any list left over from a regular venue the visitor looked
     // at first. A stale list would otherwise render the category selector with
     // WEDDING/NAMING selected — a value it never offers, since ceremony pricing
     // rows are inactive — leaving an empty `required` field that silently blocks
     // the whole form from submitting.
-    if (isCeremonyBooking) {
+    if (bookingType !== "regular") {
       setCategories([]);
     } else if (f) {
       getFacilityCategories(f.id).then((res) => {
@@ -496,7 +521,7 @@ export default function GuestBookingForm({
     return () => {
       cancelled = true;
     };
-  }, [facilityId, venueList, isCeremonyBooking]);
+  }, [facilityId, venueList, bookingType]);
 
   useEffect(() => {
     if (bookingMode !== "category-first" || !category || !selectedDate) {
@@ -611,6 +636,18 @@ export default function GuestBookingForm({
     return contactPhone.trim();
   }
 
+  // Guests give their own name above, so the organisation form does not ask again.
+  const corporateDetails = {
+    ...corporateForm,
+    contactName: mode === "guest" ? guestName : corporateForm.contactName,
+  };
+  const corporateProblem = (() => {
+    if (!isCorporateBooking || !selectedFacility) return null;
+    const parsed = CorporateDetailsSchema.safeParse(corporateDetails);
+    if (!parsed.success) return parsed.error.issues[0]?.message ?? "Please check your organisation's details.";
+    return corporateBookingError({ category: CORPORATE_CATEGORY, corporateDetails: parsed.data }, selectedFacility);
+  })();
+
   const usesStaffOwnEmail =
     mode === "staff" &&
     Boolean(currentStaffEmail) &&
@@ -649,6 +686,10 @@ export default function GuestBookingForm({
     }
     if (termsRequired && !agreedToTerms) {
       setError("Please agree to the required terms before submitting.");
+      return;
+    }
+    if (corporateProblem) {
+      setError(corporateProblem);
       return;
     }
     if (isCeremonyBooking && mode !== "staff" && !resolvedCeremonyCodeId) {
@@ -709,6 +750,7 @@ export default function GuestBookingForm({
       acceptedTerms: agreedToTerms ? requiredTerms : [],
       contactEmail: bookingEmail,
       ...(builtCeremonyDetails ? { ceremonyDetails: builtCeremonyDetails } : {}),
+      ...(isCorporateBooking ? { corporateDetails: CorporateDetailsSchema.parse(corporateDetails) } : {}),
       ...(resolvedCeremonyCodeId ? { ceremonyCodeId: resolvedCeremonyCodeId } : {}),
       ...(mode === "staff" ? {
         contactPhone: bookingPhone,
@@ -743,7 +785,9 @@ export default function GuestBookingForm({
         return;
       }
 
-      router.push(mode === "patron" ? "/patron/bookings" : "/bookings");
+      // Staff land on the tab that lists what they just booked.
+      const staffTab = isCeremonyBooking ? "ceremony" : isCorporateBooking ? "corporate" : "regular";
+      router.push(mode === "patron" ? "/patron/bookings" : `/bookings?tab=${staffTab}`);
       router.refresh();
     } catch (submissionError) {
       // A thrown (rather than returned) error still needs to clear the
@@ -783,22 +827,19 @@ export default function GuestBookingForm({
           </div>
         )}
         {/* Booking type selector */}
-        {showTypeSelector && (
-          <div className="px-5 pt-5">
+        {!lockType && (
+          <div className="px-5 py-5">
             <p className="text-sm font-semibold text-[var(--foreground)] mb-2">
               What are you booking?
             </p>
-            <div className="grid grid-cols-3 gap-2">
-              {([
-                { key: "regular", label: "Regular", icon: CalendarDays, hint: "Events & meetings" },
-                { key: "wedding", label: "Wedding", icon: Heart, hint: "Saturdays only" },
-                { key: "naming", label: ceremonyLabel("naming"), icon: Baby, hint: "Saturdays only" },
-              ] as const).map(({ key, label, icon: Icon, hint }) => {
+            <div className="grid grid-cols-2 gap-2 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none">
+              {bookingTypes.map(({ key, label, icon: Icon, hint }) => {
                 const active = bookingType === key;
                 return (
                   <button
                     key={key}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleBookingTypeChange(key)}
                     className={cn(
                       "flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-center transition-colors",
@@ -813,6 +854,26 @@ export default function GuestBookingForm({
                   </button>
                 );
               })}
+            </div>
+          </div>
+        )}
+
+        {isCorporateBooking && corporateVenues.length === 0 && (
+          <div className="px-5 pt-4">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+              {mode === "staff" ? (
+                "No venue has a corporate price yet. Set one under Facilities, Corporate prices."
+              ) : (
+                <>
+                  Corporate bookings are arranged by our office at the moment.{" "}
+                  <ContactOfficeLink
+                    officePhone={officePhone}
+                    officeEmail={officeEmail}
+                    label="Contact our office"
+                    className="font-semibold underline"
+                  />
+                </>
+              )}
             </div>
           </div>
         )}
@@ -913,15 +974,10 @@ export default function GuestBookingForm({
                   value={facilityId}
                   onChange={(e) => setFacilityId(e.target.value)}
                   className="w-full"
-                  disabled={bookingMode === "category-first" && (!category || !selectedDate)}
+                  disabled={venueList.length === 0 || (bookingMode === "category-first" && (!category || !selectedDate))}
                 >
                   <option value="">Choose a venue...</option>
-                  {(isCeremonyBooking
-                    ? ceremonyVenues
-                    : bookingMode === "category-first"
-                    ? bookableFacilities
-                    : facilities
-                  ).map((f) => (
+                  {(bookingMode === "category-first" ? bookableFacilities : venueList).map((f) => (
                     <option key={f.id} value={f.id}>{f.name}</option>
                   ))}
                 </NativeSelect>
@@ -1174,7 +1230,7 @@ export default function GuestBookingForm({
           {estimatedCost !== null && (
             <div className="text-right shrink-0">
               <p className="text-xs mb-0.5 text-[#fff]/50">Estimated</p>
-              <p className={`text-xl font-bold ${estimatedCost === 0 ? "text-emerald-700" : "text-[var(--brand)]"}`}>
+              <p className={`text-xl font-bold ${estimatedCost === 0 ? "text-emerald-400" : "text-[#fff]"}`}>
                 {estimatedCost === 0 ? "FREE" : formatCurrency(estimatedCost)}
               </p>
             </div>
@@ -1299,6 +1355,15 @@ export default function GuestBookingForm({
         </Card>
       )}
 
+      {isCorporateBooking && (
+        <CorporateDetailsFields
+          value={corporateForm}
+          onChange={setCorporateForm}
+          askContactName={mode !== "guest"}
+          capacity={selectedFacility?.capacity}
+        />
+      )}
+
       {/* Event type — never for ceremonies, whose category is fixed by the booking type */}
       {!isCeremonyBooking && categories.length > 1 && (
         <div>
@@ -1325,7 +1390,7 @@ export default function GuestBookingForm({
         <Input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="e.g. Wedding Reception, Corporate Conference"
+          placeholder={isCorporateBooking ? "e.g. Annual staff conference" : "e.g. Birthday party, community meeting"}
           required
         />
       </div>

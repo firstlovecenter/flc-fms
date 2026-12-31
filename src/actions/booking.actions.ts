@@ -1,6 +1,12 @@
 "use server";
 
 import { z } from "zod";
+import {
+  CorporateDetailsSchema,
+  bookerWithOrganisation,
+  corporateBookingError,
+  isCorporateCategory,
+} from "@/lib/corporate";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -45,6 +51,7 @@ const BookingFieldsSchema = z.object({
     .optional()
     .default([]),
   ceremonyDetails: CeremonyDetailsSchema.optional(),
+  corporateDetails: CorporateDetailsSchema.optional(),
   ceremonyCodeId: z.string().optional(),
   contactPhone: z.string().optional(),
   confirmOwnContactEmail: z.boolean().optional().default(false),
@@ -285,6 +292,9 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
   });
   if (!facility) return { error: "The selected venue is no longer available. Please choose another venue." };
 
+  const corporateError = corporateBookingError(validated, facility);
+  if (corporateError) return { error: corporateError };
+
   const missingTerms = getMissingFacilityTerms(facility, validated.acceptedTerms ?? []);
   if (missingTerms.includes("BOOKING_TERMS")) {
     return { error: "You must agree to Booking Terms and Conditions before creating this booking." };
@@ -318,7 +328,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
     return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremonyBooking && dayIsCeremonyDay) {
-    return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
+    return { error: "This date is reserved for ceremony bookings. Please choose a different date." };
   }
 
   // The contact email identifies who this booking is actually for. If it matches an
@@ -442,6 +452,7 @@ export async function createStaffBooking(data: z.input<typeof BookingCreateSchem
         resolvedPricingSource: pricingSource,
         isBillingWaived,
         ceremonyDetails: validated.ceremonyDetails ?? undefined,
+        corporateDetails: validated.corporateDetails ?? undefined,
         status:       autoApproved ? "APPROVED" : "PENDING",
         // A booking that auto-approves has, in effect, been self-approved by its creator.
         ...(autoApproved ? { approvedById: session.sub, approvedAt: new Date() } : {}),
@@ -582,6 +593,9 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
   });
   if (!facility) return { error: "The selected venue is no longer available. Please choose another venue." };
 
+  const corporateError = corporateBookingError(validated, facility);
+  if (corporateError) return { error: corporateError };
+
   const missingTerms = getMissingFacilityTerms(facility, validated.acceptedTerms ?? []);
   if (missingTerms.includes("BOOKING_TERMS")) {
     return { error: "You must agree to Booking Terms and Conditions before creating this booking." };
@@ -615,7 +629,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
     return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
-    return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
+    return { error: "This date is reserved for ceremony bookings. Please choose a different date." };
   }
 
   type TxResult =
@@ -689,6 +703,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
         resolvedUnitPrice: ceremonyPrice ?? amountData.unitPrice,
         resolvedPricingSource: ceremonyPrice != null ? "CEREMONY_CONFIG" : amountData.pricingSource,
         ceremonyDetails: validated.ceremonyDetails ?? undefined,
+        corporateDetails: validated.corporateDetails ?? undefined,
         // A validated ceremony code means payment is already confirmed — no separate approval needed.
         status:       validated.ceremonyCodeId ? "APPROVED" : "PENDING",
       },
@@ -763,7 +778,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
         await Promise.allSettled(
           fms.filter(fm => fm.phone).map(fm => notifyFMBookingPending({
             phone:        fm.phone!,
-            bookedBy:     booking.patron?.name ?? "Patron",
+            bookedBy:     bookerWithOrganisation(booking.patron?.name ?? "Patron", validated.corporateDetails),
             bookingTitle: booking.title,
             facilityName: booking.facility?.name ?? "N/A",
             startTime:    booking.startTime,
@@ -772,7 +787,7 @@ export async function createPatronBooking(data: z.input<typeof BookingCreateSche
       })(),
       sendPushToAllStaff({
         title: "New Booking Pending Approval",
-        body:  `${booking.patron?.name ?? "Patron"} submitted "${booking.title}". Pending your approval.`,
+        body:  `${bookerWithOrganisation(booking.patron?.name ?? "Patron", validated.corporateDetails)} submitted "${booking.title}". Pending your approval.`,
         url:   `/bookings/${booking.id}`,
         tag:   `booking-pending-${booking.id}`,
       }),
@@ -800,6 +815,7 @@ const GuestBookingSchema = z.object({
     .optional()
     .default([]),
   ceremonyDetails: CeremonyDetailsSchema.optional(),
+  corporateDetails: CorporateDetailsSchema.optional(),
   ceremonyCodeId: z.string().optional(),
 }).refine((d) => d.endTime > d.startTime, {
   message: "End time must be after start time",
@@ -828,6 +844,9 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
   const facility = await prisma.facility.findFirst({
     where: { id: validated.facilityId, isActive: true }});
   if (!facility) return { error: "The selected venue is no longer available. Please choose another venue." };
+
+  const corporateError = corporateBookingError(validated, facility);
+  if (corporateError) return { error: corporateError };
 
   const missingTerms = getMissingFacilityTerms(facility, validated.acceptedTerms ?? []);
   if (missingTerms.includes("BOOKING_TERMS")) {
@@ -860,7 +879,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
     return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
-    return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
+    return { error: "This date is reserved for ceremony bookings. Please choose a different date." };
   }
 
   // Find or create a Patron for the guest so booking is payable
@@ -957,6 +976,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
         resolvedUnitPrice: ceremonyPrice ?? amountData.unitPrice,
         resolvedPricingSource: ceremonyPrice != null ? "CEREMONY_CONFIG" : amountData.pricingSource,
         ceremonyDetails: validated.ceremonyDetails ?? undefined,
+        corporateDetails: validated.corporateDetails ?? undefined,
         // A validated ceremony code means payment is already confirmed — no separate approval needed.
         status: validated.ceremonyCodeId ? "APPROVED" : "PENDING",
       },
@@ -1034,7 +1054,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
         await Promise.allSettled(
           fms.filter(fm => fm.phone).map(fm => notifyFMBookingPending({
             phone:        fm.phone!,
-            bookedBy:     validated.guestName,
+            bookedBy:     bookerWithOrganisation(validated.guestName, validated.corporateDetails),
             bookingTitle: booking.title,
             facilityName: booking.facility?.name ?? "N/A",
             startTime:    booking.startTime,
@@ -1043,7 +1063,7 @@ export async function createGuestBooking(data: z.infer<typeof GuestBookingSchema
       })(),
       sendPushToAllStaff({
         title: "New Guest Booking Pending Approval",
-        body:  `${validated.guestName} submitted "${booking.title}". Pending your approval.`,
+        body:  `${bookerWithOrganisation(validated.guestName, validated.corporateDetails)} submitted "${booking.title}". Pending your approval.`,
         url:   `/bookings/${booking.id}`,
         tag:   `booking-pending-${booking.id}`,
       }),
@@ -1338,6 +1358,12 @@ export async function updateBookingByManager(bookingId: string, data: z.input<ty
     return { error: "Only Super Admins can edit bookings after approval." };
   }
 
+  // A corporate booking carries its organisation's details and prices, so it cannot
+  // turn into another kind of booking, nor another kind into it.
+  if (isCorporateCategory(existing.category) !== isCorporateCategory(validated.category)) {
+    return { error: "A booking cannot be switched to or from Corporate. Cancel it and create a new one." };
+  }
+
   const facility = await prisma.facility.findFirstOrThrow({
     where: { id: validated.facilityId, isActive: true },
   });
@@ -1375,7 +1401,7 @@ export async function updateBookingByManager(bookingId: string, data: z.input<ty
     return { error: "Wedding and baby naming ceremony bookings can only be made on designated ceremony days." };
   }
   if (!wantsCeremony && dayIsCeremonyDay) {
-    return { error: "This date is reserved for ceremony bookings. Please choose a different date for a regular booking." };
+    return { error: "This date is reserved for ceremony bookings. Please choose a different date." };
   }
 
   // Wrap conflict check + price computation + update in a transaction with advisory lock

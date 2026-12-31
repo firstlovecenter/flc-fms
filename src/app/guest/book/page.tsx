@@ -5,6 +5,7 @@ import GuestItemBookingForm from "@/components/public/GuestItemBookingForm";
 import PublicShell from "@/components/public/PublicShell";
 import GuestPageHero from "@/components/public/GuestPageHero";
 import { getCeremonyFacilityIds, getCeremonyDays } from "@/actions/ceremony-venue.actions";
+import { getCorporateBookableVenues } from "@/lib/corporate-venues";
 import { getSiteSettings } from "@/actions/site-settings.actions";
 
 import { Card } from "@/components/ui/card";
@@ -147,7 +148,18 @@ export default async function GuestBookPage(props: { searchParams: Promise<Searc
   const pad = (n: number) => String(n).padStart(2, "0");
   const minStartTime = `${minStartDate.getFullYear()}-${pad(minStartDate.getMonth() + 1)}-${pad(minStartDate.getDate())}T${pad(minStartDate.getHours())}:${pad(minStartDate.getMinutes())}`;
 
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, corporateVenues] = await Promise.all([
+    getSiteSettings(),
+    isItemBooking ? [] : getCorporateBookableVenues(),
+  ]);
+  const { facilityId, type } = searchParams;
+  // Corporate leads, unless the link asks for something else or the venue has no corporate price.
+  const defaultType =
+    type === "corporate" || type === "regular"
+      ? type
+      : corporateVenues.some((venue) => !facilityId || venue.id === facilityId)
+        ? "corporate"
+        : "regular";
 
   return (
     <PublicShell
@@ -189,6 +201,8 @@ export default async function GuestBookPage(props: { searchParams: Promise<Searc
           ) : (
             <GuestBookingForm
               facilities={facilities}
+              corporateVenues={corporateVenues}
+              defaultType={defaultType}
               defaultFacilityId={searchParams.facilityId}
               isCeremonyBooking={isCeremonyBooking}
               ceremonyCodeId={searchParams.codeId}

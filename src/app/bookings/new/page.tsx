@@ -2,6 +2,7 @@ import { requirePerm } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import BookingForm from "@/components/bookings/BookingForm";
 import { getCeremonyDays, getCeremonyFacilityIds } from "@/actions/ceremony-venue.actions";
+import { getCorporateBookableVenues } from "@/lib/corporate-venues";
 import { redirect } from "next/navigation";
 import PageHeader from "@/components/layout/PageHeader";
 
@@ -27,7 +28,7 @@ export default async function NewBookingPage(
 
   const ceremonyType = bookingType === "wedding" ? "WEDDING" : bookingType === "naming" ? "NAMING" : null;
 
-  const [ceremonyDays, facilitiesRaw, ceremonyFacilityIds] = await Promise.all([
+  const [ceremonyDays, facilitiesRaw, ceremonyFacilityIds, corporateVenues] = await Promise.all([
     getCeremonyDays(),
     prisma.facility.findMany({
       where: { isActive: true, underMaintenance: false },
@@ -51,6 +52,7 @@ export default async function NewBookingPage(
       orderBy: { name: "asc" },
     }),
     ceremonyType ? getCeremonyFacilityIds(ceremonyType) : Promise.resolve(null),
+    getCorporateBookableVenues(),
   ]);
 
   let facilitiesFiltered = facilitiesRaw;
@@ -72,6 +74,7 @@ export default async function NewBookingPage(
   }));
 
   const titles: Record<string, { title: string; subtitle: string }> = {
+    corporate: { title: "New Corporate Booking", subtitle: "Book a venue for a company or other organisation." },
     regular: { title: "New Booking",          subtitle: "Schedule a facility for staff use." },
     wedding: { title: "New Wedding Booking",  subtitle: "Book a ceremony venue for a wedding directly." },
     naming:  { title: "New Baby Naming Ceremony",   subtitle: "Book a ceremony venue for a baby naming ceremony directly." },
@@ -87,6 +90,8 @@ export default async function NewBookingPage(
       />
       <BookingForm
         facilities={serialized}
+        corporateVenues={corporateVenues}
+        defaultType={bookingType === "corporate" ? "corporate" : "regular"}
         defaultFacilityId={searchParams.facilityId}
         currentUserRole={session.role}
         currentStaffEmail={session.email}

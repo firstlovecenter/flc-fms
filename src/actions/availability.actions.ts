@@ -1,5 +1,6 @@
 "use server";
 
+import { CORPORATE_CATEGORY } from "@/lib/corporate";
 import { prisma } from "@/lib/db/prisma";
 import { bookingOverlapsSlot, toMinutes } from "@/lib/time-utils";
 import { isCeremonyDay, toDateStr } from "@/lib/ceremony-utils";
@@ -590,12 +591,12 @@ export async function getFacilityPricing(
 }
 
 /**
- * Get available categories for a facility
+ * Get available categories for a facility. Corporate is left out: it is its own booking type.
  */
 export async function getFacilityCategories(facilityId: string) {
   try {
     const activeCategorySlugs = await prisma.bookingCategory.findMany({
-      where: { isActive: true },
+      where: { isActive: true, slug: { not: CORPORATE_CATEGORY } },
       select: { slug: true },
     });
 
@@ -636,12 +637,13 @@ export async function getFacilityCategories(facilityId: string) {
 }
 
 /**
- * Get all active booking categories for public booking flows.
+ * Get all active booking categories for public booking flows, except Corporate,
+ * which is its own booking type.
  */
 export async function getPublicBookingCategories() {
   try {
     const categories = await prisma.bookingCategory.findMany({
-      where: { isActive: true },
+      where: { isActive: true, slug: { not: CORPORATE_CATEGORY } },
       select: { slug: true, name: true },
       orderBy: { sortOrder: "asc" },
     });

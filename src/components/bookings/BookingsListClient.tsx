@@ -16,6 +16,7 @@ import CancelBookingButton from "@/components/bookings/CancelBookingButton";
 import CompleteBookingButton from "@/components/bookings/CompleteBookingButton";
 import SendSMSButton from "@/components/bookings/SendSMSButton";
 import DeleteBookingButton from "@/components/bookings/DeleteBookingButton";
+import { corporateFacts, isCorporateCategory, type CorporateDetails } from "@/lib/corporate";
 import { updateBookingByManager } from "@/actions/booking.actions";
 import { RecordSheet, SheetSection, DetailGrid } from "@/components/layout/RecordSheet";
 import { ContactButtons } from "@/components/bookings/booking-list-parts";
@@ -36,6 +37,7 @@ type BookingItem = {
   notes: string | null;
   rejectionReason: string | null;
   bookerName: string;
+  corporate: CorporateDetails | null;
   bookerPhone: string | null;
   bookerEmail: string | null;
   createdByStaffName: string | null;
@@ -114,6 +116,7 @@ export default function BookingsListClient({
         const match =
           b.title.toLowerCase().includes(q) ||
           b.bookerName.toLowerCase().includes(q) ||
+          b.corporate?.organisationName.toLowerCase().includes(q) ||
           (b.bookerPhone && b.bookerPhone.includes(q)) ||
           b.facilityName.toLowerCase().includes(q) ||
           (b.notes && b.notes.toLowerCase().includes(q));
@@ -162,10 +165,16 @@ export default function BookingsListClient({
     notes: "",
   });
 
-  const formFacility = facilities.find((f) => f.id === form.facilityId) ?? null;
-  const formCategories = formFacility
-    ? categories.filter((c) => formFacility.categories.includes(c.slug))
-    : categories;
+  /** What an edited booking may become: corporate bookings stay corporate, and others never turn into one. */
+  function categoriesAt(facilityId: string) {
+    const facility = facilities.find((f) => f.id === facilityId);
+    return categories.filter(
+      ({ slug }) =>
+        isCorporateCategory(slug) === isCorporateCategory(selected?.category) &&
+        (!facility || facility.categories.includes(slug)),
+    );
+  }
+  const formCategories = categoriesAt(form.facilityId);
 
   function openModal(booking: BookingItem) {
     setSelectedId(booking.id);
@@ -371,7 +380,7 @@ export default function BookingsListClient({
             facility: b.facilityName,
             startTime: b.startTime,
             endTime: b.endTime,
-            booker: b.bookerName,
+            booker: b.corporate?.organisationName ?? b.bookerName,
             bookerNote: b.createdByStaffName ? `Booked by ${b.createdByStaffName}` : "Patron request",
             phone: b.bookerPhone,
             amount: b.totalAmount,
@@ -448,6 +457,12 @@ export default function BookingsListClient({
                   />
                 </SheetSection>
 
+                {selected.corporate && (
+                  <SheetSection title="Organisation">
+                    <DetailGrid items={corporateFacts(selected.corporate)} />
+                  </SheetSection>
+                )}
+
                 <SheetSection title="Booker">
                   <DetailGrid
                     items={[
@@ -500,8 +515,7 @@ export default function BookingsListClient({
                   <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Facility</Label>
                   <select className={selectClassName} value={form.facilityId} onChange={(e) => {
                       const fid = e.target.value;
-                      const fac = facilities.find((f) => f.id === fid) ?? null;
-                      const cats = fac ? categories.filter((c) => fac.categories.includes(c.slug)) : categories;
+                      const cats = categoriesAt(fid);
                       setForm((f) => ({ ...f, facilityId: fid, category: cats.length === 1 ? cats[0].slug : "" }));
                     }}>
                     <option value="">Select facility...</option>
