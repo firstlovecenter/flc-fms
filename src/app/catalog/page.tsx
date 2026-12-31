@@ -27,7 +27,7 @@ const COPY: Record<CatalogView, { title: string; subtitle: string; heading: stri
     title: "Host your corporate event",
     subtitle: "Venues for company meetings, conferences, training, launches and dinners. Pick one, choose a time and send your request.",
     heading: "Corporate venues",
-    hint: "Donations are for one time slot, with air conditioning included.",
+    hint: "Donations are per hour or for the full day, with air conditioning included.",
     one: "venue",
     many: "venues",
   },

@@ -112,7 +112,7 @@ export default async function PublicHomePage() {
             </ul>
             {corporateFrom !== null && (
               <p className="mt-6 text-sm text-stone-500">
-                Donations from <strong className="text-lg text-stone-900">{formatCurrency(corporateFrom)}</strong> for one time slot, air conditioning included
+                Donations from <strong className="text-lg text-stone-900">{formatCurrency(corporateFrom)}</strong> per hour, air conditioning included
               </p>
             )}
             <Link

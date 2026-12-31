@@ -1,6 +1,7 @@
 "use server";
 
 import { CORPORATE_CATEGORY } from "@/lib/corporate";
+import { corporateFullDay } from "@/lib/corporate-hours";
 import { prisma } from "@/lib/db/prisma";
 import { bookingOverlapsSlot, toMinutes } from "@/lib/time-utils";
 import { isCeremonyDay, toDateStr } from "@/lib/ceremony-utils";
@@ -51,6 +52,25 @@ function slotStartsBeforeLeadTime(date: Date, slotStartTime: string, leadTimeHou
   const slotStart = new Date(date);
   slotStart.setHours(h, m, 0, 0);
   return slotStart.getTime() < addHours(new Date(), leadTimeHours).getTime();
+}
+
+/**
+ * When a venue is taken on a day, in minutes since that day's midnight. Reaches
+ * into the next day, because corporate hours can run past midnight.
+ */
+async function busyRanges(facilityId: string, startOfDay: Date) {
+  const bookings = await prisma.booking.findMany({
+    where: {
+      facilityId,
+      deletedAt: null,
+      status: { in: ["PENDING", "APPROVED"] },
+      startTime: { lt: addHours(startOfDay, 48) },
+      endTime: { gt: startOfDay },
+    },
+    select: { startTime: true, endTime: true },
+  });
+  const minutes = (time: Date) => (time.getTime() - startOfDay.getTime()) / 60_000;
+  return bookings.map(({ startTime, endTime }) => ({ start: minutes(startTime), end: minutes(endTime) }));
 }
 
 /**
@@ -280,6 +300,20 @@ export async function getFacilityAvailability(
     return {
       success: true,
       slots: slotsWithAvailability,
+      corporate:
+        category === CORPORATE_CATEGORY
+          ? {
+              windows: slotsWithAvailability.map(({ startTime, endTime, maxBookings, effectivePricePerHour }) => ({
+                startTime,
+                endTime,
+                maxBookings,
+                hourly: effectivePricePerHour,
+              })),
+              fullDay: corporateFullDay(categoryPricing2, dayOfWeek),
+              busy: await busyRanges(facilityId, startOfDay),
+              earliest: Math.ceil((addHours(new Date(), leadTimeHours).getTime() - startOfDay.getTime()) / 60_000),
+            }
+          : null,
       hasFlexibleSlots: slotsWithAvailability.some((s) => s.isFlexible),
       hasStrictSlots: slotsWithAvailability.some((s) => !s.isFlexible),
     };

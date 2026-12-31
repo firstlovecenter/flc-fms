@@ -2,12 +2,14 @@
 
 import { z } from "zod";
 import {
+  CORPORATE_CATEGORY,
   CorporateDetailsSchema,
   bookerWithOrganisation,
   corporateBookingError,
   isCorporateCategory,
 } from "@/lib/corporate";
 import { acArrangement, needsAc } from "@/lib/air-conditioning";
+import { corporateDonation, corporateFullDay, rangeOf } from "@/lib/corporate-hours";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -178,6 +180,9 @@ async function findApplicableTimeSlot(
  *  2. slot.pricePerHourOverride → use override rate
  *  3. FacilityPricing.price → use category base rate
  *  4. FacilityPricing.freeDays → zero out if booking day is in freeDays
+ *
+ * Every category is a flat amount for one slot, except Corporate, which is by
+ * the hour or for the full day.
  */
 async function computeConfiguredBookingAmount(
   db: Tx | typeof prisma,
@@ -202,6 +207,8 @@ async function computeConfiguredBookingAmount(
   if (!activeCategory) return { error: "This booking category is no longer available." as const };
   if (!pricing) return { error: "No donation set for this booking category." as const };
 
+  if (isCorporateCategory(category)) return computeCorporateAmount(db, facilityId, pricing, startTime, endTime);
+
   const slot = await findApplicableTimeSlot(db, facilityId, category, startTime, endTime);
   if (!slot) return { error: "No category-specific slot mapping found for the selected date/time." as const };
 
@@ -222,6 +229,34 @@ async function computeConfiguredBookingAmount(
   const pricingSource = slot.pricePerHourOverride != null ? "SLOT_OVERRIDE" as const : "CATEGORY_BASE" as const;
 
   return { totalAmount: baseAmount, unitPrice: baseAmount, pricingSource };
+}
+
+async function computeCorporateAmount(
+  db: Tx | typeof prisma,
+  facilityId: string,
+  pricing: { price: unknown; fullDayPrice: unknown; freeDays: number[] },
+  startTime: Date,
+  endTime: Date,
+) {
+  const dayOfWeek = startTime.getDay();
+  const slots = await db.facilityTimeSlot.findMany({
+    where: { facilityId, category: CORPORATE_CATEGORY, dayOfWeek, isActive: true },
+  });
+  const free = pricing.freeDays.includes(dayOfWeek);
+  const donation = corporateDonation(
+    {
+      windows: slots.map((slot) => ({
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        maxBookings: slot.maxBookings,
+        hourly: free || slot.isFree ? 0 : Number(slot.pricePerHourOverride ?? pricing.price),
+      })),
+      fullDay: corporateFullDay(pricing, dayOfWeek),
+    },
+    rangeOf(startTime, endTime),
+  );
+  if ("error" in donation) return { error: donation.error };
+  return { totalAmount: donation.total, unitPrice: donation.unit, pricingSource: donation.source };
 }
 
 /**
@@ -1369,8 +1404,9 @@ export async function updateBookingByManager(bookingId: string, data: z.input<ty
     where: { id: validated.facilityId, isActive: true },
   });
 
-  // Re-validate terms whenever the facility may have changed
-  const missingTerms = getMissingFacilityTerms(facility, validated.acceptedTerms ?? []);
+  // The booker agreed to this venue's terms when they booked: ask again only for another venue.
+  const missingTerms =
+    facility.id === existing.facilityId ? [] : getMissingFacilityTerms(facility, validated.acceptedTerms ?? []);
   if (missingTerms.includes("BOOKING_TERMS")) {
     return { error: "You must agree to Booking Terms and Conditions before updating this booking." };
   }

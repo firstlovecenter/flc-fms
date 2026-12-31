@@ -13,8 +13,9 @@ type CorporateVenue = {
   images: string[];
   amenities: string[];
   underMaintenance: boolean;
-  /** For one time slot; null until staff set it. */
+  /** For one hour; null until staff set it. */
   price: number | null;
+  fullDayPrice: number | null;
 };
 
 export default function CorporateCatalog({
@@ -58,7 +59,12 @@ export default function CorporateCatalog({
                   ) : (
                     <>
                       {formatCurrency(venue.price)}
-                      <span className="block text-xs font-normal text-stone-500">donation for one time slot</span>
+                      <span className="font-normal text-stone-500"> per hour</span>
+                      {venue.fullDayPrice !== null && (
+                        <span className="block text-xs font-normal text-stone-500">
+                          {formatCurrency(venue.fullDayPrice)} for the full day
+                        </span>
+                      )}
                     </>
                   )}
                 </span>

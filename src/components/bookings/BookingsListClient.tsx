@@ -16,7 +16,7 @@ import CancelBookingButton from "@/components/bookings/CancelBookingButton";
 import CompleteBookingButton from "@/components/bookings/CompleteBookingButton";
 import SendSMSButton from "@/components/bookings/SendSMSButton";
 import DeleteBookingButton from "@/components/bookings/DeleteBookingButton";
-import { AC_AMOUNT_NOTE, acArrangement } from "@/lib/air-conditioning";
+import { amountNote } from "@/lib/air-conditioning";
 import { corporateFacts, isCorporateCategory, type CorporateDetails } from "@/lib/corporate";
 import { updateBookingByManager } from "@/actions/booking.actions";
 import { RecordSheet, SheetSection, DetailGrid } from "@/components/layout/RecordSheet";
@@ -32,6 +32,8 @@ type BookingItem = {
   category: string;
   status: string;
   totalAmount: number;
+  resolvedUnitPrice: number;
+  resolvedPricingSource: string;
   acRequested: boolean;
   startTime: string;
   endTime: string;
@@ -217,6 +219,8 @@ export default function BookingsListClient({
         startTime: new Date(form.startTime),
         endTime: new Date(form.endTime),
         notes: form.notes || undefined,
+        // The form does not ask about AC, so keep what the booker chose.
+        useAirConditioner: selected.acRequested,
       });
 
       if ("error" in result && result.error) {
@@ -244,6 +248,8 @@ export default function BookingsListClient({
                 endTime: new Date(updated.endTime).toISOString(),
                 notes: updated.notes ?? null,
                 totalAmount: Number(updated.totalAmount),
+                resolvedUnitPrice: Number(updated.resolvedUnitPrice),
+                resolvedPricingSource: updated.resolvedPricingSource,
                 status: updated.status,
               }
             : b,
@@ -437,7 +443,7 @@ export default function BookingsListClient({
                   <p className="text-xs text-[var(--muted-foreground)]">Donation</p>
                   <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--foreground)]">{formatCurrency(selected.totalAmount)}</p>
                   <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
-                    {AC_AMOUNT_NOTE[acArrangement(selected)]}
+                    {amountNote(selected)}
                   </p>
                 </div>
 

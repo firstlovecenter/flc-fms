@@ -95,17 +95,20 @@ model Facility {
 }
 
 model FacilityPricing {
-  id          String             @id @default(cuid())
-  facilityId  String
-  category    String
-  price       Decimal            @db.Decimal(10, 2)
-  description String?
-  isActive    Boolean            @default(true)
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
-  freeDays    Int[]              @default([])
-  facility    Facility           @relation(fields: [facilityId], references: [id], onDelete: Cascade)
-  timeSlots   FacilityTimeSlot[]
+  id           String             @id @default(cuid())
+  facilityId   String
+  category     String
+  /// One hour for the CORPORATE category; one time slot for every other.
+  price        Decimal            @db.Decimal(10, 2)
+  /// CORPORATE only: the donation for the whole day. Null when not offered.
+  fullDayPrice Decimal?           @db.Decimal(10, 2)
+  description  String?
+  isActive     Boolean            @default(true)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  freeDays     Int[]              @default([])
+  facility     Facility           @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  timeSlots    FacilityTimeSlot[]
 
   @@unique([facilityId, category])
   @@index([facilityId, isActive])
@@ -194,26 +197,26 @@ model Booking {
 }
 
 model BookableItem {
-  id                       String            @id @default(cuid())
+  id                       String             @id @default(cuid())
   name                     String
   description              String?
-  unit                     String            @default("piece")
-  requiresBookingTerms     Boolean           @default(false)
-  requiresItemBookingTerms Boolean           @default(true)
-  pricePerUnit             Decimal           @db.Decimal(10, 2)
-  quantity                 Int               @default(1)
+  unit                     String             @default("piece")
+  requiresBookingTerms     Boolean            @default(false)
+  requiresItemBookingTerms Boolean            @default(true)
+  pricePerUnit             Decimal            @db.Decimal(10, 2)
+  quantity                 Int                @default(1)
   images                   String[]
   tags                     String[]
-  isActive                 Boolean           @default(true)
-  sortOrder                Int               @default(0)
-  createdAt                DateTime          @default(now())
-  updatedAt                DateTime          @updatedAt
+  isActive                 Boolean            @default(true)
+  sortOrder                Int                @default(0)
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
   bookingLines             BookingLineItem[]
   bundleComponents         BundleComponent[]
   /// false = staff/department-only: hidden from the public catalog and guest booking.
-  isPublic                 Boolean           @default(true)
+  isPublic                 Boolean            @default(true)
   storeroomId              String?
-  storeroom                Storeroom?        @relation(fields: [storeroomId], references: [id])
+  storeroom                Storeroom?         @relation(fields: [storeroomId], references: [id])
   handoverLines            ItemHandoverLine[]
 
   @@index([isActive])
@@ -246,32 +249,32 @@ model Storeroom {
 
 /// One pickup or one return of a booking's items at one storeroom.
 model ItemHandover {
-  id             String             @id @default(cuid())
-  bookingId      String
-  storeroomId    String
-  type           HandoverType
-  name           String
-  phone          String
-  remarks        String?
-  photos         String[]
+  id            String             @id @default(cuid())
+  bookingId     String
+  storeroomId   String
+  type          HandoverType
+  name          String
+  phone         String
+  remarks       String?
+  photos        String[]
   /// Booker reported damaged/incomplete items.
-  reportedIssue  Boolean            @default(false)
-  codeSentAt     DateTime?
+  reportedIssue Boolean            @default(false)
+  codeSentAt    DateTime?
   // ── Staff verification (returns only) ──
-  verifiedById   String?
-  verifiedAt     DateTime?
-  verifiedNote   String?
+  verifiedById  String?
+  verifiedAt    DateTime?
+  verifiedNote  String?
   /// Staff found a problem on inspection.
-  staffIssue     Boolean            @default(false)
-  resolvedById   String?
-  resolvedAt     DateTime?
-  resolvedNote   String?
-  createdAt      DateTime           @default(now())
-  booking        Booking            @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  storeroom      Storeroom          @relation(fields: [storeroomId], references: [id])
-  verifiedBy     User?              @relation("HandoverVerifiedBy", fields: [verifiedById], references: [id])
-  resolvedBy     User?              @relation("HandoverResolvedBy", fields: [resolvedById], references: [id])
-  lines          ItemHandoverLine[]
+  staffIssue    Boolean            @default(false)
+  resolvedById  String?
+  resolvedAt    DateTime?
+  resolvedNote  String?
+  createdAt     DateTime           @default(now())
+  booking       Booking            @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  storeroom     Storeroom          @relation(fields: [storeroomId], references: [id])
+  verifiedBy    User?              @relation("HandoverVerifiedBy", fields: [verifiedById], references: [id])
+  resolvedBy    User?              @relation("HandoverResolvedBy", fields: [resolvedById], references: [id])
+  lines         ItemHandoverLine[]
 
   @@unique([bookingId, storeroomId, type])
   @@index([storeroomId, createdAt])

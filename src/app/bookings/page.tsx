@@ -211,6 +211,8 @@ export default async function BookingsPage(
       category:        b.category,
       status:          b.status,
       totalAmount:     Number(b.totalAmount),
+      resolvedUnitPrice: Number(b.resolvedUnitPrice),
+      resolvedPricingSource: b.resolvedPricingSource,
       acRequested:     b.acRequested,
       startTime:       b.startTime.toISOString(),
       endTime:         b.endTime.toISOString(),

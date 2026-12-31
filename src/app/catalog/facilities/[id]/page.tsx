@@ -30,7 +30,7 @@ const getVenue = cache((id: string) =>
       availableTo: true,
       underMaintenance: true,
       maintenanceEndsAt: true,
-      pricing: { where: { isActive: true }, select: { category: true, price: true } },
+      pricing: { where: { isActive: true }, select: { category: true, price: true, fullDayPrice: true } },
     },
   })
 );
@@ -70,9 +70,8 @@ export default async function PublicFacilityDetailPage({ params }: Props) {
     .filter((p) => !isCorporateCategory(p.category))
     .map((p) => Number(p.price))
     .filter((price) => price > 0);
-  const corporatePrice = corporateOpen
-    ? Number(venue.pricing.find((p) => isCorporateCategory(p.category))?.price ?? 0)
-    : 0;
+  const corporate = corporateOpen ? venue.pricing.find((p) => isCorporateCategory(p.category)) : undefined;
+  const corporatePrice = Number(corporate?.price ?? 0);
   const priceFrom = prices.length > 0 ? Math.min(...prices) : null;
   const closed = venue.underMaintenance && !(venue.maintenanceEndsAt && venue.maintenanceEndsAt < now);
   const [cover, ...photos] = venue.images;
@@ -125,7 +124,13 @@ export default async function PublicFacilityDetailPage({ params }: Props) {
           {corporatePrice > 0 && (
             <p className="mt-4 border-t border-stone-200 pt-4 text-sm text-stone-600">
               Corporate events:{" "}
-              <strong className="text-stone-900">{formatCurrency(corporatePrice)}</strong> donation for one time slot, air conditioning included
+              <strong className="text-stone-900">{formatCurrency(corporatePrice)}</strong> donation per hour
+              {corporate?.fullDayPrice ? (
+                <>
+                  , or <strong className="text-stone-900">{formatCurrency(Number(corporate.fullDayPrice))}</strong> for the full day
+                </>
+              ) : null}
+              . Air conditioning included.
             </p>
           )}
           {closed ? (

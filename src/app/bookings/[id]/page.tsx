@@ -1,5 +1,5 @@
 import { ceremonyLabel } from "@/lib/ceremony-labels";
-import { AC_AMOUNT_NOTE, AC_FACT, acArrangement } from "@/lib/air-conditioning";
+import { AC_FACT, acArrangement, amountNote } from "@/lib/air-conditioning";
 import { corporateFacts, readCorporateDetails } from "@/lib/corporate";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -213,7 +213,7 @@ export default async function BookingDetailPage(props: { params: Promise<{ id: s
             label="Donation"
             value={formatCurrency(Number(booking.totalAmount))}
             icon={<Wallet />}
-            sub={AC_AMOUNT_NOTE[acArrangement(booking)]}
+            sub={amountNote(booking)}
           />
 
           {hasActions && (

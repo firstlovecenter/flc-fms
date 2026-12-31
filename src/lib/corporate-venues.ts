@@ -47,7 +47,7 @@ export async function getCorporateBookableVenues() {
   }));
 }
 
-/** Every open venue for the corporate listing. `price` is null until staff set one. */
+/** Every open venue for the corporate listing. `price` is for one hour, null until staff set it. */
 export async function getCorporateListing() {
   if (!(await isCorporateBookingOpen())) return [];
 
@@ -63,13 +63,17 @@ export async function getCorporateListing() {
       underMaintenance: true,
       pricing: {
         where: { category: CORPORATE_CATEGORY, isActive: true, price: { gt: 0 } },
-        select: { price: true },
+        select: { price: true, fullDayPrice: true },
       },
     },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
   });
 
   return venues
-    .map(({ pricing, ...venue }) => ({ ...venue, price: pricing[0] ? Number(pricing[0].price) : null }))
+    .map(({ pricing: [pricing], ...venue }) => ({
+      ...venue,
+      price: pricing ? Number(pricing.price) : null,
+      fullDayPrice: pricing?.fullDayPrice ? Number(pricing.fullDayPrice) : null,
+    }))
     .sort((a, b) => Number(a.price === null) - Number(b.price === null));
 }

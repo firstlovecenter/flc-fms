@@ -132,7 +132,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     {
       question: "Is a donation needed to use Benson Idahosa Hall, T. L. Osborn Hall, glass offices, second floor, or Engedi?",
       answer:
-        "No donation is needed for meetings and group gatherings. Corporate events have a set donation, shown on each venue, with AC included. For other bookings, the AC donation is made in cash before the meeting: Benson Idahosa Hall and T. L. Osborn Hall GHS 100/hour, Glass Offices GHS 50/hour.",
+        "No donation is needed for meetings and group gatherings. Corporate events have a donation per hour or for the full day, shown on each venue, with AC included. For other bookings, the AC donation is made in cash before the meeting: Benson Idahosa Hall and T. L. Osborn Hall GHS 100/hour, Glass Offices GHS 50/hour.",
     },
     {
       question: "When should I expect booking confirmation?",

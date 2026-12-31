@@ -33,6 +33,8 @@ import { isOvernight } from "@/lib/time-utils";
 import { MAX_BOOKING_ADVANCE_DAYS, MAX_CEREMONY_BOOKING_ADVANCE_DAYS } from "@/lib/booking-window";
 import { Card } from "@/components/ui/card";
 import ContactOfficeLink from "@/components/public/ContactOfficeLink";
+import CorporateTimePicker, { type CorporateAvailability, type CorporateChoice } from "@/components/public/CorporateTimePicker";
+import { clockTime } from "@/lib/corporate-hours";
 
 import "react-day-picker/dist/style.css";
 
@@ -209,7 +211,7 @@ export default function GuestBookingForm({
   officeEmail,
 }: {
   facilities: Facility[];
-  /** Venues with a corporate price; `pricePerHour` holds it. */
+  /** Venues with a corporate donation set; `pricePerHour` holds the hourly one. */
   corporateVenues?: Facility[];
   /** The type chosen on arrival, unless the link is for a ceremony. */
   defaultType?: "corporate" | "regular";
@@ -258,8 +260,11 @@ export default function GuestBookingForm({
   const [category, setCategory] = useState<string>("");
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
   const [slots, setSlots] = useState<TimeSlot[]>([]);
+  /** Corporate bookings only: companies choose their own hours instead of a slot. */
+  const [corporateDay, setCorporateDay] = useState<CorporateAvailability | null>(null);
+  const [corporateChoice, setCorporateChoice] = useState<CorporateChoice | null>(null);
   const [slotsLoading, setSlotsLoading] = useState(false);
-  const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
+  const [regularSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
   /** null until the booker answers the required Yes/No AC question */
   const [useAirConditioner, setUseAirConditioner] = useState<boolean | null>(null);
   // Allow FM, Booking Manager, and Super Admin to book on Mondays (all booking modes)
@@ -492,6 +497,8 @@ export default function GuestBookingForm({
 
     setSlots([]);
     setSelectedSlot(null);
+    setCorporateDay(null);
+    setCorporateChoice(null);
 
     // Corporate and ceremony bookings use a fixed category — skip the category
     // fetch, and drop any list left over from a regular venue the visitor looked
@@ -551,12 +558,21 @@ export default function GuestBookingForm({
   useEffect(() => {
     if (!selectedDate || !facilityId || !category) return;
 
+    // Dates can be changed faster than they load: only the last one may show.
+    let cancelled = false;
     setSlotsLoading(true);
     setSelectedSlot(null);
+    setCorporateDay(null);
+    setCorporateChoice(null);
 
     // Ceremonies use dedicated WEDDING/NAMING time slots (configured by staff),
     // booked at the venue's flat ceremony rate.
-    const fetchSlots = isCeremonyBooking
+    const fetchSlots: Promise<{
+      success: boolean;
+      slots?: TimeSlot[];
+      error?: string;
+      corporate?: CorporateAvailability | null;
+    }> = isCeremonyBooking
       ? getCeremonyAvailability(
           facilityId,
           selectedDate,
@@ -580,19 +596,36 @@ export default function GuestBookingForm({
 
     fetchSlots
       .then((res) => {
+        if (cancelled) return;
         if (res.success) {
           setSlots(res.slots || []);
+          setCorporateDay(res.corporate ?? null);
         } else {
           setSlots([]);
           setSetupError(res.error ?? "We couldn't load time slots for this date. Please choose another date or try again.");
         }
       })
       .catch(() => {
+        if (cancelled) return;
         setSlots([]);
         setSetupError("We couldn't load time slots. Check your connection and try again.");
       })
-      .finally(() => setSlotsLoading(false));
+      .finally(() => {
+        if (!cancelled) setSlotsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [selectedDate, facilityId, category, isCeremonyBooking, canBookMondays, bypassLeadTime]);
+
+  /** The chosen start and end, whichever way they were picked. */
+  const selectedSlot = isCorporateBooking
+    ? corporateChoice && {
+        startTime: clockTime(corporateChoice.range.start),
+        endTime: clockTime(corporateChoice.range.end),
+      }
+    : regularSlot;
 
   // Compute estimated cost from selected slot (AC is cash-only at Front Office — not billed online)
   const estimatedCost = (() => {
@@ -600,8 +633,9 @@ export default function GuestBookingForm({
       const flat = selectedFacility?.flatPrice ?? ceremonyFlatPrice;
       return flat != null ? Number(flat) : null;
     }
-    if (!selectedSlot) return null;
-    return selectedSlot.isFree ? 0 : selectedSlot.effectivePricePerHour;
+    if (isCorporateBooking) return corporateChoice?.donation.total ?? null;
+    if (!regularSlot) return null;
+    return regularSlot.isFree ? 0 : regularSlot.effectivePricePerHour;
   })();
 
   const disabledDays = [
@@ -993,7 +1027,7 @@ export default function GuestBookingForm({
             <h2 className="font-display font-bold text-[var(--foreground)] text-2xl tracking-tight">
               {selectedFacility.name}
             </h2>
-            <p className="text-sm text-[var(--muted-foreground)] mt-1">Select a date and available time slot</p>
+            <p className="text-sm text-[var(--muted-foreground)] mt-1">{isCorporateBooking ? "Select a date, then your hours or the full day" : "Select a date and available time slot"}</p>
           </div>
         )}
 
@@ -1009,7 +1043,7 @@ export default function GuestBookingForm({
               <DayPicker
                 mode="single"
                 selected={selectedDate}
-                onSelect={(date) => { setSelectedDate(date); setSelectedSlot(null); }}
+                onSelect={(date) => { setSelectedDate(date); setSelectedSlot(null); setCorporateChoice(null); }}
                 disabled={disabledDays}
                 fromDate={addDays(new Date(), 1)}
                 toDate={addDays(new Date(), isCeremonyBooking ? MAX_CEREMONY_BOOKING_ADVANCE_DAYS : 90)}
@@ -1049,6 +1083,14 @@ export default function GuestBookingForm({
                         <div key={i} className="h-12 rounded-xl animate-pulse bg-[#f3f4f6] " />
                       ))}
                     </div>
+                  ) : isCorporateBooking && corporateDay ? (
+                    <CorporateTimePicker
+                      key={`${selectedFacility.id}-${toDateStr(selectedDate)}`}
+                      day={corporateDay}
+                      chosen={corporateChoice}
+                      onChoose={setCorporateChoice}
+                      formatTime={formatTime}
+                    />
                   ) : slots.length === 0 ? (
                     <div className="text-center py-10">
                       <p className="text-sm text-[var(--muted-foreground)] ">No slots available for this day.</p>
@@ -1056,7 +1098,7 @@ export default function GuestBookingForm({
                   ) : (
                     <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
                       {slots.map((slot) => {
-                        const isSelected = selectedSlot?.id === slot.id;
+                        const isSelected = regularSlot?.id === slot.id;
                         return (
                           <button
                             key={slot.id}
@@ -1183,7 +1225,7 @@ export default function GuestBookingForm({
                 : !selectedDate
                 ? "Pick a date to continue"
                 : !selectedSlot
-                ? "Pick a time slot"
+                ? isCorporateBooking ? "Choose your hours or the full day" : "Pick a time slot"
                 : `${format(selectedDate, "MMM d")} - ${formatTime(selectedSlot.startTime)} to ${formatTime(selectedSlot.endTime)}`}
             </p>
             <Button

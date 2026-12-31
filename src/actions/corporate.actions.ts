@@ -7,16 +7,25 @@ import { requirePerm } from "@/lib/auth/guards";
 import { auditLog } from "@/lib/audit";
 import { CORPORATE_CATEGORY } from "@/lib/corporate";
 
-/** Regular bookings' category, whose hours a venue's first corporate slots copy. */
-const REGULAR_CATEGORY = "GENERAL";
+const DonationSchema = z.number().positive("Donations must be more than 0.").max(99_999_999.99).multipleOf(0.01).nullable();
 
 const PriceRowSchema = z
   .object({
     facilityId: z.string().min(1),
-    price: z.number().positive("Donations must be more than 0.").max(99_999_999.99).multipleOf(0.01).nullable(),
+    /** For one hour. */
+    price: DonationSchema,
+    /** For the whole day; null when the venue does not offer that. */
+    fullDayPrice: DonationSchema,
     offered: z.boolean(),
   })
-  .refine((row) => !row.offered || row.price !== null, "Set a donation before offering a venue to companies.");
+  .refine((row) => !row.offered || row.price !== null, "Set a donation per hour before offering a venue to companies.")
+  .refine(
+    ({ price, fullDayPrice }) => fullDayPrice === null || (price !== null && fullDayPrice >= price),
+    "A full day donation needs a donation per hour, and cannot be less than it.",
+  );
+
+type SavedPrice = { price: number; fullDayPrice: number | null; isActive: boolean };
+const amountOrNull = (amount: unknown) => (amount === null ? null : Number(amount));
 
 const PriceListSchema = z.array(PriceRowSchema).min(1).max(500);
 
@@ -29,7 +38,7 @@ export async function getCorporatePriceList() {
       id: true,
       name: true,
       capacity: true,
-      pricing: { where: { category: CORPORATE_CATEGORY }, select: { price: true, isActive: true } },
+      pricing: { where: { category: CORPORATE_CATEGORY }, select: { price: true, fullDayPrice: true, isActive: true } },
       _count: { select: { timeSlots: { where: { category: CORPORATE_CATEGORY, isActive: true } } } },
     },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -37,6 +46,7 @@ export async function getCorporatePriceList() {
   return venues.map(({ pricing: [pricing], _count, ...venue }) => ({
     ...venue,
     price: pricing ? Number(pricing.price) : null,
+    fullDayPrice: pricing ? amountOrNull(pricing.fullDayPrice) : null,
     offered: pricing?.isActive ?? false,
     slotCount: _count.timeSlots,
   }));
@@ -44,8 +54,10 @@ export async function getCorporatePriceList() {
 
 /**
  * Saves the rows staff changed, all or none. A venue offered for the first time
- * takes its regular opening hours as its corporate time slots, so it can be
- * booked straight away; staff can change those on the venue's time slots page.
+ * gets corporate hours for each day it opens, from its opening to its closing
+ * time, so it can be booked straight away; staff can change those hours on the
+ * venue's time slots page. Regular slots are not copied: they are short, fixed
+ * windows, mostly in the evening, and companies book by the hour.
  */
 export async function saveCorporatePrices(input: z.input<typeof PriceListSchema>) {
   const session = await requirePerm("facilities:manage");
@@ -64,15 +76,18 @@ export async function saveCorporatePrices(input: z.input<typeof PriceListSchema>
       (
         await tx.facilityPricing.findMany({
           where: { facilityId: { in: ids }, category: CORPORATE_CATEGORY },
-          select: { facilityId: true, price: true, isActive: true },
+          select: { facilityId: true, price: true, fullDayPrice: true, isActive: true },
         })
-      ).map((p) => [p.facilityId, { price: Number(p.price), isActive: p.isActive }]),
+      ).map((p): [string, SavedPrice] => [
+        p.facilityId,
+        { price: Number(p.price), fullDayPrice: amountOrNull(p.fullDayPrice), isActive: p.isActive },
+      ]),
     );
-    const saved: { facilityId: string; before: { price: number; isActive: boolean } | undefined; after: { price: number; isActive: boolean } }[] = [];
+    const saved: { facilityId: string; before: SavedPrice | undefined; after: SavedPrice }[] = [];
 
-    for (const { facilityId, price, offered } of rows) {
+    for (const { facilityId, price, fullDayPrice, offered } of rows) {
       const before = existing.get(facilityId);
-      const after = { price: price ?? before?.price ?? 0, isActive: offered };
+      const after = { price: price ?? before?.price ?? 0, fullDayPrice, isActive: offered };
       if (!before && price === null) continue;
 
       await tx.facilityPricing.upsert({
@@ -86,12 +101,21 @@ export async function saveCorporatePrices(input: z.input<typeof PriceListSchema>
       const hadSlots = await tx.facilityTimeSlot.count({ where: { facilityId, category: CORPORATE_CATEGORY } });
       if (!offered || hadSlots > 0) continue;
 
-      const regular = await tx.facilityTimeSlot.findMany({
-        where: { facilityId, category: REGULAR_CATEGORY, isActive: true },
-        select: { dayOfWeek: true, startTime: true, endTime: true, label: true, isFlexible: true, maxBookings: true },
+      const { availableDays, availableFrom, availableTo } = await tx.facility.findUniqueOrThrow({
+        where: { id: facilityId },
+        select: { availableDays: true, availableFrom: true, availableTo: true },
       });
+      if (availableFrom === availableTo) continue;
       await tx.facilityTimeSlot.createMany({
-        data: regular.map((slot) => ({ ...slot, facilityId, category: CORPORATE_CATEGORY })),
+        data: availableDays.map((dayOfWeek) => ({
+          facilityId,
+          category: CORPORATE_CATEGORY,
+          dayOfWeek,
+          startTime: availableFrom,
+          endTime: availableTo,
+          label: "Corporate hours",
+          isFlexible: true,
+        })),
       });
     }
     return saved;
