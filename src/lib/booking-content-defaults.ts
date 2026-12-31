@@ -46,7 +46,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
         "Chairs must be free of stains or spills.",
         "No bottles, cans, food wrappers, tissues, rubbers, or personal items should be left behind.",
         "All waste must be disposed of in designated bins.",
-        "Cleaning tools must be returned to their designated location behind Benson Idahosa Chapel after use.",
+        "Cleaning tools must be returned to their designated location behind Benson Idahosa Hall after use.",
       ],
     },
     {
@@ -63,7 +63,7 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
     },
     {
       title: "Air Conditioner Usage (Optional)",
-      body: "AC usage attracts additional fees: Chapels GHS 100 per hour, Glass Offices GHS 50 per hour. Payment must be made in physical cash to the Front Office before the meeting begins. Unauthorized use of AC units is prohibited.",
+      body: "AC usage attracts additional fees: Benson Idahosa Hall and T. L. Osborn Hall GHS 100 per hour, Glass Offices GHS 50 per hour. Payment must be made in physical cash to the Front Office before the meeting begins. Unauthorized use of AC units is prohibited.",
     },
     {
       title: "Locking, Inspection, and Evidence of Cleaning",
@@ -130,9 +130,9 @@ export const DEFAULT_BOOKING_CONTENT: BookingContentPayload = {
         "Take clear photos showing proper cleaning and restoration; keep for Front Office request.",
     },
     {
-      question: "Is there a cost for using chapels, glass offices, second floor, or Engedi?",
+      question: "Is there a cost for using Benson Idahosa Hall, T. L. Osborn Hall, glass offices, second floor, or Engedi?",
       answer:
-        "Spaces are free for meetings and fellowships. AC usage is paid in cash before meeting: Chapels GHS 100/hour, Glass Offices GHS 50/hour.",
+        "Spaces are free for meetings and fellowships. AC usage is paid in cash before meeting: Benson Idahosa Hall and T. L. Osborn Hall GHS 100/hour, Glass Offices GHS 50/hour.",
     },
     {
       question: "When should I expect booking confirmation?",
