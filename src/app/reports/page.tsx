@@ -51,7 +51,6 @@ export default async function ReportsPage(
       <PageHeader
         title="Reports"
         description="Finance, bookings, facilities, inventory and maintenance over a period you choose. Download any report as CSV."
-        className="mb-0"
         actions={
           <Link
             href="/reports/subscriptions"

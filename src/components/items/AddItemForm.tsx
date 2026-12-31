@@ -77,7 +77,7 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
         <div>
           <Label htmlFor="item-unit">Unit *</Label>
           <Input id="item-unit" name="unit" required defaultValue={defaultValues?.unit ?? "piece"} placeholder="piece, set, day, microphone..." />
-          <p className="text-xs text-[var(--muted)] mt-1">What counts as one unit? Shown as &quot;GH₵X / {"{unit}"}&quot;</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">What counts as one unit? Shown as &quot;GH₵X / {"{unit}"}&quot;</p>
         </div>
         <div>
           <Label htmlFor="item-price">Price per Unit (GH₵) *</Label>
@@ -86,12 +86,12 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
         <div>
           <Label htmlFor="item-quantity">Stock Quantity *</Label>
           <Input id="item-quantity" name="quantity" type="number" min="1" required defaultValue={defaultValues?.quantity ?? 1} />
-          <p className="text-xs text-[var(--muted)] mt-1">Total units available for booking</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Total units available for booking</p>
         </div>
         <div>
           <Label htmlFor="item-sort-order">Sort Order</Label>
           <Input id="item-sort-order" name="sortOrder" type="number" defaultValue={defaultValues?.sortOrder ?? 0} />
-          <p className="text-xs text-[var(--muted)] mt-1">Lower = appears earlier in catalog</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Lower = appears earlier in catalog</p>
         </div>
       </div>
 
@@ -102,12 +102,12 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
           id="item-storeroom"
           name="storeroomId"
           defaultValue={defaultValues?.storeroomId ?? ""}
-          className="h-9 w-full rounded-md border border-[var(--border)] bg-transparent px-3 text-sm text-[var(--navy)]"
+          className="h-9 w-full rounded-md border border-[var(--border)] bg-transparent px-3 text-sm text-[var(--foreground)]"
         >
           <option value="">Not kept in a self-service storeroom</option>
           {storerooms.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
-        <p className="text-xs text-[var(--muted)] mt-1">Bookers collect and return this item themselves by scanning the storeroom&apos;s QR code.</p>
+        <p className="text-xs text-[var(--muted-foreground)] mt-1">Bookers collect and return this item themselves by scanning the storeroom&apos;s QR code.</p>
       </div>
 
       {/* Tags */}
@@ -130,7 +130,7 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
           <div className="flex flex-wrap gap-1.5 mt-2">
             {tags.map(t => (
               <span key={t} className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium"
-                style={{ background: "var(--cream)", color: "var(--navy)", border: "1px solid var(--border)" }}>
+                style={{ background: "var(--secondary)", color: "var(--foreground)", border: "1px solid var(--border)" }}>
                 {t}
                 <button type="button" onClick={() => setTags(prev => prev.filter(x => x !== t))}>
                   <X size={11} />
@@ -143,18 +143,18 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
 
       {/* Active toggle */}
       <label className="flex items-center gap-3 cursor-pointer">
-        <input name="isActive" type="checkbox" className="w-4 h-4 accent-[var(--navy)]" defaultChecked={defaultValues?.isActive !== false} />
-        <span className="text-sm font-medium text-[var(--navy)]">Active (can be booked)</span>
+        <input name="isActive" type="checkbox" className="w-4 h-4 accent-[var(--foreground)]" defaultChecked={defaultValues?.isActive !== false} />
+        <span className="text-sm font-medium text-[var(--foreground)]">Active (can be booked)</span>
       </label>
       <label className="flex items-center gap-3 cursor-pointer -mt-2">
-        <input name="isPublic" type="checkbox" className="w-4 h-4 accent-[var(--navy)]" defaultChecked={defaultValues?.isPublic !== false} />
-        <span className="text-sm font-medium text-[var(--navy)]">Show in public catalog</span>
-        <span className="text-xs text-[var(--muted)]">Untick for staff/department-only items</span>
+        <input name="isPublic" type="checkbox" className="w-4 h-4 accent-[var(--foreground)]" defaultChecked={defaultValues?.isPublic !== false} />
+        <span className="text-sm font-medium text-[var(--foreground)]">Show in public catalog</span>
+        <span className="text-xs text-[var(--muted-foreground)]">Untick for staff/department-only items</span>
       </label>
 
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-white p-4">
-        <p className="text-xs uppercase tracking-wide font-semibold text-[var(--muted)]">Terms Mapping</p>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <p className="text-xs uppercase tracking-wide font-semibold text-[var(--muted-foreground)]">Terms Mapping</p>
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input
             name="requiresBookingTerms"
             type="checkbox"
@@ -162,7 +162,7 @@ export default function AddItemForm({ defaultValues, itemId, storerooms = [] }: 
           />
           Require Booking Terms and Conditions
         </label>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input
             name="requiresItemBookingTerms"
             type="checkbox"

@@ -66,32 +66,32 @@ export default function DutyBoardDisplay({
   const weekEndLabel = format(new Date(weekEndIso), "d MMM yyyy");
 
   return (
-    <div className="min-h-screen bg-[var(--duty-board-bg)] text-[var(--duty-board-fg)]">
+    <div className="min-h-screen bg-[var(--page-bg)] text-[var(--foreground)]">
       <header className="px-4 md:px-6 py-4 border-b border-[var(--border)] space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-[var(--gold)] text-sm font-semibold uppercase tracking-widest">
+            <p className="text-[var(--brand)] text-sm font-semibold uppercase tracking-widest">
               First Love Center · Duty Board
             </p>
-            <h1 className="text-2xl md:text-3xl font-bold mt-1 text-[var(--duty-board-fg)]">
+            <h1 className="text-2xl md:text-3xl font-bold mt-1 text-[var(--foreground)]">
               {view === "daily"
                 ? formatDutyDate(anchorDate)
                 : `Week of ${weekStartLabel} – ${weekEndLabel}`}
             </h1>
           </div>
-          <p className="text-[var(--muted)] text-sm shrink-0">
+          <p className="text-[var(--muted-foreground)] text-sm shrink-0">
             Auto-refreshes every 30s
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--cream-dark)]">
+          <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--accent)]">
             <Link
               href={buildDisplayUrl("daily", dateStr)}
               className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 view === "daily"
-                  ? "bg-[var(--gold)] text-[var(--duty-gold-on-accent)]"
-                  : "text-[var(--muted)] hover:text-[var(--duty-board-fg)]"
+                  ? "bg-[var(--brand)] text-[var(--brand-foreground)]"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               }`}
             >
               Daily
@@ -100,8 +100,8 @@ export default function DutyBoardDisplay({
               href={buildDisplayUrl("weekly", dateStr)}
               className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 view === "weekly"
-                  ? "bg-[var(--gold)] text-[var(--duty-gold-on-accent)]"
-                  : "text-[var(--muted)] hover:text-[var(--duty-board-fg)]"
+                  ? "bg-[var(--brand)] text-[var(--brand-foreground)]"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               }`}
             >
               Weekly
@@ -112,7 +112,7 @@ export default function DutyBoardDisplay({
             <button
               type="button"
               onClick={() => shiftPeriod(-1)}
-              className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--cream-dark)] text-[var(--duty-board-fg)]"
+              className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] text-[var(--foreground)]"
               aria-label={view === "weekly" ? "Previous week" : "Previous day"}
             >
               <ChevronLeft className="h-5 w-5" />
@@ -124,14 +124,14 @@ export default function DutyBoardDisplay({
                 params.set("date", format(new Date(), "yyyy-MM-dd"));
                 router.push(`/duty/display?${params.toString()}`);
               }}
-              className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-sm hover:bg-[var(--cream-dark)] text-[var(--duty-board-fg)]"
+              className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-sm hover:bg-[var(--accent)] text-[var(--foreground)]"
             >
               Today
             </button>
             <button
               type="button"
               onClick={() => shiftPeriod(1)}
-              className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--cream-dark)] text-[var(--duty-board-fg)]"
+              className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] text-[var(--foreground)]"
               aria-label={view === "weekly" ? "Next week" : "Next day"}
             >
               <ChevronRight className="h-5 w-5" />

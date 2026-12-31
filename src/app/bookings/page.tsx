@@ -262,7 +262,6 @@ function BookingsHeader({ canManage }: { canManage: boolean }) {
           </Link>
         </>
       ) : undefined}
-      className="mb-0"
     />
   );
 }

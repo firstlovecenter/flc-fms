@@ -46,14 +46,14 @@ export default function FeedbackCard({ item, canManage, index: idx }: FeedbackCa
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-2">
-            <h3 className="font-semibold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-[1rem]">
+            <h3 className="font-semibold text-[var(--foreground)] text-[1rem]">
               {item.subject}
             </h3>
             <StatusBadge status={item.type} size="md" label={TYPE_LABELS[item.type] ?? item.type} />
             <StatusBadge status={item.status} size="md" />
           </div>
           <p className="text-[0.9rem] text-[var(--slate)] mb-3 line-clamp-2">{item.message}</p>
-          <div className="flex items-center gap-4 flex-wrap text-[0.8rem] text-[var(--text-muted)]">
+          <div className="flex items-center gap-4 flex-wrap text-[0.8rem] text-[var(--muted-foreground)]">
             {item.facility && (
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={12} /> {item.facility.name}

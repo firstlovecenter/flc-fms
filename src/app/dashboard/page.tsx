@@ -68,7 +68,7 @@ export default async function DashboardPage() {
         eyebrow={greeting()}
         title={`Welcome back, ${session.name.split(" ")[0]}`}
         description="What needs your attention across bookings, facilities and finances today."
-        className="relative z-10 mb-0"
+        className="relative z-10"
       />
 
       {/* Quick actions */}
@@ -108,14 +108,14 @@ export default async function DashboardPage() {
           <StatCard label="Expenses"  value={formatCurrency(totalApprovedExpenses)} icon={<TrendingDown size={16} />} href="/transactions?tab=expenses" color="danger" />
           <StatCard label="Net"       value={formatCurrency(net)} icon={<DollarSign size={16} />} sub={net >= 0 ? "Surplus" : "Deficit"} trend={net >= 0 ? "up" : "down"} href="/transactions?tab=overview" color="finance" />
           <StatCard label="Savings"   value={formatCurrency(netSavings)} icon={<PiggyBank size={16} />} href="/transactions?tab=savings" color="finance" />
-          <StatCard label="Available" value={formatCurrency(availableBalance)} icon={<DollarSign size={16} />} sub={availableBalance >= 0 ? "Surplus" : "Deficit"} trend={availableBalance >= 0 ? "up" : "down"} href="/transactions?tab=overview" color="gold" />
+          <StatCard label="Available" value={formatCurrency(availableBalance)} icon={<DollarSign size={16} />} sub={availableBalance >= 0 ? "Surplus" : "Deficit"} trend={availableBalance >= 0 ? "up" : "down"} href="/transactions?tab=overview" color="brand" />
         </div>
       )}
 
       {/* Pending alert */}
       {(pendingBookings > 0 || pendingExpenses > 0) && (
         <div className="relative z-10 alert alert-warn">
-          <span className="w-2 h-2 rounded-full bg-[var(--gold)] flex-shrink-0 animate-pulse mt-0.5" />
+          <span className="w-2 h-2 rounded-full bg-[var(--brand)] shrink-0 animate-pulse mt-0.5" />
           <p className="text-[0.9rem]">
             {pendingBookings > 0 && <span><strong>{pendingBookings} booking{pendingBookings !== 1 ? "s" : ""}</strong> awaiting approval. </span>}
             {pendingExpenses > 0 && <span><strong>{pendingExpenses} expense{pendingExpenses !== 1 ? "s" : ""}</strong> pending review.</span>}
@@ -129,7 +129,7 @@ export default async function DashboardPage() {
           title="Recent bookings"
           description="The latest requests and staff bookings."
           actions={
-            <Link href="/bookings" className="link-gold inline-flex items-center gap-1 text-[0.88rem]">
+            <Link href="/bookings" className="link-brand inline-flex items-center gap-1 text-[0.88rem]">
               View all →
             </Link>
           }

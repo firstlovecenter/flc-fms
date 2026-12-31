@@ -60,7 +60,7 @@ export default async function PublicHomePage() {
         >
           <Link
             href="/guest/book"
-            className={cn(buttonVariants({ variant: "default" }), "h-12 gap-2 px-9 text-sm font-semibold uppercase tracking-[0.12em]")}
+            className={cn(buttonVariants({ variant: "brand" }), "h-12 gap-2 rounded-xl px-6 text-base has-[>svg]:px-6")}
           >
             Book now <ArrowRight size={17} aria-hidden />
           </Link>
@@ -115,7 +115,7 @@ export default async function PublicHomePage() {
           meta={
             <Link
               href="/catalog?tab=venues"
-              className="font-semibold text-[var(--gold-muted)] underline-offset-4 hover:underline"
+              className="font-semibold text-[var(--brand-dark)] underline-offset-4 hover:underline"
             >
               See all
             </Link>
@@ -129,7 +129,7 @@ export default async function PublicHomePage() {
                 // First tile runs double-width on larger screens so the grid
                 // isn't a flat row of identical squares.
                 className={cn(
-                  "group relative block overflow-hidden rounded-[var(--r-2xl)] no-underline shadow-[var(--shadow-sm)]",
+                  "group relative block overflow-hidden rounded-xl no-underline shadow-sm",
                   index === 0 && "col-span-2 md:row-span-2"
                 )}
               >
@@ -150,7 +150,7 @@ export default async function PublicHomePage() {
                         "text-[#fff] drop-shadow",
                         index === 0 ? "text-xl sm:text-2xl" : "text-base"
                       )}
-                      style={{ fontFamily: "var(--font-display)" }}
+                     
                     >
                       {facility.name}
                     </h3>
@@ -165,13 +165,13 @@ export default async function PublicHomePage() {
         </VisitorSection>
       )}
 
-      <section className="mb-4 overflow-hidden rounded-[var(--r-3xl)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
+      <section className="mb-4 overflow-hidden rounded-xl border border-[var(--border)] bg-card shadow-sm">
         <div className="flex flex-col items-start gap-6 p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl text-[var(--navy)] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
               Ready when you are
             </h2>
-            <p className="mt-2 leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-2 leading-relaxed text-[var(--muted-foreground)]">
               Tell us what you are planning and we will confirm the details
               {minRate ? ` — spaces start from ${minRate}.` : "."}
             </p>
@@ -179,13 +179,13 @@ export default async function PublicHomePage() {
           <div className="flex w-full shrink-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-center">
             <Link
               href="/guest/book"
-              className={cn(buttonVariants({ variant: "default" }), "w-full gap-2 px-7 sm:w-auto")}
+              className={cn(buttonVariants({ variant: "brand" }), "w-full gap-2 px-6 sm:w-auto")}
             >
               Book now <ArrowRight size={17} aria-hidden />
             </Link>
             <Link
               href="/patron/register"
-              className="text-sm font-semibold text-[var(--gold-muted)] underline-offset-4 hover:underline"
+              className="text-sm font-semibold text-[var(--brand-dark)] underline-offset-4 hover:underline"
             >
               Create an account
             </Link>

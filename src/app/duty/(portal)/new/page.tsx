@@ -18,12 +18,12 @@ export default async function CreateDutyPage() {
 
   if (templates.length === 0) {
     return (
-      <Card className="p-8 text-center space-y-3">
-        <p className="text-[var(--muted)]">No duty forms available yet.</p>
-        <Link href="/duty/templates/new" className="text-[var(--gold)] hover:underline text-sm">
+      <Card className="p-8 text-center gap-3">
+        <p className="text-[var(--muted-foreground)]">No duty forms available yet.</p>
+        <Link href="/duty/templates/new" className="text-[var(--brand)] hover:underline text-sm">
           Create a duty form (facility manager)
         </Link>
-        <Link href="/duty" className="block text-[var(--gold)] hover:underline text-sm">
+        <Link href="/duty" className="block text-[var(--brand)] hover:underline text-sm">
           Back to duty logs
         </Link>
       </Card>
@@ -33,8 +33,8 @@ export default async function CreateDutyPage() {
   if (staff.length === 0) {
     return (
       <Card className="p-8 text-center">
-        <p className="text-[var(--muted)]">No active staff to assign.</p>
-        <Link href="/duty" className="text-[var(--gold)] hover:underline mt-4 inline-block">
+        <p className="text-[var(--muted-foreground)]">No active staff to assign.</p>
+        <Link href="/duty" className="text-[var(--brand)] hover:underline mt-4 inline-block">
           Back to duty logs
         </Link>
       </Card>
@@ -44,11 +44,11 @@ export default async function CreateDutyPage() {
   return (
     <div className="space-y-6 animate-fade-in max-w-2xl">
       <div>
-        <Link href="/duty" className="text-sm text-[var(--gold)] hover:underline">
+        <Link href="/duty" className="text-sm text-[var(--brand)] hover:underline">
           ← Duty logs
         </Link>
-        <h1 className="text-2xl font-medium text-[var(--navy)] mt-2">Create duty</h1>
-        <p className="text-[var(--muted)] text-sm mt-1">
+        <h1 className="text-2xl font-bold text-[var(--foreground)] mt-2">Create duty</h1>
+        <p className="text-[var(--muted-foreground)] text-sm mt-1">
           Assign a staff member to a duty form for a specific date.
         </p>
       </div>

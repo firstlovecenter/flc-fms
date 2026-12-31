@@ -130,7 +130,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
         className={cn(
           "border transition-all duration-150",
           booking.checkInRequested && mode === "pending"
-            ? "border-warning/40 bg-warning/10"
+            ? "border-amber-200 bg-amber-50"
             : "border-border"
         )}
       >
@@ -142,14 +142,14 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
         >
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-semibold text-[var(--navy)] text-sm truncate">{booking.title}</span>
+              <span className="font-semibold text-[var(--foreground)] text-sm truncate">{booking.title}</span>
               {booking.checkInRequested && mode === "pending" && (
-                <span className="inline-flex items-center gap-1 text-[0.68rem] font-semibold bg-warning/10 text-warning border border-warning/25 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.68rem] font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
                   <Clock size={10} /> Requested
                 </span>
               )}
               {mode === "checked-in" && (
-                <span className="inline-flex items-center gap-1 text-[0.68rem] font-semibold bg-success/10 text-success border border-success/25 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.68rem] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
                   <CheckCircle2 size={10} /> Checked In
                 </span>
               )}
@@ -160,7 +160,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
               )}
             </div>
 
-            <div className="flex items-center gap-3 mt-1 text-xs text-[var(--muted)]">
+            <div className="flex items-center gap-3 mt-1 text-xs text-[var(--muted-foreground)]">
               {booking.facility && (
                 <span className="flex items-center gap-1">
                   <Building2 size={11} /> {booking.facility.name}
@@ -182,7 +182,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
                   <a
                     href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="text-[var(--navy)] hover:underline inline-flex items-center gap-0.5"
+                    className="text-[var(--foreground)] hover:underline inline-flex items-center gap-0.5"
                   >
                     <Phone size={10} /> {contact.phone}
                   </a>
@@ -191,7 +191,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
             )}
           </div>
 
-          <span className="text-[var(--muted)] mt-1">
+          <span className="text-[var(--muted-foreground)] mt-1">
             {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </span>
         </button>
@@ -202,11 +202,11 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
             {/* Inventory requirements */}
             {booking.facility && (
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)] mb-2 flex items-center gap-1">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-2 flex items-center gap-1">
                   <Package size={12} /> Inventory Requirements
                 </p>
                 {loadingInventory === booking.facility.id ? (
-                  <p className="text-xs text-[var(--muted)]">Loading…</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">Loading…</p>
                 ) : invReqs && invReqs.length > 0 ? (
                   <div className="space-y-1">
                     {invReqs.map((req) => {
@@ -216,14 +216,14 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
                           key={req.id}
                           className={cn(
                             "flex items-center justify-between text-xs px-2 py-1.5 rounded",
-                            req.isRequired && !ok ? "bg-danger/10 text-danger" : "bg-muted text-[var(--navy)]"
+                            req.isRequired && !ok ? "bg-red-50 text-red-700" : "bg-muted text-[var(--foreground)]"
                           )}
                         >
                           <span>
                             {req.item.name} × {req.quantity}
                             {req.isRequired ? "" : " (optional)"}
                           </span>
-                          <span className={cn("font-medium", ok ? "text-success" : "text-danger")}>
+                          <span className={cn("font-medium", ok ? "text-emerald-700" : "text-red-700")}>
                             {ok ? "✓ Available" : `⚠ ${req.item.status}`}
                           </span>
                         </div>
@@ -231,7 +231,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
                     })}
                   </div>
                 ) : (
-                  <p className="text-xs text-[var(--muted)]">No inventory requirements set for this facility.</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">No inventory requirements set for this facility.</p>
                 )}
               </div>
             )}
@@ -244,7 +244,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
                   <p>Checked out by <strong>{booking.checkIn.checkedOutBy.name}</strong> at {formatDateTime(booking.checkIn.checkedOutAt)}</p>
                 )}
                 {booking.checkIn.notes && (
-                  <p className="whitespace-pre-line mt-1 text-[var(--muted)]"><strong>Notes:</strong> {booking.checkIn.notes}</p>
+                  <p className="whitespace-pre-line mt-1 text-[var(--muted-foreground)]"><strong>Notes:</strong> {booking.checkIn.notes}</p>
                 )}
               </div>
             )}
@@ -301,13 +301,13 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
     <div className="space-y-8">
       {/* Pending check-ins */}
       <section>
-        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] mb-3 flex items-center gap-2">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted-foreground)] mb-3 flex items-center gap-2">
           <Clock size={14} />
           Awaiting Check-In
           <span className="text-xs font-normal">({pending.length})</span>
         </h2>
         {pending.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] py-4">No bookings awaiting check-in today.</p>
+          <p className="text-sm text-[var(--muted-foreground)] py-4">No bookings awaiting check-in today.</p>
         ) : (
           <div className="space-y-2">
             {pending.map((b) => (
@@ -319,13 +319,13 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
 
       {/* Currently checked in */}
       <section>
-        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] mb-3 flex items-center gap-2">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted-foreground)] mb-3 flex items-center gap-2">
           <CheckCircle2 size={14} />
           Currently Checked In
           <span className="text-xs font-normal">({checkedIn.length})</span>
         </h2>
         {checkedIn.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] py-4">No active check-ins.</p>
+          <p className="text-sm text-[var(--muted-foreground)] py-4">No active check-ins.</p>
         ) : (
           <div className="space-y-2">
             {checkedIn.map((b) => (
@@ -338,7 +338,7 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
       {/* Checked out today */}
       {checkedOut.length > 0 && (
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted-foreground)] mb-3 flex items-center gap-2">
             <LogOut size={14} />
             Checked Out Today
             <span className="text-xs font-normal">({checkedOut.length})</span>
@@ -353,8 +353,8 @@ export default function CheckInQueue({ bookings }: { bookings: Booking[] }) {
 
       {bookings.length === 0 && (
         <div className="text-center py-12">
-          <AlertTriangle size={32} className="mx-auto text-[var(--muted)] mb-3" />
-          <p className="text-[var(--muted)]">No approved bookings for today.</p>
+          <AlertTriangle size={32} className="mx-auto text-[var(--muted-foreground)] mb-3" />
+          <p className="text-[var(--muted-foreground)]">No approved bookings for today.</p>
         </div>
       )}
     </div>

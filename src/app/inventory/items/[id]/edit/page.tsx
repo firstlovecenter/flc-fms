@@ -37,7 +37,7 @@ export default async function EditInventoryItemPage(props: { params: Promise<{ i
   return (
     <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
       <div>
-        <Link href={`/inventory/items/${item.id}`} className="flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--navy)] mb-1">
+        <Link href={`/inventory/items/${item.id}`} className="flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-1">
           <ArrowLeft size={14} /> Back to Item
         </Link>
         <h1 className="page-title">Edit Item</h1>

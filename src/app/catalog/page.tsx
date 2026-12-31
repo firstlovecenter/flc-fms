@@ -147,7 +147,7 @@ export default async function CatalogPage(props: {
         {tab === "items" &&
           (items.length === 0 ? (
             <EmptyState
-              icon={<Package size={30} className="text-[var(--gold-muted)]" />}
+              icon={<Package size={30} className="text-[var(--brand-dark)]" />}
               title="Nothing listed just yet"
             />
           ) : (
@@ -157,7 +157,7 @@ export default async function CatalogPage(props: {
         {tab === "packages" &&
           (bundles.length === 0 ? (
             <EmptyState
-              icon={<Layers size={30} className="text-[var(--gold-muted)]" />}
+              icon={<Layers size={30} className="text-[var(--brand-dark)]" />}
               title="No packages just yet"
             />
           ) : (
@@ -170,12 +170,12 @@ export default async function CatalogPage(props: {
 
 function EmptyState({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
-    <div className="rounded-[var(--r-2xl)] border border-dashed border-[var(--border-dark)] bg-[var(--surface)] px-6 py-16 text-center">
-      <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--gold-hsl)/0.12)]">
+    <div className="rounded-xl border border-dashed border-[var(--border-dark)] bg-card px-6 py-16 text-center">
+      <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--brand)_12%,transparent)]">
         {icon}
       </div>
-      <h3 className="font-display text-lg text-[var(--navy)]">{title}</h3>
-      <p className="mx-auto mt-1.5 max-w-sm text-sm text-[var(--text-muted)]">
+      <h3 className="font-display text-lg text-[var(--foreground)]">{title}</h3>
+      <p className="mx-auto mt-1.5 max-w-sm text-sm text-[var(--muted-foreground)]">
         Check back soon — we are still adding options here.
       </p>
     </div>

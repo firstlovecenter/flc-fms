@@ -112,11 +112,11 @@ export default function ItemsCatalogClient({
 
       {/* Floating Cart */}
       {cart.length > 0 && (
-        <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:right-6 sm:left-auto z-50 [filter:drop-shadow(0_8px_24px_rgba(22,26,31,0.18))]">
+        <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:right-6 sm:left-auto z-50 [filter:drop-shadow(0_8px_24px_rgba(34,34,34,0.18))]">
           {showCart ? (
             <Card className="rounded-2xl overflow-hidden w-full sm:w-80 p-0">
               {/* Cart header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-primary text-primary-foreground">
+              <div className="flex items-center justify-between px-4 py-3 bg-brand text-brand-foreground">
                 <span className="font-semibold flex items-center gap-2">
                   <ShoppingCart size={16} /> Your Selection
                 </span>
@@ -129,26 +129,26 @@ export default function ItemsCatalogClient({
                 {cart.map(line => (
                   <div key={line.id} className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--slate)]">
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] truncate">{line.name}</p>
-                      <p className="text-[var(--text-muted)]">GH₵{line.unitPrice.toFixed(2)} / {line.unit}</p>
+                      <p className="font-medium text-[var(--foreground)] truncate">{line.name}</p>
+                      <p className="text-[var(--muted-foreground)]">GH₵{line.unitPrice.toFixed(2)} / {line.unit}</p>
                     </div>
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => updateQty(line.id, line.type, -1)}
                         aria-label={`Decrease quantity of ${line.name}`}
-                        className="w-6 h-6 rounded-full bg-[var(--cream-dark)] flex items-center justify-center hover:bg-[var(--cream-dark)] dark:bg-slate-800 dark:hover:bg-slate-700"
+                        className="w-6 h-6 rounded-full bg-[var(--accent)] flex items-center justify-center hover:bg-[var(--accent)] "
                       ><Minus size={12} /></button>
                       <span className="w-6 text-center font-bold">{line.qty}</span>
                       <button
                         onClick={() => updateQty(line.id, line.type, 1)}
                         aria-label={`Increase quantity of ${line.name}`}
-                        className="w-6 h-6 rounded-full bg-[var(--cream-dark)] flex items-center justify-center hover:bg-[var(--cream-dark)] dark:bg-slate-800 dark:hover:bg-slate-700"
+                        className="w-6 h-6 rounded-full bg-[var(--accent)] flex items-center justify-center hover:bg-[var(--accent)] "
                       ><Plus size={12} /></button>
                     </div>
                     <button
                       onClick={() => updateQty(line.id, line.type, -line.qty)}
                       aria-label={`Remove ${line.name} from cart`}
-                      className="text-[var(--text-muted)] hover:text-danger"
+                      className="text-[var(--muted-foreground)] hover:text-red-700"
                     ><X size={14} /></button>
                   </div>
                 ))}
@@ -157,12 +157,12 @@ export default function ItemsCatalogClient({
               <div className="px-4 py-3 border-t border-[var(--border)]">
                 <div className="flex justify-between text-sm font-semibold mb-3">
                   <span>Total estimate</span>
-                  <span className="text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">GH₵{total.toFixed(2)}</span>
+                  <span className="text-[var(--foreground)] ">GH₵{total.toFixed(2)}</span>
                 </div>
-                <Link href={bookUrl} className={cn(buttonVariants({ variant: "gold" }), "w-full gap-2")}>
+                <Link href={bookUrl} className={cn(buttonVariants({ variant: "brand" }), "w-full gap-2")}>
                   Book Now <ArrowRight size={15} />
                 </Link>
-                <p className="text-center text-xs text-[var(--text-muted)] mt-2">
+                <p className="text-center text-xs text-[var(--muted-foreground)] mt-2">
                   Final price confirmed by staff after submission
                 </p>
               </div>
@@ -170,11 +170,11 @@ export default function ItemsCatalogClient({
           ) : (
             <button
               onClick={() => setShowCart(true)}
-              className="flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm shadow-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm shadow-lg bg-brand text-brand-foreground hover:bg-brand/90 transition-colors"
             >
               <ShoppingCart size={16} />
               {cart.reduce((s, l) => s + l.qty, 0)} item{cart.reduce((s, l) => s + l.qty, 0) !== 1 ? "s" : ""}
-              <span className="text-[var(--gold)]">• GH₵{total.toFixed(2)}</span>
+              <span className="text-[var(--brand)]">• GH₵{total.toFixed(2)}</span>
               <ChevronUp size={16} />
             </button>
           )}
@@ -193,14 +193,14 @@ function ItemCard({ item, onAdd }: { item: BookableItem; onAdd: () => void }) {
       {img ? (
         <img src={img} alt={item.name} className="w-full h-40 object-cover" />
       ) : (
-        <div className="w-full h-40 flex items-center justify-center bg-gradient-to-br from-[rgba(22,26,31,0.04)] to-[hsl(var(--gold-hsl)/0.08)] dark:from-[hsl(var(--gold-hsl)/0.05)] dark:to-[hsl(var(--gold-hsl)/0.12)]">
-          <Package size={36} className="text-[var(--gold)]" />
+        <div className="w-full h-40 flex items-center justify-center bg-gradient-to-br from-[rgba(34,34,34,0.04)] to-[color-mix(in_oklab,var(--brand)_8%,transparent)] ">
+          <Package size={36} className="text-[var(--brand)]" />
         </div>
       )}
       <div className="p-4 flex flex-col flex-1 gap-2">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-base leading-snug">{item.name}</h3>
-          <span className="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-[hsl(var(--gold-hsl)/0.10)] text-[var(--navy)] border border-[hsl(var(--gold-hsl)/0.26)]">
+          <h3 className="font-bold text-[var(--foreground)] text-base leading-snug">{item.name}</h3>
+          <span className="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-[color-mix(in_oklab,var(--brand)_10%,transparent)] text-[var(--foreground)] border border-[color-mix(in_oklab,var(--brand)_26%,transparent)]">
             {item.quantity} avail.
           </span>
         </div>
@@ -210,7 +210,7 @@ function ItemCard({ item, onAdd }: { item: BookableItem; onAdd: () => void }) {
         {item.tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">
             {item.tags.slice(0, 3).map(t => (
-              <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.06)] text-[var(--text-muted)]">
+              <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">
                 {t}
               </span>
             ))}
@@ -218,8 +218,8 @@ function ItemCard({ item, onAdd }: { item: BookableItem; onAdd: () => void }) {
         )}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-2 pt-2 border-t border-[var(--border)]">
           <div>
-            <span className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-lg">GH₵{Number(item.pricePerUnit).toFixed(2)}</span>
-            <span className="text-xs text-[var(--text-muted)] ml-1">/ {item.unit}</span>
+            <span className="font-bold text-[var(--foreground)] text-lg">GH₵{Number(item.pricePerUnit).toFixed(2)}</span>
+            <span className="text-xs text-[var(--muted-foreground)] ml-1">/ {item.unit}</span>
           </div>
           <Button
             size="sm"
@@ -253,26 +253,26 @@ function BundleCard({
       {img ? (
         <img src={img} alt={bundle.name} className="w-full h-44 object-cover" />
       ) : (
-        <div className="w-full h-44 flex items-center justify-center bg-gradient-to-br from-[rgba(22,26,31,0.05)] to-[hsl(var(--gold-hsl)/0.10)] dark:from-[hsl(var(--gold-hsl)/0.05)] dark:to-[hsl(var(--gold-hsl)/0.15)]">
-          <Layers size={40} className="text-[var(--gold)]" />
+        <div className="w-full h-44 flex items-center justify-center bg-gradient-to-br from-[rgba(34,34,34,0.05)] to-[color-mix(in_oklab,var(--brand)_10%,transparent)] ">
+          <Layers size={40} className="text-[var(--brand)]" />
         </div>
       )}
       <div className="p-5 flex flex-col flex-1 gap-3">
         {/* Badge */}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[hsl(var(--gold-hsl)/0.12)] text-[var(--navy)] dark:text-[rgba(241,245,249,0.9)] border border-[hsl(var(--gold-hsl)/0.30)]">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] text-[var(--foreground)] border border-[color-mix(in_oklab,var(--brand)_30%,transparent)]">
             <Layers size={10} className="inline mr-1" />Package
           </span>
           {bundle.tags.slice(0, 2).map(t => (
-            <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.06)] text-[var(--text-muted)]">
+            <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">
               {t}
             </span>
           ))}
         </div>
 
         <div>
-          <h3 className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-lg leading-snug">{bundle.name}</h3>
-          {bundle.tagline && <p className="text-sm font-medium text-[var(--gold)]">{bundle.tagline}</p>}
+          <h3 className="font-bold text-[var(--foreground)] text-lg leading-snug">{bundle.name}</h3>
+          {bundle.tagline && <p className="text-sm font-medium text-[var(--brand)]">{bundle.tagline}</p>}
           {bundle.description && (
             <p className="text-sm text-[var(--slate)] mt-1 leading-relaxed">{bundle.description}</p>
           )}
@@ -281,7 +281,7 @@ function BundleCard({
         {/* Components toggle */}
         <button
           onClick={onToggleExpand}
-          className="flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)] dark:text-[rgba(232,238,248,0.8)] hover:text-[var(--gold)] transition-colors"
+          className="flex items-center gap-1.5 text-xs font-semibold text-[var(--foreground)] hover:text-[var(--brand)] transition-colors"
         >
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           {bundle.components.length} item{bundle.components.length !== 1 ? "s" : ""} included
@@ -291,11 +291,11 @@ function BundleCard({
           <ul className="space-y-1.5 text-sm pl-1">
             {bundle.components.map(c => (
               <li key={c.id} className="flex items-center gap-2 text-[var(--slate)]">
-                <span className="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold shrink-0 bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.08)] text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">
+                <span className="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold shrink-0 bg-[var(--secondary)] text-[var(--foreground)] ">
                   {c.quantity}
                 </span>
                 <span>{c.label ?? c.item.name}</span>
-                <span className="ml-auto text-xs text-[var(--text-muted)]">({c.item.unit})</span>
+                <span className="ml-auto text-xs text-[var(--muted-foreground)]">({c.item.unit})</span>
               </li>
             ))}
           </ul>
@@ -303,8 +303,8 @@ function BundleCard({
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-auto pt-3 border-t border-[var(--border)]">
           <div>
-            <span className="font-bold text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)] text-xl">GH₵{Number(bundle.price).toFixed(2)}</span>
-            <span className="text-xs text-[var(--text-muted)] ml-1">flat rate</span>
+            <span className="font-bold text-[var(--foreground)] text-xl">GH₵{Number(bundle.price).toFixed(2)}</span>
+            <span className="text-xs text-[var(--muted-foreground)] ml-1">flat rate</span>
           </div>
           <Button
             onClick={onAdd}

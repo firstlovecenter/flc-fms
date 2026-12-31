@@ -82,13 +82,13 @@ export default function ForgotPasswordPage() {
     return (
       <AuthShell>
         <div className="text-center">
-          <div className="w-14 h-14 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-5">
-            <CheckCircle size={26} className="text-success" />
+          <div className="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
+            <CheckCircle size={26} className="text-emerald-700" />
           </div>
-          <h2 className="text-[1.6rem] font-medium tracking-tight text-[var(--navy)] mb-2">
+          <h2 className="text-[1.6rem] font-semibold tracking-tight text-[var(--foreground)] mb-2">
             Password Reset
           </h2>
-          <p className="text-[var(--text-muted)] text-[0.9rem] mb-6">
+          <p className="text-[var(--muted-foreground)] text-[0.9rem] mb-6">
             Your password has been reset successfully.
           </p>
           <Link href="/login" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
@@ -102,12 +102,12 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell>
         <AuthBrandLink />
-        <Card className="rounded-[1.5rem] p-6 sm:p-9">
+        <Card className="rounded-lg border p-6 sm:p-9">
           <div className="text-center mb-7">
-            <h2 className="text-[1.6rem] font-medium tracking-tight text-[var(--navy)] mb-1.5">
+            <h2 className="text-[1.6rem] font-semibold tracking-tight text-[var(--foreground)] mb-1.5">
               {step === "email" ? "Forgot Password" : "Reset Password"}
             </h2>
-            <p className="text-[0.85rem] text-[var(--text-muted)]">
+            <p className="text-[0.85rem] text-[var(--muted-foreground)]">
               {step === "email"
                 ? "Enter your email to receive a reset code."
                 : "Enter the code sent to your email and your new password."}
@@ -188,7 +188,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="button"
                 onClick={() => { setStep("email"); setError(null); }}
-                className="flex items-center justify-center gap-1.5 text-[0.85rem] text-[var(--text-muted)] hover:text-[var(--navy)] transition-colors bg-transparent border-none cursor-pointer"
+                className="flex items-center justify-center gap-1.5 text-[0.85rem] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors bg-transparent border-none cursor-pointer"
               >
                 <ArrowLeft size={14} /> Request a new code
               </button>
@@ -196,7 +196,7 @@ export default function ForgotPasswordPage() {
           )}
 
           <p className="text-center text-[0.85rem] mt-6">
-            <Link href="/login" className="link-gold inline-flex items-center gap-1">
+            <Link href="/login" className="link-brand inline-flex items-center gap-1">
               <ArrowLeft size={14} /> Back to Sign In
             </Link>
           </p>

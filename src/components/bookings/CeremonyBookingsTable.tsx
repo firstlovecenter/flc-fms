@@ -65,7 +65,7 @@ function TypePill({ type }: { type: CeremonyBookingRow["ceremonyType"] }) {
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium leading-4",
-        type === "wedding" ? "bg-[hsl(330_70%_50%/0.1)] text-[hsl(330_60%_42%)]" : "bg-info/10 text-info"
+        type === "wedding" ? "bg-[hsl(330_70%_50%/0.1)] text-[hsl(330_60%_42%)]" : "bg-blue-50 text-blue-700"
       )}
     >
       {type === "wedding" ? "Wedding" : "Naming"}
@@ -130,28 +130,28 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
       {/* Toolbar */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative w-full sm:max-w-sm">
-          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search names or ceremony code…"
             aria-label="Search ceremony bookings"
-            className="h-10 min-h-10 !rounded-full bg-card pl-10 pr-9 text-sm shadow-[var(--shadow-xs)]"
+            className="h-10 min-h-10 !rounded-full bg-card pl-10 pr-9 text-sm shadow-xs"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--muted)] hover:text-[var(--navy)]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             >
               <X size={14} />
             </button>
           )}
         </div>
         <FilterPills label="Ceremony type" value={typeFilter} onChange={setTypeFilter} options={TYPE_OPTIONS} />
-        <p className="shrink-0 text-sm text-[var(--muted)] sm:ml-auto">
-          <span className="font-medium tabular-nums text-[var(--navy)]">{filtered.length}</span> on this page
+        <p className="shrink-0 text-sm text-[var(--muted-foreground)] sm:ml-auto">
+          <span className="font-medium tabular-nums text-[var(--foreground)]">{filtered.length}</span> on this page
         </p>
       </div>
 
@@ -180,7 +180,7 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
             title: principalNames(b),
             tags: <TypePill type={b.ceremonyType} />,
             subtitle: b.ceremonyCodeValue ? (
-              <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] text-[var(--navy)]">{b.ceremonyCodeValue}</code>
+              <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] text-[var(--foreground)]">{b.ceremonyCodeValue}</code>
             ) : b.title,
             facility: b.facilityName,
             startTime: b.startTime,
@@ -217,10 +217,10 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
       >
         {selected && (
           <>
-            <div className="rounded-[1.25rem] bg-muted/60 p-4">
-              <p className="text-xs text-[var(--muted)]">Amount</p>
-              <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--navy)]">{formatCurrency(selected.totalAmount)}</p>
-              <p className="mt-1.5 text-xs text-[var(--muted)]">
+            <div className="rounded-xl bg-muted/60 p-4">
+              <p className="text-xs text-[var(--muted-foreground)]">Amount</p>
+              <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--foreground)]">{formatCurrency(selected.totalAmount)}</p>
+              <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
                 {selected.acRequested ? "AC requested — cash donation at the Front Office." : "No AC requested."}
               </p>
             </div>
@@ -284,13 +284,13 @@ export default function CeremonyBookingsTable({ bookings, canManage, isSuperAdmi
 
             {selected.notes && (
               <SheetSection title="Notes">
-                <p className="whitespace-pre-line text-sm text-[var(--navy)]">{selected.notes}</p>
+                <p className="whitespace-pre-line text-sm text-[var(--foreground)]">{selected.notes}</p>
               </SheetSection>
             )}
 
             <Link
               href={`/bookings/${selected.id}`}
-              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--gold)] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--brand)] hover:underline"
             >
               Open full booking page <ArrowUpRight size={14} />
             </Link>

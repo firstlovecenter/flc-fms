@@ -20,14 +20,14 @@ const LEFT_SPLIT_IMAGE_FALLBACK = "/fl-logo-white.webp";
 function ContactStrip({ officePhone, officeEmail }: { officePhone?: string; officeEmail?: string }) {
   if (!officePhone && !officeEmail) return null;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 pt-2 border-t border-[var(--border)] text-caption text-[var(--text-muted)] min-w-0">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 pt-2 border-t border-[var(--border)] text-caption text-[var(--muted-foreground)] min-w-0">
       {officePhone && (
-        <a href={`tel:${officePhone}`} className="flex items-center gap-1 hover:text-[var(--navy)] dark:hover:text-[#fff] transition-colors break-all">
+        <a href={`tel:${officePhone}`} className="flex items-center gap-1 hover:text-[var(--foreground)] transition-colors break-all">
           <Phone size={11} className="shrink-0" aria-hidden /> {officePhone}
         </a>
       )}
       {officeEmail && (
-        <a href={`mailto:${officeEmail}`} className="flex items-center gap-1 hover:text-[var(--navy)] dark:hover:text-[#fff] transition-colors break-all">
+        <a href={`mailto:${officeEmail}`} className="flex items-center gap-1 hover:text-[var(--foreground)] transition-colors break-all">
           <Mail size={11} className="shrink-0" aria-hidden /> {officeEmail}
         </a>
       )}
@@ -37,10 +37,10 @@ function ContactStrip({ officePhone, officeEmail }: { officePhone?: string; offi
 
 function BrandingPanel({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: ReactNode }) {
   return (
-    <div className="card-glass-dark w-full max-w-[560px] rounded-[var(--r-lg)] p-8 md:p-9 animate-fade-in">
+    <div className="card-glass-dark w-full max-w-[560px] rounded-lg p-8 md:p-9 animate-fade-in">
       <div className="flex items-center gap-3 mb-10">
-        <div className="w-11 h-11 rounded-xl bg-[hsl(var(--gold-hsl)_/_0.14)] border border-[hsl(var(--gold-hsl)_/_0.28)] flex items-center justify-center flex-shrink-0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <div className="w-11 h-11 rounded-xl bg-[color-mix(in_oklab,var(--brand)_14%,transparent)] border border-[color-mix(in_oklab,var(--brand)_28%,transparent)] flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
@@ -56,8 +56,8 @@ function BrandingPanel({ eyebrow, title, subtitle }: { eyebrow: string; title: s
       <div className="space-y-3.5">
         {FEATURES.map((item) => (
           <div key={item} className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-full bg-[hsl(var(--gold-hsl)_/_0.14)] border border-[hsl(var(--gold-hsl)_/_0.22)] flex items-center justify-center flex-shrink-0">
-              <Check size={10} className="text-[var(--gold)]" strokeWidth={3} aria-hidden />
+            <div className="w-5 h-5 rounded-full bg-[color-mix(in_oklab,var(--brand)_14%,transparent)] border border-[color-mix(in_oklab,var(--brand)_22%,transparent)] flex items-center justify-center shrink-0">
+              <Check size={10} className="text-[var(--brand)]" strokeWidth={3} aria-hidden />
             </div>
             <span className="text-body-sm text-[rgba(232,240,255,0.78)]">{item}</span>
           </div>
@@ -69,8 +69,8 @@ function BrandingPanel({ eyebrow, title, subtitle }: { eyebrow: string; title: s
 
 function MobileHeroStrip({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: ReactNode }) {
   return (
-    <div className="lg:hidden px-4 pt-4 pb-2 sm:px-8 border-b border-[var(--border)] bg-gradient-to-br from-[var(--navy)] to-[var(--navy-mid)] dark:from-[rgba(15,26,43,0.92)] dark:to-[rgba(15,26,43,0.72)] text-white">
-      <p className="text-eyebrow text-[var(--gold-bright)] mb-1.5">{eyebrow}</p>
+    <div className="lg:hidden px-4 pt-4 pb-2 sm:px-8 border-b border-[var(--border)] bg-gradient-to-br from-[var(--foreground)] to-[var(--slate)] text-white">
+      <p className="text-eyebrow text-[var(--brand-bright)] mb-1.5">{eyebrow}</p>
       <h1 className="font-display text-heading-lg leading-snug mb-2">{title}</h1>
       <p className="text-body-sm text-[rgba(232,240,255,0.8)] line-clamp-2">{subtitle}</p>
     </div>
@@ -114,7 +114,7 @@ export default function PublicShell({
 
   if (layout === "split" && eyebrow && title && subtitle !== undefined) {
     return (
-      <div className="surface-warm flex relative overflow-x-hidden min-h-dvh bg-[var(--navy)] dark:bg-transparent lg:h-screen lg:overflow-hidden">
+      <div className="flex relative overflow-x-hidden min-h-dvh bg-[var(--foreground)] lg:h-screen lg:overflow-hidden">
         <div className="hidden lg:flex flex-[2] relative overflow-hidden items-center justify-center">
           <img
             src={leftSplitImage}
@@ -132,9 +132,9 @@ export default function PublicShell({
           </div>
         </div>
 
-        <div className="flex-[3] min-w-0 w-full bg-[var(--page-bg,var(--cream))] dark:bg-[rgba(15,17,20,0.96)] flex flex-col">
+        <div className="flex-[3] min-w-0 w-full bg-[var(--page-bg,var(--secondary))] flex flex-col">
           <MobileHeroStrip eyebrow={eyebrow} title={title} subtitle={subtitle} />
-          <header className="sticky top-0 z-20 px-4 py-4 sm:px-8 lg:px-12 bg-[var(--page-bg,var(--cream))] dark:bg-[rgba(15,17,20,0.92)] dark:backdrop-blur-md border-b border-[var(--border)] shadow-[var(--shadow-xs)]">
+          <header className="sticky top-0 z-20 px-4 py-4 sm:px-8 lg:px-12 bg-[var(--page-bg,var(--secondary))] border-b border-[var(--border)] shadow-xs">
             <PageContainer maxWidth="lg" className="px-0">
               <PublicSiteNav current={current} variant="split" showBookCta={showBookCta} />
               <ContactStrip officePhone={officePhone} officeEmail={officeEmail} />
@@ -153,11 +153,11 @@ export default function PublicShell({
   return (
     <div
       className={cn(
-        "surface-warm min-h-dvh bg-[var(--page-bg,var(--cream))] dark:bg-transparent relative overflow-x-hidden flex flex-col",
+        "min-h-dvh bg-[var(--page-bg,var(--secondary))] relative overflow-x-hidden flex flex-col",
         className
       )}
     >
-      <header className="sticky top-0 z-20 bg-[rgba(255,255,255,0.95)] dark:bg-[rgba(27,25,23,0.92)] backdrop-blur-md border-b border-[var(--border)]">
+      <header className="sticky top-0 z-20 bg-[rgba(255,255,255,0.95)] backdrop-blur-md border-b border-[var(--border)]">
         <nav className="py-3">
           <PageContainer maxWidth={maxWidth}>
             <PublicSiteNav current={current} variant="top" showBookCta={showBookCta} />
@@ -166,7 +166,7 @@ export default function PublicShell({
         {/* With a hero the image should run straight under the nav; the Front
             Desk details still live in the footer. */}
         {!hero && (officePhone || officeEmail) && (
-          <div className="border-t border-[var(--border)] bg-[var(--cream)] dark:bg-[rgba(255,255,255,0.02)]">
+          <div className="border-t border-[var(--border)] bg-[var(--secondary)] ">
             <PageContainer maxWidth={maxWidth} className="py-1.5">
               <ContactStrip officePhone={officePhone} officeEmail={officeEmail} />
             </PageContainer>
@@ -196,23 +196,23 @@ function PublicFooter({
   maxWidth: "md" | "lg" | "xl";
 }) {
   return (
-    <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--surface)]">
+    <footer className="relative z-10 border-t border-[var(--border)] bg-card">
       <PageContainer maxWidth={maxWidth} className="py-6">
         <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="text-caption text-[var(--text-muted)]">
+          <p className="text-caption text-[var(--muted-foreground)]">
             First Love Center · Campus Services
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-            <Link href="/faq" className="text-caption text-[var(--text-muted)] hover:text-[var(--navy)] transition-colors">
+            <Link href="/faq" className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
               Help
             </Link>
-            <Link href="/feedback" className="text-caption text-[var(--text-muted)] hover:text-[var(--navy)] transition-colors">
+            <Link href="/feedback" className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
               Share feedback
             </Link>
             {officeEmail && (
               <a
                 href={`mailto:${officeEmail}`}
-                className="text-caption text-[var(--text-muted)] hover:text-[var(--navy)] transition-colors"
+                className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
               >
                 Front Desk
               </a>
@@ -220,7 +220,7 @@ function PublicFooter({
             {officePhone && (
               <a
                 href={`tel:${officePhone}`}
-                className="text-caption text-[var(--text-muted)] hover:text-[var(--navy)] transition-colors"
+                className="text-caption text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
               >
                 {officePhone}
               </a>

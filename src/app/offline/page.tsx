@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
-import { Card } from "@/components/ui/card";
+
+import { Card } from "@/components/ui/card";
 
 export default function OfflinePage() {
   const [isOnline, setIsOnline] = useState(false);
@@ -27,17 +28,17 @@ export default function OfflinePage() {
   }, []);
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--cream)] flex items-center justify-center px-4 py-8">
+    <div className="min-h-[100dvh] bg-[var(--secondary)] flex items-center justify-center px-4 py-8">
       <Card className="w-full max-w-md p-6 sm:p-7 text-center">
         <img src="/fl-logo.webp" alt="First Love Center" width={80} height={80} className="mx-auto mb-5 block" />
-        <h1 className="text-2xl font-bold text-[var(--navy)]" style={{ fontFamily: "var(--font-display)" }}>
+        <h1 className="text-2xl font-bold text-[var(--foreground)]">
           You are offline
         </h1>
         <p className="mt-2 text-sm text-[var(--slate)] leading-relaxed">
           We could not reach the network. You can retry now or continue with cached pages.
         </p>
 
-        <div className={`mt-4 rounded-xl border px-3 py-2 text-sm font-medium ${isOnline ? "bg-success/10 border-success/25 text-success" : "bg-warning/10 border-warning/25 text-warning"}`}>
+        <div className={`mt-4 rounded-xl border px-3 py-2 text-sm font-medium ${isOnline ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-amber-50 border-amber-200 text-amber-700"}`}>
           {isOnline ? "Connection restored" : "No internet connection"}
         </div>
 

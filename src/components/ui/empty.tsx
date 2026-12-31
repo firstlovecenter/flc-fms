@@ -112,7 +112,7 @@ function EmptyState({
   return (
     <Empty
       className={cn(
-        "rounded-[1.25rem] border border-dashed border-border bg-card/50 py-14",
+        "rounded-xl border border-dashed border-border bg-card/50 py-14",
         className
       )}
     >

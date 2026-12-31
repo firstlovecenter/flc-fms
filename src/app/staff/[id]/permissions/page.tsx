@@ -37,7 +37,7 @@ export default async function StaffPermissionsPage(props: { params: Promise<{ id
         <Link
           href="/staff"
           aria-label="Back to staff"
-          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "text-[var(--muted)]")}
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "text-[var(--muted-foreground)]")}
         >
           <ArrowLeft size={20} />
         </Link>
@@ -49,7 +49,7 @@ export default async function StaffPermissionsPage(props: { params: Promise<{ id
         </div>
       </div>
 
-      <div className="rounded-xl border border-info/25 bg-info/10 p-4 text-sm text-info">
+      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-700">
         <strong>Access control:</strong> the role sets a starting point; toggle any permission to customize
         this person&apos;s access. Changes take effect immediately.
       </div>

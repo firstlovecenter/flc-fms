@@ -84,7 +84,6 @@ export default async function NewBookingPage(
         back={{ href: "/bookings", label: "Bookings" }}
         title={title}
         description={subtitle}
-        className="mb-0"
       />
       <BookingForm
         facilities={serialized}

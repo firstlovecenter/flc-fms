@@ -51,7 +51,7 @@ export default async function EditExpensePage(props: { params: Promise<{ id: str
         </p>
       </div>
       {isLocked && (
-        <p className="text-sm text-danger bg-danger/10 border border-danger/25 rounded-lg p-3">
+        <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
           This transaction is locked because it is older than one week. Its details can no longer be
           changed, but you can still upload or replace its receipt.
         </p>

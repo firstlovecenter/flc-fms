@@ -61,9 +61,9 @@ export type SerializedTask = {
 type Staff = { id: string; name: string; role: string };
 
 const PRIORITY_STYLES: Record<TaskPriority, string> = {
-  HIGH:   "text-danger bg-danger/10 border-danger/25",
-  MEDIUM: "text-warning bg-warning/10 border-warning/25",
-  LOW:    "text-info bg-info/10 border-info/25",
+  HIGH:   "text-red-700 bg-red-50 border-red-200",
+  MEDIUM: "text-amber-700 bg-amber-50 border-amber-200",
+  LOW:    "text-blue-700 bg-blue-50 border-blue-200",
 };
 
 function startOfDay(d: Date) {
@@ -83,12 +83,12 @@ function dueLabel(iso: string) {
 }
 
 function dueTone(iso: string, completed: boolean) {
-  if (completed) return "text-[var(--muted)] bg-black/5 dark:bg-[rgba(255,255,255,0.06)] border-transparent";
+  if (completed) return "text-[var(--muted-foreground)] bg-black/5 border-transparent";
   const due = startOfDay(new Date(iso)).getTime();
   const today = startOfDay(new Date()).getTime();
-  if (due < today)  return "text-danger bg-danger/10 border-danger/25";
-  if (due === today) return "text-warning bg-warning/10 border-warning/25";
-  return "text-[var(--slate)] dark:text-[var(--muted)] bg-black/5 dark:bg-[rgba(255,255,255,0.06)] border-transparent";
+  if (due < today)  return "text-red-700 bg-red-50 border-red-200";
+  if (due === today) return "text-amber-700 bg-amber-50 border-amber-200";
+  return "text-[var(--slate)] bg-black/5 border-transparent";
 }
 
 export default function TaskInbox({
@@ -168,7 +168,7 @@ export default function TaskInbox({
 
       {/* Summary stats */}
       <div className="grid grid-cols-3 gap-4 relative z-10 stagger-children">
-        <StatCard label="To Do"     value={openTasks.length} color="gold" />
+        <StatCard label="To Do"     value={openTasks.length} color="brand" />
         <StatCard label="Due Today" value={dueToday}         color="warning" />
         <StatCard label="Overdue"   value={overdue}          color="danger" />
       </div>
@@ -183,8 +183,8 @@ export default function TaskInbox({
               className={cn(
                 "px-4 py-2 rounded-full text-[0.8rem] font-semibold transition-all duration-150 border",
                 view === v
-                  ? "bg-primary text-primary-foreground border-[hsl(var(--gold-hsl)/0.28)] shadow-[0_4px_12px_hsl(var(--gold-hsl)/0.18)] -translate-y-0.5"
-                  : "bg-white/80 dark:bg-[rgba(255,255,255,0.06)] text-[var(--slate)] dark:text-[var(--muted)] border-[hsl(var(--gold-hsl)/0.14)] hover:-translate-y-px hover:border-[hsl(var(--gold-hsl)/0.28)]"
+                  ? "bg-brand text-brand-foreground border-[color-mix(in_oklab,var(--brand)_28%,transparent)] shadow-[0_4px_12px_color-mix(in_oklab,var(--brand)_18%,transparent)] -translate-y-0.5"
+                  : "bg-white/80 text-[var(--slate)] border-[color-mix(in_oklab,var(--brand)_14%,transparent)] hover:-translate-y-px hover:border-[color-mix(in_oklab,var(--brand)_28%,transparent)]"
               )}
             >
               {v === "OPEN" ? "Open" : "Completed"}
@@ -205,8 +205,8 @@ export default function TaskInbox({
               className={cn(
                 "px-3 py-1.5 rounded-full text-[0.72rem] font-semibold border transition-colors",
                 filter === key
-                  ? "border-[hsl(var(--gold-hsl)/0.42)] text-[var(--navy)] bg-[hsl(var(--gold-hsl)/0.10)]"
-                  : "border-transparent text-[var(--muted)] hover:text-[var(--navy)]"
+                  ? "border-[color-mix(in_oklab,var(--brand)_42%,transparent)] text-[var(--foreground)] bg-[color-mix(in_oklab,var(--brand)_10%,transparent)]"
+                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               {label}
@@ -291,10 +291,10 @@ function TaskRow({
         onClick={onToggle}
         aria-label={done ? "Mark as not done" : "Mark as done"}
         className={cn(
-          "flex-shrink-0 w-[22px] h-[22px] rounded-full border-2 flex items-center justify-center transition-all duration-150",
+          "shrink-0 w-[22px] h-[22px] rounded-full border-2 flex items-center justify-center transition-all duration-150",
           done
-            ? "bg-success border-success text-[#fff]"
-            : "border-[hsl(var(--gold-hsl)/0.42)] hover:border-success hover:scale-110"
+            ? "bg-emerald-600 border-emerald-600 text-[#fff]"
+            : "border-[color-mix(in_oklab,var(--brand)_42%,transparent)] hover:border-emerald-600 hover:scale-110"
         )}
       >
         {done && <Check size={13} strokeWidth={3} />}
@@ -304,8 +304,8 @@ function TaskRow({
       <div className="flex-1 min-w-0">
         <p
           className={cn(
-            "text-[0.92rem] font-medium text-[var(--navy)] truncate",
-            done && "line-through text-[var(--muted)] dark:text-[var(--muted)]"
+            "text-[0.92rem] font-medium text-[var(--foreground)] truncate",
+            done && "line-through text-[var(--muted-foreground)] "
           )}
         >
           {task.title}
@@ -333,19 +333,19 @@ function TaskRow({
               </span>
             )}
             {assignedToMe && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.68rem] font-semibold text-[var(--slate)] dark:text-[var(--muted)] bg-black/5 dark:bg-[rgba(255,255,255,0.06)]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.68rem] font-semibold text-[var(--slate)] bg-black/5 ">
                 <UserRound size={11} /> From {task.createdBy}
               </span>
             )}
             {delegated && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.68rem] font-semibold text-[var(--slate)] dark:text-[var(--muted)] bg-black/5 dark:bg-[rgba(255,255,255,0.06)]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.68rem] font-semibold text-[var(--slate)] bg-black/5 ">
                 <UserRound size={11} /> {task.assignedTo}
               </span>
             )}
             {task.maintenanceRequestId && (
               <Link
                 href={`/maintenance/${task.maintenanceRequestId}`}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.68rem] font-semibold text-gold bg-gold/10 border border-gold/25 hover:bg-gold/20"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.68rem] font-semibold text-brand bg-brand/10 border border-brand/25 hover:bg-brand/20"
               >
                 <Wrench size={11} /> Maintenance
               </Link>
@@ -358,7 +358,7 @@ function TaskRow({
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label="Task actions"
-          className="flex-shrink-0 p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--navy)] hover:bg-black/5 dark:hover:bg-[rgba(255,255,255,0.1)] transition-colors"
+          className="shrink-0 p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-black/5 transition-colors"
         >
           <MoreHorizontal size={16} />
         </DropdownMenuTrigger>
@@ -426,11 +426,11 @@ function QuickAddBar({
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-8 md:w-[560px] z-30">
-      <Card className="shadow-[0_12px_32px_rgba(22,26,31,0.18)] border-[hsl(var(--gold-hsl)/0.26)] p-3 space-y-2 backdrop-blur-md">
+      <Card className="shadow-lg border-[color-mix(in_oklab,var(--brand)_26%,transparent)] p-3 gap-2 backdrop-blur-md">
         {showDetails && (
           <div className="grid grid-cols-3 gap-2 animate-fade-in">
             <div>
-              <label className="block text-[0.65rem] font-semibold text-[var(--muted)] mb-1 uppercase tracking-wide">Due</label>
+              <label className="block text-[0.65rem] font-semibold text-[var(--muted-foreground)] mb-1 uppercase tracking-wide">Due</label>
               <Input
                 type="date"
                 value={dueDate}
@@ -439,7 +439,7 @@ function QuickAddBar({
               />
             </div>
             <div>
-              <label className="block text-[0.65rem] font-semibold text-[var(--muted)] mb-1 uppercase tracking-wide">Priority</label>
+              <label className="block text-[0.65rem] font-semibold text-[var(--muted-foreground)] mb-1 uppercase tracking-wide">Priority</label>
               <NativeSelect
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as "" | TaskPriority)}
@@ -452,7 +452,7 @@ function QuickAddBar({
               </NativeSelect>
             </div>
             <div>
-              <label className="block text-[0.65rem] font-semibold text-[var(--muted)] mb-1 uppercase tracking-wide">Assign to</label>
+              <label className="block text-[0.65rem] font-semibold text-[var(--muted-foreground)] mb-1 uppercase tracking-wide">Assign to</label>
               <NativeSelect
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
@@ -486,8 +486,8 @@ function QuickAddBar({
             className={cn(
               "p-2 rounded-lg border transition-colors",
               showDetails
-                ? "border-[hsl(var(--gold-hsl)/0.42)] text-[var(--navy)] bg-[hsl(var(--gold-hsl)/0.10)]"
-                : "border-[var(--border)] text-[var(--muted)] hover:text-[var(--navy)]"
+                ? "border-[color-mix(in_oklab,var(--brand)_42%,transparent)] text-[var(--foreground)] bg-[color-mix(in_oklab,var(--brand)_10%,transparent)]"
+                : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             <ChevronDown size={16} className={cn("transition-transform", showDetails && "rotate-180")} />

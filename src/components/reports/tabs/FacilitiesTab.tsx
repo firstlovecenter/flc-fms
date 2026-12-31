@@ -46,8 +46,8 @@ export default function FacilitiesTab({ data, downloadUrl }: Props) {
           { label: "Under Maintenance",   value: underMaint },
         ].map(({ label, value }) => (
           <Card key={label} className="p-4 border border-[var(--border)]">
-            <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
-            <p className="text-xl font-bold mt-1 text-[var(--navy)]">{value}</p>
+            <p className="text-xs font-medium text-[var(--muted-foreground)]">{label}</p>
+            <p className="text-xl font-bold mt-1 text-[var(--foreground)]">{value}</p>
           </Card>
         ))}
       </div>
@@ -55,21 +55,21 @@ export default function FacilitiesTab({ data, downloadUrl }: Props) {
       {/* Utilization chart */}
       <Card className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold text-[var(--navy)]">Bookings & Utilization by Facility</h3>
+          <h3 className="font-semibold text-[var(--foreground)]">Bookings & Utilization by Facility</h3>
           <a href={downloadUrl} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>Download CSV</a>
         </div>
         {data.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] text-center py-8">No facilities found.</p>
+          <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No facilities found.</p>
         ) : (
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={chartData} layout="vertical" margin={{ left: 120, right: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
-              <XAxis type="number" tick={{ fontSize: 10, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
-              <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#475569" }} axisLine={false} tickLine={false} width={110} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" horizontal={false} />
+              <XAxis type="number" tick={{ fontSize: 10, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+              <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} width={110} />
               <Tooltip contentStyle={{ borderRadius: 8, fontSize: 12 }} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="Bookings"      fill="#1e3a5f" radius={[0, 3, 3, 0]} />
-              <Bar dataKey="Utilization %" fill="#c8a35a" radius={[0, 3, 3, 0]} />
+              <Bar dataKey="Bookings"      fill="#dc2626" radius={[0, 3, 3, 0]} />
+              <Bar dataKey="Utilization %" fill="#f8c022" radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
@@ -77,28 +77,28 @@ export default function FacilitiesTab({ data, downloadUrl }: Props) {
 
       {/* Table */}
       <Card className="p-6 overflow-x-auto">
-        <h3 className="font-semibold text-[var(--navy)] mb-4">Facility Details</h3>
+        <h3 className="font-semibold text-[var(--foreground)] mb-4">Facility Details</h3>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--border)]">
               {["Facility", "Capacity", "Bookings", "Revenue", "Utilization", "Maintenance", "Status"].map((h) => (
-                <th key={h} className="text-left py-2 px-3 font-medium text-[var(--muted)]">{h}</th>
+                <th key={h} className="text-left py-2 px-3 font-medium text-[var(--muted-foreground)]">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {data.map((f) => (
               <tr key={f.id} className="border-t border-border/60 hover:bg-muted/40">
-                <td className="py-2 px-3 font-medium text-[var(--navy)]">{f.name}</td>
+                <td className="py-2 px-3 font-medium text-[var(--foreground)]">{f.name}</td>
                 <td className="py-2 px-3 text-[var(--slate)]">{f.capacity}</td>
                 <td className="py-2 px-3 text-[var(--slate)]">{f.bookings}</td>
                 <td className="py-2 px-3 text-[var(--slate)]">{money(f.revenue)}</td>
                 <td className="py-2 px-3">
                   <div className="flex items-center gap-2">
                     <div className="flex-1 bg-muted rounded-full h-1.5 w-16 overflow-hidden">
-                      <div className="h-full bg-[var(--navy)] rounded-full" style={{ width: `${f.utilizationPct}%` }} />
+                      <div className="h-full bg-[var(--foreground)] rounded-full" style={{ width: `${f.utilizationPct}%` }} />
                     </div>
-                    <span className="text-xs text-[var(--muted)]">{f.utilizationPct}%</span>
+                    <span className="text-xs text-[var(--muted-foreground)]">{f.utilizationPct}%</span>
                   </div>
                 </td>
                 <td className="py-2 px-3 text-[var(--slate)]">{f.maintenanceCount} req</td>

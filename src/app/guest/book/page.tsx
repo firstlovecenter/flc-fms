@@ -10,9 +10,9 @@ import { getSiteSettings } from "@/actions/site-settings.actions";
 import { Card } from "@/components/ui/card";
 
 const chipClass =
-  "inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--cream)] px-3 py-1.5 text-xs font-semibold text-[var(--text-muted)]";
+  "inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--secondary)] px-3 py-1.5 text-xs font-semibold text-[var(--muted-foreground)]";
 
-const chipLinkClass = `${chipClass} no-underline transition-colors hover:border-[var(--border-dark)] hover:text-[var(--navy)]`;
+const chipLinkClass = `${chipClass} no-underline transition-colors hover:border-[var(--border-dark)] hover:text-[var(--foreground)]`;
 
 function Chip({ children }: { children: React.ReactNode }) {
   return <span className={chipClass}>{children}</span>;
@@ -173,7 +173,7 @@ export default async function GuestBookPage(props: { searchParams: Promise<Searc
           description={
             isItemBooking
               ? "Choose the items or packages for your gathering. We will confirm what is available and what it costs."
-              : <>Tell us what you are planning and we will take care of the rest. You can also <Link href="/patron/register" className="font-semibold text-[var(--gold-muted)] underline-offset-4 hover:underline">create an account</Link> to keep your visits in one place.</>
+              : <>Tell us what you are planning and we will take care of the rest. You can also <Link href="/patron/register" className="font-semibold text-[var(--brand-dark)] underline-offset-4 hover:underline">create an account</Link> to keep your visits in one place.</>
           }
         >
             {isItemBooking ? (
@@ -200,7 +200,7 @@ export default async function GuestBookPage(props: { searchParams: Promise<Searc
 
         <section>
           {isItemBooking ? (
-            <Card className="p-6 md:p-7 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAF6] dark:from-[rgba(15,26,43,0.45)] dark:to-[rgba(15,26,43,0.45)]">
+            <Card className="p-6 md:p-7">
               <GuestItemBookingForm initialLines={initialLines} minStartTime={minStartTime} />
             </Card>
           ) : (

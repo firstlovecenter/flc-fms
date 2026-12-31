@@ -37,9 +37,7 @@ export default function VisitorHero(props: VisitorHeroProps) {
     return (
       <section
         className={cn(
-          // Fills the viewport below the sticky header so the photography
-          // carries the first screen, as on anagkazo-campus.com.
-          "relative flex min-h-[86dvh] items-center overflow-hidden border-b border-[var(--border)]",
+          "relative flex items-center overflow-hidden border-b border-[var(--border)]",
           className
         )}
       >
@@ -59,13 +57,13 @@ export default function VisitorHero(props: VisitorHeroProps) {
           />
         </div>
 
-        <div className="relative mx-auto w-full max-w-5xl px-5 py-24 text-center">
+        <div className="relative mx-auto w-full max-w-5xl px-5 py-20 text-center sm:py-24">
           {eyebrow && (
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--gold-bright)] drop-shadow">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white/90 drop-shadow">
               {eyebrow}
             </p>
           )}
-          <h1 className="font-display mx-auto max-w-3xl text-4xl font-bold leading-tight text-[#fff] drop-shadow-lg sm:text-5xl">
+          <h1 className="font-display mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white drop-shadow-lg sm:text-5xl">
             {title}
           </h1>
           {subtitle && (
@@ -86,21 +84,21 @@ export default function VisitorHero(props: VisitorHeroProps) {
   return (
     <section
       className={cn(
-        "border-b border-[var(--border)] bg-[var(--surface)]",
+        "border-b border-[var(--border)] bg-card",
         className
       )}
     >
       <div className="mx-auto max-w-5xl px-5 py-12 text-center sm:py-16">
         {eyebrow && (
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--gold-hsl)/0.1)] px-3 py-1.5 text-xs font-semibold text-[var(--gold-muted)]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[color-mix(in_oklab,var(--brand)_10%,transparent)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-dark)]">
             {eyebrow}
           </div>
         )}
-        <h1 className="font-display text-3xl font-bold text-[var(--navy)] sm:text-4xl md:text-5xl">
+        <h1 className="font-display text-3xl font-bold text-[var(--foreground)] sm:text-4xl md:text-5xl">
           {title}
         </h1>
         {subtitle && (
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[var(--text-muted)]">
+          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[var(--muted-foreground)]">
             {subtitle}
           </p>
         )}

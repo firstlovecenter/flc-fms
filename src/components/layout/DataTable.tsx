@@ -11,10 +11,10 @@ export function DataTable({
   compact?: boolean;
 }) {
   return (
-    <div className={cn("table-scroll-wrapper -mx-1 px-1", className)}>
+    <div className={cn("table-scroll-wrapper", className)}>
       <table
         className={cn(
-          "data-table w-full min-w-[640px] border-collapse",
+          "data-table w-full min-w-[640px]",
           compact && "text-body-sm"
         )}
       >
@@ -34,7 +34,7 @@ export function DataTableEmpty({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-[var(--r-md)] border border-dashed border-[var(--border)] bg-[var(--surface)]/50 px-6 py-16 text-center text-muted-foreground dark:bg-[hsl(var(--ui-card))]/50",
+        "flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-[var(--border)] bg-card/50 px-6 py-16 text-center text-muted-foreground ",
         className
       )}
     >

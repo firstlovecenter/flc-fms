@@ -6,12 +6,12 @@ export function AuthBrandLink() {
   return (
     <div className="mb-6 flex justify-center">
       <Link href="/" className="inline-flex items-center gap-2.5 no-underline">
-        <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--hero-from,var(--gold-hsl)))] to-[hsl(var(--hero-to,var(--gold-muted-hsl)))] text-[#fff] shadow-[0_6px_16px_-6px_hsl(var(--hero-to,var(--gold-muted-hsl))/0.6)]">
+        <span className="flex size-10 items-center justify-center rounded-full bg-red-600 text-white">
           <Home size={18} aria-hidden />
         </span>
         <span className="text-left leading-none">
-          <span className="block text-base font-semibold tracking-tight text-[var(--navy)]">First Love Center</span>
-          <span className="mt-1 block text-xs font-medium text-[var(--muted)]">Facility management</span>
+          <span className="block text-base font-semibold tracking-tight text-[var(--foreground)]">First Love Center</span>
+          <span className="mt-1 block text-xs font-medium text-[var(--muted-foreground)]">Facility management</span>
         </span>
       </Link>
     </div>

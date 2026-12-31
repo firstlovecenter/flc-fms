@@ -27,7 +27,7 @@ export default function SectionHeader({
     >
       <div className="min-w-0">
         {eyebrow && <p className="section-eyebrow mb-1">{eyebrow}</p>}
-        <h2 className="font-display text-lg font-medium tracking-tight text-[var(--navy)] dark:text-[rgba(232,238,248,0.95)]">
+        <h2 className="font-display text-lg font-semibold tracking-tight text-[var(--foreground)] ">
           {title}
         </h2>
         {description && (

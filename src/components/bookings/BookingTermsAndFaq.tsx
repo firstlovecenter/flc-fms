@@ -17,13 +17,13 @@ export default function BookingTermsAndFaq({
     <Card className="p-4">
       <details open={false}>
         <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-        <span className="text-sm font-semibold text-[var(--navy)]">{sectionTitle}</span>
-        <span className="text-xs text-[var(--muted)]">Click to expand</span>
+        <span className="text-sm font-semibold text-[var(--foreground)]">{sectionTitle}</span>
+        <span className="text-xs text-[var(--muted-foreground)]">Click to expand</span>
       </summary>
 
       <div className="mt-4 space-y-4 text-sm text-[var(--slate)] leading-relaxed">
         <section className="space-y-2">
-          <h3 className="font-semibold text-[var(--navy)]">Terms and Conditions</h3>
+          <h3 className="font-semibold text-[var(--foreground)]">Terms and Conditions</h3>
           <p>{content.bookingTermsIntro}</p>
           <ol className="list-decimal pl-5 space-y-2">
             {content.bookingTerms.map((term, index) => (

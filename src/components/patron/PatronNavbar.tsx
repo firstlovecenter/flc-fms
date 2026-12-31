@@ -33,7 +33,7 @@ function Avatar({ initials, name, profilePicture, size = 40 }: { initials: strin
     <Image src={profilePicture} alt={name} width={size} height={size} unoptimized className="rounded-full object-cover" style={{ width: size, height: size }} />
   ) : (
     <span
-      className="flex items-center justify-center rounded-full border border-border/70 bg-card text-[0.75rem] font-semibold text-[var(--navy)]"
+      className="flex items-center justify-center rounded-full border border-border bg-card text-[0.75rem] font-semibold text-[var(--foreground)]"
       style={{ width: size, height: size }}
     >
       {initials}
@@ -82,7 +82,7 @@ export default function PatronNavbar({ initials, name, profilePicture, canUseSta
   }
 
   const menuItem =
-    "flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-[var(--navy)] transition-colors hover:bg-muted";
+    "flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-muted";
 
   return (
     <>
@@ -90,21 +90,21 @@ export default function PatronNavbar({ initials, name, profilePicture, canUseSta
         <div className="mx-auto flex h-16 max-w-[1100px] items-center gap-3 px-4 sm:px-7">
           {/* Brand */}
           <Link href="/patron/dashboard" className="flex min-w-0 items-center gap-2.5 no-underline">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--hero-from))] to-[hsl(var(--hero-to))] text-[#fff] shadow-[0_6px_16px_-6px_hsl(var(--hero-to)/0.6)]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">
               <Home className="size-4" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-[15px] font-semibold leading-none tracking-tight text-[var(--navy)]">
+              <span className="block truncate text-[15px] font-semibold leading-none tracking-tight text-[var(--foreground)]">
                 First Love Center
               </span>
-              <span className="mt-1 block text-[11px] font-medium leading-none text-[var(--muted)]">Patron portal</span>
+              <span className="mt-1 block text-[11px] font-medium leading-none text-[var(--muted-foreground)]">Patron portal</span>
             </span>
           </Link>
 
           {/* Sections — desktop */}
           <nav
             aria-label="Patron"
-            className="mx-auto hidden items-center gap-0.5 rounded-full border border-border/70 bg-card p-1 shadow-[var(--shadow-xs)] md:flex"
+            className="mx-auto hidden items-center gap-0.5 rounded-full border border-border bg-card p-1 shadow-xs md:flex"
           >
             {NAV.map(({ href, label }) => {
               const active = isActive(pathname, href);
@@ -116,8 +116,8 @@ export default function PatronNavbar({ initials, name, profilePicture, canUseSta
                   className={cn(
                     "rounded-full px-4 py-1.5 text-sm font-medium no-underline transition-colors",
                     active
-                      ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))] shadow-[var(--shadow-xs)]"
-                      : "text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                      ? "bg-red-50 text-red-700 shadow-xs"
+                      : "text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
                   )}
                 >
                   {label}
@@ -136,31 +136,31 @@ export default function PatronNavbar({ initials, name, profilePicture, canUseSta
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 aria-label="Account menu"
-                className="flex items-center gap-2 rounded-full shadow-[var(--shadow-xs)] md:border md:border-border/70 md:bg-card md:py-0.5 md:pl-0.5 md:pr-3"
+                className="flex items-center gap-2 rounded-full shadow-xs md:border md:border-border md:bg-card md:py-0.5 md:pl-0.5 md:pr-3"
               >
                 <Avatar initials={initials} name={name} profilePicture={profilePicture} size={36} />
-                <span className="hidden text-sm font-medium text-[var(--navy)] md:inline">{name.split(" ")[0]}</span>
+                <span className="hidden text-sm font-medium text-[var(--foreground)] md:inline">{name.split(" ")[0]}</span>
               </button>
               {menuOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 rounded-2xl border border-border/70 bg-popover p-1.5 shadow-[0_16px_40px_-16px_rgb(28_25_23/0.3)] animate-slide-in-down"
+                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 rounded-2xl border border-border bg-popover p-1.5 shadow-lg animate-slide-in-down"
                 >
                   <div className="px-3 pb-2 pt-1.5">
-                    <p className="truncate text-sm font-semibold text-[var(--navy)]">{name}</p>
-                    <p className="text-xs text-[var(--muted)]">Patron</p>
+                    <p className="truncate text-sm font-semibold text-[var(--foreground)]">{name}</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">Patron</p>
                   </div>
                   <div className="my-1 h-px bg-border/70" />
                   <Link href="/patron/profile" role="menuitem" className={cn(menuItem, "no-underline")}>
-                    <UserCircle size={16} className="text-[var(--muted)]" /> Profile
+                    <UserCircle size={16} className="text-[var(--muted-foreground)]" /> Profile
                   </Link>
                   {canUseStaffContext && (
                     <button type="button" role="menuitem" onClick={handleStaffContext} className={menuItem}>
-                      <Repeat2 size={16} className="text-[var(--muted)]" /> Switch to staff portal
+                      <Repeat2 size={16} className="text-[var(--muted-foreground)]" /> Switch to staff portal
                     </button>
                   )}
                   <button type="button" role="menuitem" onClick={handleLogout} className={menuItem}>
-                    <LogOut size={16} className="text-[var(--muted)]" /> Sign out
+                    <LogOut size={16} className="text-[var(--muted-foreground)]" /> Sign out
                   </button>
                 </div>
               )}
@@ -172,7 +172,7 @@ export default function PatronNavbar({ initials, name, profilePicture, canUseSta
       {/* Sections — phones */}
       <nav
         aria-label="Patron"
-        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex items-stretch gap-1 rounded-full border border-border/70 bg-card/95 p-1.5 shadow-[0_12px_32px_-12px_rgb(28_25_23/0.3)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex items-stretch gap-1 rounded-full border border-border bg-card/95 p-1.5 shadow-lg backdrop-blur-md md:hidden"
       >
         {NAV.map(({ href, short, icon: Icon }) => {
           const active = isActive(pathname, href);
@@ -184,8 +184,8 @@ export default function PatronNavbar({ initials, name, profilePicture, canUseSta
               className={cn(
                 "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[0.65rem] font-medium no-underline transition-colors",
                 active
-                  ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))]"
-                  : "text-[var(--muted)] hover:text-[var(--navy)]"
+                  ? "bg-red-50 text-red-700"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <Icon size={19} className={active ? "opacity-100" : "opacity-80"} />

@@ -15,7 +15,7 @@ import { Card } from "@/components/ui/card";
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" variant="gold" disabled={pending} className="w-full">
+    <Button type="submit" variant="brand" disabled={pending} className="w-full">
       {pending ? "Creating account…" : "Create Account"}
     </Button>
   );
@@ -35,11 +35,11 @@ export default function PatronRegisterPage() {
   return (
     <AuthShell>
         <AuthBrandLink />
-        <Card className="rounded-[1.5rem] p-6 sm:p-9">
-          <h1 className="text-[1.6rem] font-medium tracking-tight text-[var(--navy)] mb-1">
+        <Card className="rounded-lg border p-6 sm:p-9">
+          <h1 className="text-[1.6rem] font-bold tracking-tight text-[var(--foreground)] mb-1">
             Create an account
           </h1>
-          <p className="text-[var(--text-muted)] text-[0.875rem] mb-7">Register to book facilities and track your bookings.</p>
+          <p className="text-[var(--muted-foreground)] text-[0.875rem] mb-7">Register to book facilities and track your bookings.</p>
 
           {state?.error && (
             <div className="alert alert-error mb-5">{state.error}</div>
@@ -67,9 +67,9 @@ export default function PatronRegisterPage() {
             </div>
           </form>
 
-          <p className="text-center mt-5 text-[0.82rem] text-[var(--text-muted)]">
+          <p className="text-center mt-5 text-[0.82rem] text-[var(--muted-foreground)]">
             Already have an account?{" "}
-            <Link href="/patron/login" className="link-gold">Sign in →</Link>
+            <Link href="/patron/login" className="link-brand">Sign in →</Link>
           </p>
         </Card>
     </AuthShell>

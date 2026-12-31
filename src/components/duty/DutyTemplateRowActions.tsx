@@ -57,7 +57,7 @@ export default function DutyTemplateRowActions({
     <div className="flex items-center justify-end gap-1">
       <Link
         href={`/duty/templates/${templateId}/edit`}
-        className="p-1.5 text-[var(--muted)] hover:text-[var(--navy)] rounded"
+        className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded"
         title="Edit"
       >
         <Pencil className="h-4 w-4" />
@@ -66,7 +66,7 @@ export default function DutyTemplateRowActions({
         type="button"
         disabled={pending}
         onClick={handleToggleActive}
-        className="p-1.5 text-[var(--muted)] hover:text-[var(--navy)] rounded"
+        className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded"
         title={isActive ? "Deactivate" : "Activate"}
       >
         {isActive ? <PowerOff className="h-4 w-4" /> : <Power className="h-4 w-4" />}
@@ -75,7 +75,7 @@ export default function DutyTemplateRowActions({
         type="button"
         disabled={pending}
         onClick={handleDelete}
-        className="p-1.5 text-danger hover:text-danger dark:text-danger rounded"
+        className="p-1.5 text-red-700 hover:text-red-700 rounded"
         title="Delete"
       >
         <Trash2 className="h-4 w-4" />

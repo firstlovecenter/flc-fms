@@ -129,7 +129,7 @@ export default function PullToRefresh() {
     <div
       aria-hidden
       className={cn(
-        "fixed left-1/2 z-[1000] flex size-10 items-center justify-center rounded-full border border-border/70 bg-card shadow-lg transition-opacity duration-200",
+        "fixed left-1/2 z-[1000] flex size-10 items-center justify-center rounded-full border border-border bg-card shadow-lg transition-opacity duration-200",
         pull > 4 || refreshing ? "opacity-100" : "pointer-events-none opacity-0"
       )}
       style={{
@@ -139,7 +139,7 @@ export default function PullToRefresh() {
       }}
     >
       <RefreshCw
-        className={cn("size-5", progress >= 1 || refreshing ? "text-[var(--gold)]" : "text-[var(--muted)]", refreshing && "animate-spin")}
+        className={cn("size-5", progress >= 1 || refreshing ? "text-[var(--brand)]" : "text-[var(--muted-foreground)]", refreshing && "animate-spin")}
         style={{ transform: refreshing ? undefined : `rotate(${progress * 180}deg)` }}
       />
     </div>

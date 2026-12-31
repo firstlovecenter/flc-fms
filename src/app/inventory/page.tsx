@@ -33,7 +33,7 @@ export default async function InventoryPage() {
         title="Inventory"
         description="Equipment and supplies on campus: where they are, who has them, and what needs repair."
         meta={<>{summary.totalItems} item{summary.totalItems !== 1 ? "s" : ""} tracked · est. value {formatCurrency(summary.totalEstimatedValue)}</>}
-        className="mb-0"
+       
         actions={
           canManage ? (
             <>
@@ -57,7 +57,7 @@ export default async function InventoryPage() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         {/* Quick nav */}
         <Card className="p-5 px-6">
-          <h2 className="text-base font-medium text-[var(--navy)] mb-4">Quick access</h2>
+          <h2 className="text-base font-semibold text-[var(--foreground)] mb-4">Quick access</h2>
           <div className="flex flex-col gap-2.5">
             {[
               { href: "/inventory/items",       icon: Package,        label: "All items",              sub: `${summary.totalItems} tracked` },
@@ -65,11 +65,11 @@ export default async function InventoryPage() {
               { href: "/inventory/maintenance", icon: Wrench,         label: "Maintenance logs",       sub: `${summary.openMaintenanceLogs} open` },
               { href: "/inventory/categories",  icon: Tag,            label: "Categories",             sub: "Manage types" },
             ].map(({ href, icon: Icon, label, sub }) => (
-              <Link key={href} href={href} className="flex items-center gap-3 p-2.5 px-3 rounded-2xl border border-border/70 hover:bg-muted/60 transition-colors">
-                <Icon size={18} className="text-[var(--navy)] shrink-0" />
+              <Link key={href} href={href} className="flex items-center gap-3 p-2.5 px-3 rounded-2xl border border-border hover:bg-muted/60 transition-colors">
+                <Icon size={18} className="text-[var(--foreground)] shrink-0" />
                 <div>
-                  <p className="text-sm font-semibold text-[var(--navy)]">{label}</p>
-                  <p className="text-[0.75rem] text-[var(--muted)]">{sub}</p>
+                  <p className="text-sm font-semibold text-[var(--foreground)]">{label}</p>
+                  <p className="text-[0.75rem] text-[var(--muted-foreground)]">{sub}</p>
                 </div>
               </Link>
             ))}
@@ -77,20 +77,20 @@ export default async function InventoryPage() {
         </Card>
 
         {/* Active checkouts */}
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden p-0 gap-0">
           <div className="px-5 py-4 border-b border-[var(--border)] flex justify-between items-center">
-            <h2 className="text-base font-medium text-[var(--navy)]">Active checkouts</h2>
-            <Link href="/inventory/checkouts" className="text-[0.78rem] text-[var(--gold)] font-semibold hover:underline">View all →</Link>
+            <h2 className="text-base font-semibold text-[var(--foreground)]">Active checkouts</h2>
+            <Link href="/inventory/checkouts" className="text-[0.78rem] text-[var(--brand)] font-semibold hover:underline">View all →</Link>
           </div>
           {checkouts.length === 0 ? (
-            <p className="p-5 px-5 text-[var(--muted)] text-sm">No active checkouts.</p>
+            <p className="p-5 px-5 text-[var(--muted-foreground)] text-sm">No active checkouts.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-muted/60">
                   <tr>
                     {["Item", "Checked out by", "Due back"].map((h) => (
-                      <th key={h} className="py-2.5 px-4 text-left text-xs tracking-[0.4px] text-[var(--muted)] whitespace-nowrap font-medium">{h}</th>
+                      <th key={h} className="py-2.5 px-4 text-left text-xs tracking-[0.4px] text-[var(--muted-foreground)] whitespace-nowrap font-medium">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -100,17 +100,17 @@ export default async function InventoryPage() {
                     return (
                       <tr key={co.id} className="border-t border-border/60 hover:bg-muted/40">
                         <td className="py-2.5 px-4">
-                          <p className="font-semibold text-[var(--navy)] text-[0.85rem]">{co.item.name}</p>
-                          {co.item.assetTag && <p className="text-[0.72rem] text-[var(--muted)]">#{co.item.assetTag}</p>}
+                          <p className="font-semibold text-[var(--foreground)] text-[0.85rem]">{co.item.name}</p>
+                          {co.item.assetTag && <p className="text-[0.72rem] text-[var(--muted-foreground)]">#{co.item.assetTag}</p>}
                         </td>
                         <td className="py-2.5 px-4 text-[var(--slate)] whitespace-nowrap">{co.checkedOutBy.name}</td>
                         <td className="py-2.5 px-4 whitespace-nowrap">
                           {co.dueBack ? (
-                            <span className={`text-[0.8rem] font-semibold ${isOverdue ? "text-danger" : "text-[var(--slate)]"}`}>
+                            <span className={`text-[0.8rem] font-semibold ${isOverdue ? "text-red-700" : "text-[var(--slate)]"}`}>
                               {isOverdue ? "⚠ " : ""}{new Date(co.dueBack).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                             </span>
                           ) : (
-                            <span className="text-[var(--muted)] text-[0.8rem]">—</span>
+                            <span className="text-[var(--muted-foreground)] text-[0.8rem]">—</span>
                           )}
                         </td>
                       </tr>
@@ -124,17 +124,17 @@ export default async function InventoryPage() {
       </div>
 
       {/* Recent items */}
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden p-0 gap-0">
         <div className="px-5 py-4 border-b border-[var(--border)] flex justify-between items-center">
-          <h2 className="text-base font-medium text-[var(--navy)]">Recent items</h2>
-          <Link href="/inventory/items" className="text-[0.78rem] text-[var(--gold)] font-semibold hover:underline">View all →</Link>
+          <h2 className="text-base font-semibold text-[var(--foreground)]">Recent items</h2>
+          <Link href="/inventory/items" className="text-[0.78rem] text-[var(--brand)] font-semibold hover:underline">View all →</Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/60">
               <tr>
                 {["Item", "Category", "Location", "Qty", "Condition", "Status"].map((h) => (
-                  <th key={h} className="py-2.5 px-4 text-left text-xs tracking-[0.4px] text-[var(--muted)] whitespace-nowrap font-medium">{h}</th>
+                  <th key={h} className="py-2.5 px-4 text-left text-xs tracking-[0.4px] text-[var(--muted-foreground)] whitespace-nowrap font-medium">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -143,8 +143,8 @@ export default async function InventoryPage() {
                 <tr key={item.id} className="border-t border-border/60 hover:bg-muted/40">
                   <td className="py-2.5 px-4">
                     <Link href={`/inventory/items/${item.id}`} className="no-underline">
-                      <p className="font-semibold text-[var(--navy)] text-[0.875rem]">{item.name}</p>
-                      {item.assetTag && <p className="text-[0.72rem] text-[var(--muted)]">#{item.assetTag}</p>}
+                      <p className="font-semibold text-[var(--foreground)] text-[0.875rem]">{item.name}</p>
+                      {item.assetTag && <p className="text-[0.72rem] text-[var(--muted-foreground)]">#{item.assetTag}</p>}
                     </Link>
                   </td>
                   <td className="py-2.5 px-4 text-[var(--slate)] text-[0.85rem]">{item.category?.name ?? "—"}</td>
@@ -160,8 +160,8 @@ export default async function InventoryPage() {
               ))}
               {items.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-8 px-4 text-center text-[var(--muted)]">
-                    No inventory items yet. <Link href="/inventory/items/new" className="text-[var(--gold)] font-semibold">Add the first item →</Link>
+                  <td colSpan={6} className="py-8 px-4 text-center text-[var(--muted-foreground)]">
+                    No inventory items yet. <Link href="/inventory/items/new" className="text-[var(--brand)] font-semibold">Add the first item →</Link>
                   </td>
                 </tr>
               )}
@@ -175,11 +175,11 @@ export default async function InventoryPage() {
 
 function ConditionBadge({ condition }: { condition: string }) {
   const map: Record<string, { label: string; classes: string }> = {
-    EXCELLENT:  { label: "Excellent",  classes: "bg-success/10 text-success border border-success/25" },
-    GOOD:       { label: "Good",       classes: "bg-info/10 text-info border border-info/25" },
-    FAIR:       { label: "Fair",       classes: "bg-warning/10 text-warning border border-warning/25" },
-    POOR:       { label: "Poor",       classes: "bg-danger/10 text-danger border border-danger/25" },
-    DAMAGED:    { label: "Damaged",    classes: "bg-danger/10 text-danger border border-danger/25" },
+    EXCELLENT:  { label: "Excellent",  classes: "bg-emerald-50 text-emerald-700 border border-emerald-200" },
+    GOOD:       { label: "Good",       classes: "bg-blue-50 text-blue-700 border border-blue-200" },
+    FAIR:       { label: "Fair",       classes: "bg-amber-50 text-amber-700 border border-amber-200" },
+    POOR:       { label: "Poor",       classes: "bg-red-50 text-red-700 border border-red-200" },
+    DAMAGED:    { label: "Damaged",    classes: "bg-red-50 text-red-700 border border-red-200" },
     DISPOSED:   { label: "Disposed",   classes: "bg-foreground/5 text-muted-foreground border border-foreground/10" },
   };
   const s = map[condition] ?? { label: condition, classes: "bg-foreground/5 text-muted-foreground border border-foreground/10" };

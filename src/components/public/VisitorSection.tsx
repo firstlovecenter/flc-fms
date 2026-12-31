@@ -29,22 +29,22 @@ export default function VisitorSection({
       <div className="mb-7 flex items-end justify-between gap-4">
         <div className="min-w-0">
           {eyebrow && (
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--gold-muted)]">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-dark)]">
               {eyebrow}
             </p>
           )}
           <h2
             id={headingId}
-            className="font-display text-2xl font-bold text-[var(--navy)] sm:text-3xl"
+            className="font-display text-2xl font-bold text-[var(--foreground)] sm:text-3xl"
           >
             {title}
           </h2>
           {description && (
-            <p className="mt-1.5 text-sm text-[var(--text-muted)]">{description}</p>
+            <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">{description}</p>
           )}
         </div>
         {meta && (
-          <span className="shrink-0 text-sm text-[var(--text-muted)]">{meta}</span>
+          <span className="shrink-0 text-sm text-[var(--muted-foreground)]">{meta}</span>
         )}
       </div>
       {children}

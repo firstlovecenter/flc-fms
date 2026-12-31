@@ -10,7 +10,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { FilterPills } from "@/components/layout/ListControls";
 import { EmptyState } from "@/components/ui/empty";
 
-const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted)] whitespace-nowrap";
+const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap";
 
 const STATUS_FILTERS = ["ALL", "OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"] as const;
 
@@ -71,7 +71,6 @@ export default async function MaintenancePage(
             <Plus size={16} /> New request
           </Link>
         }
-        className="mb-0"
       />
 
       <div className="grid grid-cols-3 gap-3">
@@ -103,7 +102,7 @@ export default async function MaintenancePage(
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
           <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/60">

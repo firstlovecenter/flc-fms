@@ -96,9 +96,9 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
   }
 
   return (
-    <Card className="p-6 space-y-4">
+    <Card className="p-6 gap-4">
       {error && (
-        <div className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
       )}
 
       <div className="space-y-2">
@@ -119,20 +119,20 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
                   onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                   placeholder="Phone"
                 />
-                <button onClick={handleSave} disabled={isPending} aria-label="Save" className="p-1.5 rounded-lg bg-success/10 text-success hover:bg-success/20">
+                <button onClick={handleSave} disabled={isPending} aria-label="Save" className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
                   <Check size={14} />
                 </button>
-                <button onClick={cancel} aria-label="Cancel" className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted)]">
+                <button onClick={cancel} aria-label="Cancel" className="p-1.5 rounded-lg hover:bg-muted text-[var(--muted-foreground)]">
                   <X size={14} />
                 </button>
               </div>
             ) : (
               <>
                 <div className="flex items-center gap-3">
-                  <span className={`text-sm font-medium ${bishop.isActive ? "text-[var(--navy)]" : "text-[var(--muted)] line-through"}`}>
+                  <span className={`text-sm font-medium ${bishop.isActive ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] line-through"}`}>
                     {bishop.name}
                   </span>
-                  <span className="text-xs text-[var(--muted)]">{bishop.phone}</span>
+                  <span className="text-xs text-[var(--muted-foreground)]">{bishop.phone}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -140,8 +140,8 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
                     disabled={isPending}
                     className={`text-xs px-3 py-1 rounded-full border transition-colors ${
                       bishop.isActive
-                        ? "bg-success/10 text-success border-success/25 hover:bg-success/20"
-                        : "bg-muted text-[var(--muted)] border-border hover:bg-muted"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                        : "bg-muted text-[var(--muted-foreground)] border-border hover:bg-muted"
                     }`}
                   >
                     {bishop.isActive ? "Active" : "Inactive"}
@@ -149,14 +149,14 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
                   <button
                     onClick={() => startEdit(bishop)}
                     aria-label="Edit bishop"
-                    className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted)] hover:text-[var(--navy)]"
+                    className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   >
                     <Pencil size={13} />
                   </button>
                   <button
                     onClick={() => handleDelete(bishop)}
                     disabled={isPending}
-                    className="p-1.5 rounded-lg hover:bg-danger/10 text-[var(--muted)] hover:text-danger disabled:opacity-50"
+                    className="p-1.5 rounded-lg hover:bg-red-50 text-[var(--muted-foreground)] hover:text-red-700 disabled:opacity-50"
                     title="Delete bishop"
                     aria-label="Delete bishop"
                   >
@@ -168,12 +168,12 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
           </div>
         ))}
         {bishops.length === 0 && !adding && (
-          <p className="text-sm text-[var(--muted)] py-4 text-center">No bishops added yet.</p>
+          <p className="text-sm text-[var(--muted-foreground)] py-4 text-center">No bishops added yet.</p>
         )}
       </div>
 
       {adding ? (
-        <div className="flex items-center gap-3 py-3 px-4 bg-gold-pale border border-[var(--navy)] rounded-xl flex-wrap">
+        <div className="flex items-center gap-3 py-3 px-4 bg-brand-pale border border-[var(--foreground)] rounded-xl flex-wrap">
           <Input
             className="text-sm flex-1 min-w-[140px]"
             value={form.name}
@@ -195,7 +195,7 @@ export default function BishopManager({ initialBishops }: { initialBishops: Bish
       ) : (
         <button
           onClick={startAdd}
-          className="flex items-center gap-2 text-sm text-[var(--navy)] hover:text-[var(--gold)] transition-colors py-1"
+          className="flex items-center gap-2 text-sm text-[var(--foreground)] hover:text-[var(--brand)] transition-colors py-1"
         >
           <Plus size={15} /> Add Bishop
         </button>

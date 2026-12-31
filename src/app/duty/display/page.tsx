@@ -46,7 +46,7 @@ export default async function DutyDisplayPage(
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[var(--duty-board-bg)] flex items-center justify-center text-[var(--muted)]">
+        <div className="min-h-screen bg-[var(--page-bg)] flex items-center justify-center text-[var(--muted-foreground)]">
           Loading duty board…
         </div>
       }

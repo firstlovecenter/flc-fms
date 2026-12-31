@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/ui/empty";
 import PageHeader from "@/components/layout/PageHeader";
 import { cn } from "@/lib/utils";
 
-const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted)] whitespace-nowrap";
+const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap";
 const TD = "px-4 py-3 align-middle";
 
 export default async function FacilitiesPage() {
@@ -54,7 +54,6 @@ export default async function FacilitiesPage() {
             </Link>
           </>
         ) : undefined}
-        className="mb-0"
       />
 
       {facilities.length === 0 ? (
@@ -69,7 +68,7 @@ export default async function FacilitiesPage() {
           ) : undefined}
         />
       ) : (
-        <div className="overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
           <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/60">
@@ -93,21 +92,21 @@ export default async function FacilitiesPage() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={f.images[0]} alt="" className="size-full object-cover" />
                         ) : (
-                          <span className="flex size-full items-center justify-center text-[var(--muted)]">
+                          <span className="flex size-full items-center justify-center text-[var(--muted-foreground)]">
                             <Building2 size={18} />
                           </span>
                         )}
                       </span>
                       <span className="min-w-0">
-                        <span className="block font-medium text-[var(--navy)] group-hover:underline">{f.name}</span>
+                        <span className="block font-medium text-[var(--foreground)] group-hover:underline">{f.name}</span>
                         {f.description && (
-                          <span className="mt-0.5 line-clamp-1 block text-xs text-[var(--muted)]">{f.description}</span>
+                          <span className="mt-0.5 line-clamp-1 block text-xs text-[var(--muted-foreground)]">{f.description}</span>
                         )}
                       </span>
                     </Link>
                   </td>
                   <td className={cn(TD, "text-right tabular-nums text-[var(--slate)]")}>{f.capacity.toLocaleString()}</td>
-                  <td className={cn(TD, "text-right tabular-nums text-[var(--slate)] sm:max-lg:hidden")}>
+                  <td className={cn(TD, "whitespace-nowrap text-right tabular-nums text-[var(--slate)] sm:max-lg:hidden")}>
                     {f._count.pricing} {f._count.pricing === 1 ? "category" : "categories"}
                   </td>
                   <td className={cn(TD, "text-right tabular-nums text-[var(--slate)] sm:max-lg:hidden")}>{f._count.timeSlots}</td>
@@ -125,7 +124,7 @@ export default async function FacilitiesPage() {
                     <Link
                       href={`/facilities/${f.id}`}
                       aria-label={`Open ${f.name}`}
-                      className="flex size-8 items-center justify-center rounded-full text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                      className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
                     >
                       <ChevronRight size={16} />
                     </Link>

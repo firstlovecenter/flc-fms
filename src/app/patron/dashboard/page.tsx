@@ -45,11 +45,10 @@ export default async function PatronDashboardPage() {
 				title={`Welcome back, ${session.name.split(" ")[0]}`}
 				description="Your facility bookings at First Love Center, and what's coming up next."
 				actions={
-					<Link href="/patron/book" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
+					<Link href="/patron/book" className={cn(buttonVariants({ variant: "brand" }), "gap-2")}>
 						<Plus size={15} aria-hidden /> Book a facility
 					</Link>
 				}
-				className="mb-0"
 			/>
 
 			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -71,7 +70,7 @@ export default async function PatronDashboardPage() {
 					title="Recent bookings"
 					description="Your five most recent requests."
 					actions={
-						<Link href="/patron/bookings" className="link-gold inline-flex items-center gap-1 text-[0.88rem]">
+						<Link href="/patron/bookings" className="link-brand inline-flex items-center gap-1 text-[0.88rem]">
 							View all <ArrowRight size={14} />
 						</Link>
 					}
@@ -82,7 +81,7 @@ export default async function PatronDashboardPage() {
 						title="No bookings yet"
 						description="When you book a facility, it appears here with its status."
 						action={
-							<Link href="/patron/book" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
+							<Link href="/patron/book" className={cn(buttonVariants({ variant: "brand" }), "gap-2")}>
 								<Plus size={15} /> Book a facility
 							</Link>
 						}
@@ -102,16 +101,16 @@ export default async function PatronDashboardPage() {
 				)}
 			</section>
 
-			<div className="flex flex-col items-start justify-between gap-4 rounded-[1.25rem] border border-border/70 bg-card p-5 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:p-6">
+			<div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-xs sm:flex-row sm:items-center sm:p-6">
 				<div className="flex items-center gap-3">
-					<span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border/80 text-facilities">
+					<span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border/80 text-teal-700">
 						<Building2 size={18} />
 					</span>
 					<div>
-						<p className="font-medium text-[var(--navy)]">
+						<p className="font-medium text-[var(--foreground)]">
 							{facilitiesOpen} venue{facilitiesOpen !== 1 ? "s" : ""} open for booking
 						</p>
-						<p className="text-sm text-[var(--muted)]">Pick a space, a date and a time slot.</p>
+						<p className="text-sm text-[var(--muted-foreground)]">Pick a space, a date and a time slot.</p>
 					</div>
 				</div>
 				<Link href="/patron/book" className={cn(buttonVariants({ variant: "outline" }), "gap-2")}>

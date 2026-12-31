@@ -25,7 +25,7 @@ export type BookingTableRow = {
   ac?: boolean;
 };
 
-const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted)] whitespace-nowrap";
+const TH = "px-4 py-2.5 text-left text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap";
 const TD = "px-4 py-3 align-middle";
 
 /**
@@ -45,7 +45,7 @@ export default function BookingTable({
   showBooker?: boolean;
 }) {
   return (
-    <div className="overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead className="bg-muted/60">
@@ -63,7 +63,7 @@ export default function BookingTable({
           {rows.map((b) => {
             const start = new Date(b.startTime);
             const open = () => onOpen?.(b.id);
-            const titleClass = "text-left font-medium text-[var(--navy)] hover:underline focus-visible:underline focus-visible:outline-none";
+            const titleClass = "text-left font-medium text-[var(--foreground)] hover:underline focus-visible:underline focus-visible:outline-none";
             return (
               <tr
                 key={b.id}
@@ -78,8 +78,8 @@ export default function BookingTable({
                   <span className="hidden items-center gap-3 sm:flex">
                     <DateChip iso={b.startTime} />
                     <span className="leading-tight">
-                      <span className="block text-sm text-[var(--navy)]">{format(start, "EEE")}</span>
-                      <span className="block text-xs text-[var(--muted)]">{formatTimeRange(b.startTime, b.endTime)}</span>
+                      <span className="block text-sm text-[var(--foreground)]">{format(start, "EEE")}</span>
+                      <span className="block text-xs text-[var(--muted-foreground)]">{formatTimeRange(b.startTime, b.endTime)}</span>
                     </span>
                   </span>
                   <span className="sm:hidden">{format(start, "EEE d MMM")}, {formatTimeRange(b.startTime, b.endTime)}</span>
@@ -94,16 +94,16 @@ export default function BookingTable({
                     {b.ac && <AcPill />}
                     {b.tags}
                   </div>
-                  {b.subtitle && <div className="mt-0.5 text-xs text-[var(--muted)]">{b.subtitle}</div>}
+                  {b.subtitle && <div className="mt-0.5 text-xs text-[var(--muted-foreground)]">{b.subtitle}</div>}
                 </td>
                 <td className={cn(TD, "text-[var(--slate)]")}>{b.facility}</td>
                 {showBooker && (
                   <td className={cn(TD, "sm:max-lg:hidden")}>
-                    <span className="block text-[var(--navy)]">{b.booker || "—"}</span>
-                    {b.bookerNote && <span className="block text-xs text-[var(--muted)]">{b.bookerNote}</span>}
+                    <span className="block text-[var(--foreground)]">{b.booker || "—"}</span>
+                    {b.bookerNote && <span className="block text-xs text-[var(--muted-foreground)]">{b.bookerNote}</span>}
                   </td>
                 )}
-                <td className={cn(TD, "whitespace-nowrap text-right font-medium tabular-nums text-[var(--navy)]")}>
+                <td className={cn(TD, "whitespace-nowrap text-right font-medium tabular-nums text-[var(--foreground)]")}>
                   {formatCurrency(b.amount)}
                 </td>
                 <td className={TD}>
@@ -116,7 +116,7 @@ export default function BookingTable({
                       <Link
                         href={hrefFor(b.id)}
                         aria-label={`Open ${b.title}`}
-                        className="flex size-8 items-center justify-center rounded-full text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                        className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
                       >
                         <ChevronRight size={16} />
                       </Link>
@@ -125,7 +125,7 @@ export default function BookingTable({
                         type="button"
                         onClick={open}
                         aria-label={`Open ${b.title}`}
-                        className="flex size-8 items-center justify-center rounded-full text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                        className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
                       >
                         <ChevronRight size={16} />
                       </button>

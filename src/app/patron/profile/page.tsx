@@ -106,7 +106,7 @@ export default function PatronProfilePage() {
     return (
       <div className="max-w-2xl space-y-5" aria-busy="true" aria-label="Loading profile">
         <div className="h-9 w-48 animate-pulse rounded-full bg-muted" />
-        {[0, 1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-[1.25rem] bg-card" />)}
+        {[0, 1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-xl bg-card" />)}
       </div>
     );
   }
@@ -116,12 +116,11 @@ export default function PatronProfilePage() {
       <PageHeader
         title="Profile"
         description="Your name, contact details and password. The office uses your phone number to reach you about bookings."
-        className="mb-0"
       />
 
       {/* Profile picture */}
       <Card className="p-6">
-        <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted)] mb-5">
+        <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted-foreground)] mb-5">
           <User size={15} /> Photo
         </div>
         <div className="flex items-center gap-5">
@@ -136,7 +135,7 @@ export default function PatronProfilePage() {
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--border)]"
               />
             ) : (
-              <div className="w-20 h-20 rounded-full bg-[var(--gold)]/10 border-2 border-[var(--gold)]/20 flex items-center justify-center text-2xl font-bold text-[var(--gold)]">
+              <div className="w-20 h-20 rounded-full bg-[var(--brand)]/10 border-2 border-[var(--brand)]/20 flex items-center justify-center text-2xl font-bold text-[var(--brand)]">
                 {initials || "?"}
               </div>
             )}
@@ -159,12 +158,12 @@ export default function PatronProfilePage() {
             >
               {uploading ? "Uploading…" : "Change photo"}
             </Button>
-            <p className="text-xs text-[var(--muted)] mt-1">JPG, PNG or WebP · max 5 MB</p>
+            <p className="text-xs text-[var(--muted-foreground)] mt-1">JPG, PNG or WebP · max 5 MB</p>
           </div>
         </div>
         <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
         {message && (
-          <div className={`mt-4 p-3 rounded-xl text-sm ${message.type === "success" ? "bg-success/10 text-success border border-success/25" : "bg-danger/10 text-danger border border-danger/25"}`}>
+          <div className={`mt-4 p-3 rounded-xl text-sm ${message.type === "success" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
             {message.text}
           </div>
         )}
@@ -172,7 +171,7 @@ export default function PatronProfilePage() {
 
       {/* Profile details */}
       <Card className="p-6">
-        <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted)] mb-5">
+        <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted-foreground)] mb-5">
           <User size={15} /> Details
         </div>
 
@@ -197,12 +196,12 @@ export default function PatronProfilePage() {
 
       {/* Change password */}
       <Card className="p-6">
-        <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted)] mb-5">
+        <div className="flex items-center gap-2 text-sm font-medium text-[var(--muted-foreground)] mb-5">
           <KeyRound size={15} /> Password
         </div>
 
         {pwMessage && (
-          <div className={`mb-4 p-3 rounded-xl text-sm ${pwMessage.type === "success" ? "bg-success/10 text-success border border-success/25" : "bg-danger/10 text-danger border border-danger/25"}`}>
+          <div className={`mb-4 p-3 rounded-xl text-sm ${pwMessage.type === "success" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
             {pwMessage.text}
           </div>
         )}
@@ -212,7 +211,7 @@ export default function PatronProfilePage() {
             <label className="block text-sm font-medium text-[var(--slate)] mb-1">Current Password</label>
             <div className="relative">
               <Input name="current" type={showCurrent ? "text" : "password"} required className="pr-10" autoComplete="current-password" />
-              <button type="button" aria-label={showCurrent ? "Hide password" : "Show password"} onClick={() => setShowCurrent(s => !s)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]">
+              <button type="button" aria-label={showCurrent ? "Hide password" : "Show password"} onClick={() => setShowCurrent(s => !s)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">
                 {showCurrent ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
@@ -221,7 +220,7 @@ export default function PatronProfilePage() {
             <label className="block text-sm font-medium text-[var(--slate)] mb-1">New Password</label>
             <div className="relative">
               <Input name="new" type={showNew ? "text" : "password"} required minLength={8} className="pr-10" autoComplete="new-password" placeholder="Min. 8 characters" />
-              <button type="button" aria-label={showNew ? "Hide password" : "Show password"} onClick={() => setShowNew(s => !s)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]">
+              <button type="button" aria-label={showNew ? "Hide password" : "Show password"} onClick={() => setShowNew(s => !s)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">
                 {showNew ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>

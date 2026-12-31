@@ -81,7 +81,6 @@ export default async function StoreroomsPage() {
       <PageHeader
         title="Storerooms"
         description="Self-service collection and return of booked items. Bookers scan the QR code on the door; staff check every return."
-        className="mb-0"
         actions={canManage ? (
           <Link href="/storerooms/new" className={cn(buttonVariants({ variant: "default" }), "gap-2")}>
             <Plus size={15} /> New storeroom
@@ -90,7 +89,7 @@ export default async function StoreroomsPage() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Returns to check" value={toCheck.length} color="gold" icon={<ClipboardCheck size={16} />} sub="Awaiting staff" />
+        <StatCard label="Returns to check" value={toCheck.length} color="brand" icon={<ClipboardCheck size={16} />} sub="Awaiting staff" />
         <StatCard label="Open problems" value={issues.length} color="danger" icon={<AlertTriangle size={16} />} sub="Damaged or incomplete" />
         <StatCard label="Items out" value={itemsOut.length} color="inventory" icon={<PackageOpen size={16} />} sub="Collected, not returned" />
         <StatCard label="Overdue" value={overdue} color={overdue ? "danger" : "neutral"} icon={<Clock size={16} />} sub="Past return time" />
@@ -129,12 +128,12 @@ export default async function StoreroomsPage() {
             {issues.map((h) => (
               <div key={h.id} className="space-y-2 px-5 py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <Link href={`/bookings/${h.booking.id}`} className="font-semibold text-[var(--navy)] hover:underline">{h.booking.title}</Link>
-                  <span className="text-xs text-[var(--muted)]">{h.storeroom.name} · checked by {h.verifiedBy?.name ?? "—"}</span>
+                  <Link href={`/bookings/${h.booking.id}`} className="font-semibold text-[var(--foreground)] hover:underline">{h.booking.title}</Link>
+                  <span className="text-xs text-[var(--muted-foreground)]">{h.storeroom.name} · checked by {h.verifiedBy?.name ?? "—"}</span>
                 </div>
                 <ul className="text-sm text-[var(--slate)]">
                   {h.lines.filter((l) => l.staffCondition && l.staffCondition !== "GOOD").map((l) => (
-                    <li key={l.id}>{l.item.name}: <strong className="text-danger">{l.staffCondition?.toLowerCase()}</strong> ({l.quantity}/{l.expectedQuantity} returned)</li>
+                    <li key={l.id}>{l.item.name}: <strong className="text-red-700">{l.staffCondition?.toLowerCase()}</strong> ({l.quantity}/{l.expectedQuantity} returned)</li>
                   ))}
                 </ul>
                 {h.verifiedNote && <p className="text-sm text-[var(--slate)]">“{h.verifiedNote}”</p>}
@@ -152,13 +151,13 @@ export default async function StoreroomsPage() {
           {itemsOut.map((o) => (
             <div key={o.key} className="flex flex-wrap items-start justify-between gap-3 px-5 py-3">
               <div className="min-w-0">
-                <Link href={`/bookings/${o.bookingId}`} className="font-medium text-[var(--navy)] hover:underline">{o.title}</Link>
-                <p className="text-xs text-[var(--muted)]">
+                <Link href={`/bookings/${o.bookingId}`} className="font-medium text-[var(--foreground)] hover:underline">{o.title}</Link>
+                <p className="text-xs text-[var(--muted-foreground)]">
                   {o.storeroomName} · collected by {o.collectedBy}{o.contactPhone ? ` · ${o.contactPhone}` : ""}
                 </p>
                 <p className="text-xs text-[var(--slate)]">{o.items.map((i) => `${i.quantity} × ${i.name}`).join(", ")}</p>
               </div>
-              <span className={cn("text-xs font-semibold", o.dueAt < now ? "text-danger" : "text-[var(--muted)]")}>
+              <span className={cn("text-xs font-semibold", o.dueAt < now ? "text-red-700" : "text-[var(--muted-foreground)]")}>
                 {o.dueAt < now ? "Overdue · " : "Due "}{formatDateTime(o.dueAt)}
               </span>
             </div>
@@ -172,12 +171,12 @@ export default async function StoreroomsPage() {
           {recent.map((h) => (
             <div key={h.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-sm">
               <span className="min-w-0">
-                <strong className="font-medium text-[var(--navy)]">{h.type === "PICKUP" ? "Collected" : "Returned"}</strong>{" "}
+                <strong className="font-medium text-[var(--foreground)]">{h.type === "PICKUP" ? "Collected" : "Returned"}</strong>{" "}
                 <Link href={`/bookings/${h.booking.id}`} className="hover:underline">{h.booking.title}</Link>
-                <span className="text-[var(--muted)]"> · {h.name} · {h.storeroom.name}</span>
-                {(h.reportedIssue || h.staffIssue) && <span className="ml-1.5 text-xs font-semibold text-danger">problem</span>}
+                <span className="text-[var(--muted-foreground)]"> · {h.name} · {h.storeroom.name}</span>
+                {(h.reportedIssue || h.staffIssue) && <span className="ml-1.5 text-xs font-semibold text-red-700">problem</span>}
               </span>
-              <span className="text-xs text-[var(--muted)]">{formatDateTime(h.createdAt)}</span>
+              <span className="text-xs text-[var(--muted-foreground)]">{formatDateTime(h.createdAt)}</span>
             </div>
           ))}
         </div>
@@ -190,13 +189,13 @@ export default async function StoreroomsPage() {
             {storerooms.map((s) => (
               <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                 <div>
-                  <p className="font-medium text-[var(--navy)]">
+                  <p className="font-medium text-[var(--foreground)]">
                     {s.name}
-                    {!s.isActive && <span className="ml-2 text-xs font-normal text-[var(--muted)]">(inactive)</span>}
+                    {!s.isActive && <span className="ml-2 text-xs font-normal text-[var(--muted-foreground)]">(inactive)</span>}
                   </p>
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="text-xs text-[var(--muted-foreground)]">
                     {s._count.items} item{s._count.items === 1 ? "" : "s"} · pickup opens {s.pickupLeadMinutes} min before · due {s.returnGraceMinutes} min after
-                    {!s.accessCode && <span className="font-semibold text-danger"> · no door code set</span>}
+                    {!s.accessCode && <span className="font-semibold text-red-700"> · no door code set</span>}
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -216,9 +215,9 @@ function Section({ title, icon, empty, children }: { title: string; icon: React.
   return (
     <Card className="gap-0 overflow-hidden p-0">
       <div className="border-b border-[var(--border)] px-5 py-3.5">
-        <h2 className="flex items-center gap-2 font-semibold text-[var(--navy)]">{icon} {title}</h2>
+        <h2 className="flex items-center gap-2 font-semibold text-[var(--foreground)]">{icon} {title}</h2>
       </div>
-      {empty ? <p className="px-5 py-8 text-center text-sm text-[var(--muted)]">{empty}</p> : <div className={title === "Returns to check" ? "p-4" : ""}>{children}</div>}
+      {empty ? <p className="px-5 py-8 text-center text-sm text-[var(--muted-foreground)]">{empty}</p> : <div className={title === "Returns to check" ? "p-4" : ""}>{children}</div>}
     </Card>
   );
 }

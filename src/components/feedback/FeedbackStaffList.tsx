@@ -40,13 +40,6 @@ export default async function FeedbackStaffList({
 
   return (
     <div className="space-y-6 animate-fade-in relative">
-      <div
-        className="fixed top-[100px] -right-[80px] w-[350px] h-[350px] rounded-full pointer-events-none z-0"
-        style={{
-          background: "radial-gradient(circle, hsl(var(--gold-hsl)/0.08) 0%, transparent 70%)",
-        }}
-      />
-
       <PageHeader
         variant="hero"
         eyebrow="Public Submissions"
@@ -67,10 +60,10 @@ export default async function FeedbackStaffList({
             key={s}
             href={`/feedback?status=${s}`}
             className={cn(
-              "px-4 py-2 rounded-full text-[0.8rem] font-semibold transition-all duration-150 border",
+              "inline-flex h-9 items-center rounded-lg border px-3 text-sm font-medium transition-colors",
               activeStatus === s
-                ? "bg-[var(--navy)] dark:bg-[var(--navy-light)] text-white border-[hsl(var(--gold-hsl)/0.3)] shadow-[0_4px_12px_rgba(10,22,40,0.15)] -translate-y-0.5"
-                : "bg-white/80 dark:bg-[rgba(255,255,255,0.06)] text-[var(--slate)] dark:text-[var(--muted)] border-[hsl(var(--gold-hsl)/0.15)] hover:-translate-y-px hover:border-[hsl(var(--gold-hsl)/0.3)]",
+                ? "border-red-600 bg-red-50 text-red-700"
+                : "bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950",
             )}
           >
             {s.replace("_", " ")}
@@ -79,7 +72,7 @@ export default async function FeedbackStaffList({
       </div>
 
       {items.length === 0 ? (
-        <div className="empty-state card relative z-10">
+        <div className="empty-state rounded-xl border bg-white relative z-10">
           <p>No feedback submissions found.</p>
         </div>
       ) : (

@@ -100,7 +100,7 @@ export default function MobileBottomNav({
     <>
       <nav
         aria-label="Primary"
-        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex items-stretch gap-1 rounded-full border border-border/70 bg-card/95 p-1.5 shadow-[0_12px_32px_-12px_rgb(28_25_23/0.3)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex items-stretch gap-1 rounded-full border border-border bg-card/95 p-1.5 shadow-lg backdrop-blur-md lg:hidden"
       >
         {tabs.map(({ href, label, icon: Icon }) => {
           const active = isNavItemActive(pathname, href);
@@ -111,7 +111,7 @@ export default function MobileBottomNav({
               aria-current={active ? "page" : undefined}
               className={cn(
                 tabClass,
-                active ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))]" : "text-[var(--muted)] hover:text-[var(--navy)]"
+                active ? "bg-red-50 text-red-700" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <Icon size={19} className={active ? "opacity-100" : "opacity-80"} />
@@ -127,8 +127,8 @@ export default function MobileBottomNav({
           className={cn(
             tabClass,
             moreActive && !launcherOpen
-              ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))]"
-              : "text-[var(--muted)] hover:text-[var(--navy)]"
+              ? "bg-red-50 text-red-700"
+              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           )}
         >
           <LayoutGrid size={19} className="opacity-80" />
@@ -152,7 +152,7 @@ export default function MobileBottomNav({
                 onLauncherChange(false);
                 onSearch();
               }}
-              className="mt-3 flex h-11 w-full items-center gap-3 rounded-full border border-border/70 bg-card px-4 text-sm text-[var(--muted)] shadow-[var(--shadow-xs)]"
+              className="mt-3 flex h-11 w-full items-center gap-3 rounded-full border border-border bg-card px-4 text-sm text-[var(--muted-foreground)] shadow-xs"
             >
               <Search size={17} /> Search pages and actions
             </button>
@@ -161,7 +161,7 @@ export default function MobileBottomNav({
           <div className="space-y-5 px-4 pt-5">
             {groups.map((group) => (
               <section key={group.label}>
-                <h3 className="mb-2 px-1 text-xs font-medium text-[var(--muted)]">{group.label}</h3>
+                <h3 className="mb-2 px-1 text-xs font-semibold text-[var(--muted-foreground)]">{group.label}</h3>
                 <div className="grid grid-cols-3 gap-2">
                   {group.items.map(({ href, label }) => {
                     const Icon = NAV_ICONS[href] ?? UserCircle;
@@ -174,11 +174,11 @@ export default function MobileBottomNav({
                         className={cn(
                           "flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-2xl border px-1.5 py-2.5 text-center text-[0.72rem] font-medium leading-tight transition-colors",
                           active
-                            ? "border-transparent bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))]"
-                            : "border-border/70 bg-card text-[var(--navy)] shadow-[var(--shadow-xs)] active:bg-muted"
+                            ? "border-transparent bg-red-50 text-red-700"
+                            : "border-border bg-card text-[var(--foreground)] shadow-xs active:bg-muted"
                         )}
                       >
-                        <Icon size={20} className={active ? "" : "text-[var(--muted)]"} />
+                        <Icon size={20} className={active ? "" : "text-[var(--muted-foreground)]"} />
                         <span className="line-clamp-2">{label}</span>
                       </Link>
                     );
@@ -187,22 +187,22 @@ export default function MobileBottomNav({
               </section>
             ))}
 
-            <section className="rounded-[1.25rem] border border-border/70 bg-card p-1.5 shadow-[var(--shadow-xs)]">
+            <section className="rounded-xl border border-border bg-card p-1.5 shadow-xs">
               <div className="flex items-center gap-2.5 px-2.5 py-2">
-                <span className="flex size-9 items-center justify-center rounded-full bg-muted text-xs font-semibold text-[var(--navy)]">
+                <span className="flex size-9 items-center justify-center rounded-full bg-muted text-xs font-semibold text-[var(--foreground)]">
                   {name.split(" ").filter(Boolean).map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[var(--navy)]">{name}</p>
-                  <p className="text-xs text-[var(--muted)]">{ROLE_LABELS[role] ?? role.replace(/_/g, " ")}</p>
+                  <p className="truncate text-sm font-medium text-[var(--foreground)]">{name}</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">{ROLE_LABELS[role] ?? role.replace(/_/g, " ")}</p>
                 </div>
               </div>
               {canUsePatronContext && (
-                <button type="button" onClick={handlePatronContext} className="flex h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-sm font-medium text-[var(--navy)] active:bg-muted">
-                  <Repeat2 size={17} className="text-[var(--muted)]" /> Switch to patron portal
+                <button type="button" onClick={handlePatronContext} className="flex h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-sm font-medium text-[var(--foreground)] active:bg-muted">
+                  <Repeat2 size={17} className="text-[var(--muted-foreground)]" /> Switch to patron portal
                 </button>
               )}
-              <button type="button" onClick={handleLogout} className="flex h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-sm font-medium text-danger active:bg-danger/5">
+              <button type="button" onClick={handleLogout} className="flex h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-sm font-medium text-red-700 active:bg-red-50">
                 <LogOut size={17} /> Sign out
               </button>
             </section>

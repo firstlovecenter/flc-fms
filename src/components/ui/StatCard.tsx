@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 
 type Accent =
-  | "gold"
+  | "brand"
   | "bookings"
   | "facilities"
   | "inventory"
@@ -36,7 +36,7 @@ interface StatCardProps {
   /** Compact layout for mobile stat rows */
   compact?: boolean;
   /**
-   * The orange gradient tile with white text. One per page at most, for the
+   * The solid red tile with white text. One per page at most, for the
    * number that matters most there.
    */
   hero?: boolean;
@@ -51,27 +51,27 @@ const LEGACY_ALIAS: Partial<Record<Accent, Accent>> = {
 };
 
 const ACCENT_ICON: Record<string, string> = {
-  gold:        "text-gold",
-  bookings:    "text-bookings",
-  facilities:  "text-facilities",
-  inventory:   "text-inventory",
-  maintenance: "text-maintenance",
-  finance:     "text-finance",
-  duty:        "text-duty",
-  success:     "text-success",
-  warning:     "text-warning",
-  danger:      "text-danger",
-  neutral:     "text-muted-foreground",
+  brand:        "bg-red-50 text-red-600",
+  bookings:    "bg-blue-50 text-blue-700",
+  facilities:  "bg-teal-50 text-teal-700",
+  inventory:   "bg-violet-50 text-violet-700",
+  maintenance: "bg-orange-50 text-orange-700",
+  finance:     "bg-emerald-50 text-emerald-700",
+  duty:        "bg-sky-50 text-sky-700",
+  success:     "bg-emerald-50 text-emerald-700",
+  warning:     "bg-amber-50 text-amber-700",
+  danger:      "bg-red-50 text-red-700",
+  neutral:     "bg-neutral-100 text-neutral-600",
 };
 
 /**
- * A rounded number tile: label and a round icon chip on top, the figure, then a
+ * A number tile: label and an icon chip on top, the figure, then a
  * one-line caption. Linked tiles lift on hover and show an arrow.
  */
 export default function StatCard({
   label,
   value,
-  color = "gold",
+  color = "brand",
   sub,
   icon,
   trend,
@@ -81,7 +81,7 @@ export default function StatCard({
   hero = false,
 }: StatCardProps) {
   const accent = LEGACY_ALIAS[color] ?? color;
-  const iconTone = ACCENT_ICON[accent] ?? ACCENT_ICON.gold;
+  const iconTone = ACCENT_ICON[accent] ?? ACCENT_ICON.brand;
   const attention = trend === "down";
 
   const body = (
@@ -94,8 +94,8 @@ export default function StatCard({
           <span
             aria-hidden
             className={cn(
-              "flex size-6 shrink-0 items-center justify-center rounded-full sm:size-7 [&_svg]:size-3 sm:[&_svg]:size-3.5",
-              hero ? "bg-[rgb(255_255_255/0.2)] text-[#fff]" : cn("border border-border/80", iconTone)
+              "flex size-7 shrink-0 items-center justify-center rounded-lg sm:size-8 [&_svg]:size-4",
+              hero ? "bg-[rgb(255_255_255/0.2)] text-[#fff]" : iconTone
             )}
           >
             {icon}
@@ -109,11 +109,11 @@ export default function StatCard({
       ) : (
         <p
           className={cn(
-            "font-display font-medium leading-none tracking-tight tabular-nums break-words",
+            "font-semibold leading-none tabular-nums break-words",
             compact
               ? "mt-2 text-[clamp(1rem,11cqi,1.25rem)] sm:mt-2.5 sm:text-[clamp(1.05rem,11cqi,1.35rem)]"
               : "mt-2 text-[clamp(1.05rem,11cqi,1.3rem)] sm:mt-4 sm:text-[clamp(1.25rem,10cqi,1.75rem)]",
-            hero ? "text-[#fff]" : "text-[var(--navy)] dark:text-[rgba(232,238,248,0.95)]"
+            hero ? "text-[#fff]" : "text-[var(--foreground)] "
           )}
         >
           {value}
@@ -127,7 +127,7 @@ export default function StatCard({
             hero ? "text-[rgb(255_255_255/0.9)]" : "text-muted-foreground"
           )}
         >
-          {attention && !hero && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-warning" />}
+          {attention && !hero && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-amber-600" />}
           <span className="truncate">{sub}</span>
         </p>
       )}
@@ -135,12 +135,12 @@ export default function StatCard({
   );
 
   const cls = cn(
-    "group relative flex flex-col overflow-hidden rounded-[1.25rem] outline-none [container-type:inline-size] transition-[transform,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring",
-    compact ? "min-h-[4.75rem] p-3 sm:min-h-[6.5rem]" : "min-h-[5.25rem] p-3 sm:min-h-[8.5rem] sm:p-4",
+    "group relative flex flex-col overflow-hidden rounded-xl outline-none [container-type:inline-size] transition-[transform,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring",
+    compact ? "min-h-[4.75rem] p-3 sm:min-h-[6.5rem]" : "min-h-[5.25rem] p-3 sm:min-h-[8.5rem] sm:p-5",
     hero
-      ? "bg-gradient-to-br from-[hsl(var(--hero-from,var(--gold-hsl)))] to-[hsl(var(--hero-to,var(--gold-muted-hsl)))] shadow-[0_14px_30px_-14px_hsl(var(--hero-to,var(--gold-muted-hsl))/0.65)]"
-      : "border border-border/70 bg-card shadow-[var(--shadow-xs)]",
-    href && "no-underline sm:hover:-translate-y-0.5 sm:hover:shadow-[var(--shadow-md)]"
+      ? "bg-red-700"
+      : "border bg-white shadow-sm",
+    href && "no-underline hover:border-red-200 hover:shadow"
   );
 
   return href ? (

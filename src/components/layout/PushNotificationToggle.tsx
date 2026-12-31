@@ -33,7 +33,7 @@ function getValidatedVapidKey() {
 }
 
 const ROUND =
-  "flex size-10 items-center justify-center rounded-full border border-border/70 bg-card shadow-[var(--shadow-xs)] transition-colors";
+  "flex size-10 items-center justify-center rounded-full border border-border bg-card shadow-xs transition-colors";
 const ROW =
   "flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[0.8rem] font-medium transition-colors";
 
@@ -164,7 +164,7 @@ export default function PushNotificationToggle({ compact, row }: { compact?: boo
     return compact ? (
       <button
         disabled
-        className={`${ROUND} text-[var(--muted)] cursor-not-allowed opacity-70`}
+        className={`${ROUND} text-[var(--muted-foreground)] cursor-not-allowed opacity-70`}
         title="Notifications blocked — enable in browser settings"
       >
         <BellOff size={15} strokeWidth={1.5} />
@@ -196,7 +196,7 @@ export default function PushNotificationToggle({ compact, row }: { compact?: boo
         onClick={handleToggle}
         disabled={loading}
         aria-label={subscribed ? "Disable push notifications" : "Enable push notifications"}
-        className={`${ROUND} ${subscribed ? "text-[var(--gold)]" : "text-[var(--muted)] hover:text-[var(--navy)]"}`}
+        className={`${ROUND} ${subscribed ? "text-[var(--brand)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`}
         title={subscribed ? "Disable push notifications" : "Enable push notifications"}
       >
         {loading ? (
@@ -218,8 +218,8 @@ export default function PushNotificationToggle({ compact, row }: { compact?: boo
         disabled={loading}
         className={`${ROW} ${
           subscribed
-            ? "text-[var(--gold)] hover:bg-[hsl(var(--sb-bg))]"
-            : "text-[hsl(var(--sb-fg))] hover:bg-[hsl(var(--sb-bg))] hover:text-[hsl(var(--sb-fg-strong))]"
+            ? "text-[var(--brand)] hover:bg-[var(--sb-bg)]"
+            : "text-[var(--sb-fg)] hover:bg-[var(--sb-bg)] hover:text-[var(--sb-fg-strong)]"
         }`}
       >
         {loading ? <Loader2 size={16} className="animate-spin" /> : subscribed ? <Bell size={16} /> : <BellOff size={16} className="opacity-80" />}
@@ -234,7 +234,7 @@ export default function PushNotificationToggle({ compact, row }: { compact?: boo
       disabled={loading}
       className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-colors ${
         subscribed
-          ? "bg-[rgba(255,66,102,0.12)] text-[var(--gold)]"
+          ? "bg-red-50 text-[var(--brand)]"
           : "bg-muted/50 text-muted-foreground hover:bg-muted"
       }`}
       title={subscribed ? "Disable push notifications" : "Enable push notifications"}

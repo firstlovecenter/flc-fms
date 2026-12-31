@@ -61,18 +61,18 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
   }
 
   return (
-    <Card className="p-5 space-y-3">
+    <Card className="p-5 gap-3">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-[var(--navy)]">{label} Config</h3>
+          <h3 className="font-semibold text-[var(--foreground)]">{label} Config</h3>
           {!config && (
-            <p className="text-xs text-[var(--muted)]">Not configured yet</p>
+            <p className="text-xs text-[var(--muted-foreground)]">Not configured yet</p>
           )}
         </div>
         {!editing && (
           <button
             onClick={() => setEditing(true)}
-            className="text-xs text-[var(--gold)] hover:underline"
+            className="text-xs text-[var(--brand)] hover:underline"
           >
             {config ? "Edit" : "Set up"}
           </button>
@@ -89,18 +89,18 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
                 </div>
               ))}
               {config.images.length > 4 && (
-                <div className="w-16 h-16 rounded-2xl border border-border/70 bg-muted flex items-center justify-center text-xs text-[var(--muted)]">
+                <div className="w-16 h-16 rounded-2xl border border-border bg-muted flex items-center justify-center text-xs text-[var(--muted-foreground)]">
                   +{config.images.length - 4}
                 </div>
               )}
             </div>
           )}
           <p>
-            <span className="text-[var(--muted)]">Price:</span>{" "}
+            <span className="text-[var(--muted-foreground)]">Price:</span>{" "}
             <strong>GH₵ {Number(config.price).toFixed(2)}</strong>
           </p>
           <p>
-            <span className="text-[var(--muted)]">Images:</span>{" "}
+            <span className="text-[var(--muted-foreground)]">Images:</span>{" "}
             {config.images.length} uploaded
           </p>
           {config.description && (
@@ -108,7 +108,7 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
           )}
           <p>
             <span
-              className={`text-xs font-semibold ${config.isActive ? "text-success" : "text-danger"}`}
+              className={`text-xs font-semibold ${config.isActive ? "text-emerald-700" : "text-red-700"}`}
             >
               {config.isActive ? "Active" : "Inactive"}
             </span>
@@ -177,7 +177,7 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
             </label>
           </div>
 
-          {error && <p className="text-xs text-danger">{error}</p>}
+          {error && <p className="text-xs text-red-700">{error}</p>}
 
           <div className="flex gap-2">
             <Button
@@ -189,7 +189,7 @@ export default function CeremonyConfigCard({ facilityId, type, config }: Props) 
             </Button>
             <button
               onClick={() => setEditing(false)}
-              className="text-xs text-[var(--muted)] hover:text-[var(--navy)]"
+              className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             >
               Cancel
             </button>

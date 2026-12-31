@@ -5,11 +5,11 @@ import { Card } from "@/components/ui/card";
 
 const STATUS_COLORS: Record<string, string> = {
   ACTIVE:
-    "bg-warning/15 text-warning border-warning/30 dark:bg-warning dark:text-warning dark:border-warning/60",
+    "bg-amber-50 text-amber-700 border-amber-200 ",
   COMPLETED:
-    "bg-info/15 text-info border-info/30 dark:bg-info dark:text-info dark:border-info/60",
+    "bg-blue-50 text-blue-700 border-blue-200 ",
   SIGNED_OFF:
-    "bg-success/15 text-success border-success/30 dark:bg-success dark:text-success dark:border-success/60",
+    "bg-emerald-50 text-emerald-700 border-emerald-200 ",
 };
 
 export default function DutyWeekView({
@@ -35,26 +35,26 @@ export default function DutyWeekView({
             key={day.toISOString()}
             className={`rounded-xl border flex flex-col min-h-[200px] ${
               isToday
-                ? "border-[var(--gold)] bg-[var(--gold-pale)] dark:bg-[var(--gold)]/10"
-                : "border-[var(--border)] bg-[var(--cream-dark)]"
+                ? "border-[var(--brand)] bg-[var(--brand-pale)] "
+                : "border-[var(--border)] bg-[var(--accent)]"
             }`}
           >
             <div
               className={`px-3 py-2.5 border-b ${
-                isToday ? "border-[var(--gold)]/40" : "border-[var(--border)]"
+                isToday ? "border-[var(--brand)]/40" : "border-[var(--border)]"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 {format(day, "EEE")}
               </p>
-              <p className="text-lg font-bold text-[var(--duty-board-fg)]">
+              <p className="text-lg font-bold text-[var(--foreground)]">
                 {format(day, "d MMM")}
               </p>
             </div>
 
             <div className="flex-1 p-2 space-y-2 overflow-y-auto max-h-[70vh]">
               {dayLogs.length === 0 ? (
-                <p className="text-xs text-[var(--muted)] text-center py-6 px-1">
+                <p className="text-xs text-[var(--muted-foreground)] text-center py-6 px-1">
                   No duties
                 </p>
               ) : (
@@ -63,14 +63,14 @@ export default function DutyWeekView({
                   const total = log.items.length;
                   return (
                     <Card key={log.id} className="p-2.5 shadow-sm">
-                      <p className="text-xs font-semibold leading-snug line-clamp-2 text-[var(--navy)]">
+                      <p className="text-xs font-semibold leading-snug line-clamp-2 text-[var(--foreground)]">
                         {log.template.name}
                       </p>
-                      <p className="text-xs text-[var(--muted)] mt-1 truncate">
+                      <p className="text-xs text-[var(--muted-foreground)] mt-1 truncate">
                         {log.assignedTo.name}
                       </p>
                       <div className="flex items-center justify-between gap-1 mt-2">
-                        <span className="text-[10px] text-[var(--muted)]">
+                        <span className="text-[10px] text-[var(--muted-foreground)]">
                           {done}/{total} tasks
                         </span>
                         <span

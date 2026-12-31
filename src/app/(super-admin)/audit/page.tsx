@@ -45,16 +45,16 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
       {/* Count info */}
       {logs.length > 0 && (
         <Card className="p-5 relative z-10">
-          <p className="text-[0.85rem] text-[var(--text-muted)] font-semibold">
-            Showing <strong className="text-[var(--navy)]">{(page - 1) * take + 1}</strong> to{" "}
-            <strong className="text-[var(--navy)]">{Math.min(page * take, total)}</strong> of{" "}
-            <strong className="text-[var(--navy)]">{total.toLocaleString()}</strong> entries
+          <p className="text-[0.85rem] text-[var(--muted-foreground)] font-semibold">
+            Showing <strong className="text-[var(--foreground)]">{(page - 1) * take + 1}</strong> to{" "}
+            <strong className="text-[var(--foreground)]">{Math.min(page * take, total)}</strong> of{" "}
+            <strong className="text-[var(--foreground)]">{total.toLocaleString()}</strong> entries
           </p>
         </Card>
       )}
 
       {/* Table */}
-      <Card className="overflow-hidden relative z-10">
+      <Card className="overflow-hidden relative z-10 p-0 gap-0">
         {logs.length === 0 ? (
           <div className="empty-state py-16">
             <p>No audit log entries.</p>
@@ -75,24 +75,24 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
                   <tr key={l.id}>
                     <td className="whitespace-nowrap text-[0.8rem]">{formatDateTime(l.createdAt)}</td>
                     <td>
-                      <span className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">
+                      <span className="font-medium text-[var(--foreground)] ">
                         {l.user?.name ?? "System"}
                       </span>
                       {l.user?.role && (
-                        <span className="text-[var(--text-muted)] ml-2 text-[0.75rem]">
+                        <span className="text-[var(--muted-foreground)] ml-2 text-[0.75rem]">
                           ({l.user.role})
                         </span>
                       )}
                     </td>
                     <td>
-                      <span className="bg-[rgba(10,22,40,0.06)] dark:bg-[rgba(255,255,255,0.06)] px-2 py-0.5 rounded font-mono text-[var(--navy)] dark:text-[rgba(200,220,255,0.85)] text-[0.8rem]">
+                      <span className="bg-[rgba(10,22,40,0.06)] px-2 py-0.5 rounded font-mono text-[var(--foreground)] text-[0.8rem]">
                         {l.action}
                       </span>
                     </td>
                     <td>
                       {l.entity}
                       {l.entityId && (
-                        <span className="text-[var(--text-muted)] ml-1">#{l.entityId.slice(-6)}</span>
+                        <span className="text-[var(--muted-foreground)] ml-1">#{l.entityId.slice(-6)}</span>
                       )}
                     </td>
                     <td className="font-mono text-[0.75rem]">{l.ipAddress}</td>
@@ -107,7 +107,7 @@ export default async function AuditPage(props: { searchParams: Promise<{ page?: 
       {pages > 1 && (
         <div className="flex justify-end items-center gap-2 text-[0.85rem] relative z-10">
           {page > 1 && <Link href={`/audit?page=${page - 1}`} className={cn(buttonVariants({ variant: "outline" }))}>← Previous</Link>}
-          <span className="text-[var(--text-muted)] px-3">Page {page} of {pages}</span>
+          <span className="text-[var(--muted-foreground)] px-3">Page {page} of {pages}</span>
           {page < pages && <Link href={`/audit?page=${page + 1}`} className={cn(buttonVariants({ variant: "outline" }))}>Next →</Link>}
         </div>
       )}

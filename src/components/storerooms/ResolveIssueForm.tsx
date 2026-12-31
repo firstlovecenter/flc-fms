@@ -37,7 +37,7 @@ export default function ResolveIssueForm({ handoverId }: { handoverId: string })
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
       </div>
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </form>
   );
 }

@@ -17,10 +17,10 @@ export interface FilterOption {
 
 const pillClass = (active: boolean) =>
   cn(
-    "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors",
+    "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors",
     active
-      ? "border-[hsl(var(--btn))] bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))]"
-      : "border-border/70 bg-card text-muted-foreground shadow-[var(--shadow-xs)] hover:border-foreground/30 hover:text-foreground"
+      ? "border-red-600 bg-red-50 text-red-700"
+      : "bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
   );
 
 function Count({ value, active }: { value?: number; active: boolean }) {
@@ -73,7 +73,7 @@ export function FilterPills({
 }
 
 /**
- * In-page tabs as a pill segment control, with the active tab as the ink pill.
+ * In-page tabs as a segmented control, with the active tab tinted red.
  * On phones the pills share the row and wrap instead of scrolling sideways.
  */
 export function SegmentLinks({
@@ -91,7 +91,7 @@ export function SegmentLinks({
     <nav
       aria-label={label}
       className={cn(
-        "flex flex-wrap gap-1 rounded-[1.25rem] border border-border/70 bg-card p-1 shadow-[var(--shadow-xs)] sm:inline-flex sm:rounded-full",
+        "flex flex-wrap gap-1 rounded-xl border bg-white p-1 sm:inline-flex",
         className
       )}
     >
@@ -103,9 +103,9 @@ export function SegmentLinks({
             href={tab.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors sm:flex-none",
+              "inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors sm:flex-none",
               active
-                ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))] shadow-[var(--shadow-xs)]"
+                ? "bg-red-50 text-red-700"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}
           >
@@ -140,7 +140,7 @@ export function ListPagination({
   const start = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const end = Math.min(page * pageSize, total);
   const btn =
-    "inline-flex h-9 items-center rounded-full border border-border bg-card px-4 font-medium transition-colors hover:bg-muted/60";
+    "inline-flex h-10 items-center rounded-lg border bg-background px-4 font-medium transition-colors hover:bg-muted/60";
   const disabled = "pointer-events-none opacity-50";
   return (
     <nav aria-label="Pagination" className={cn("flex flex-wrap items-center justify-between gap-3 text-sm", className)}>

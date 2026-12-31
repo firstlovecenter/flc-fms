@@ -84,8 +84,8 @@ export default function PwaEntryPage() {
   const statusTone = useMemo(
     () =>
       isOnline
-        ? "bg-success/10 text-success border-success/25"
-        : "bg-warning/10 text-warning border-warning/25",
+        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+        : "bg-amber-50 text-amber-700 border-amber-200",
     [isOnline],
   );
 
@@ -221,7 +221,7 @@ export default function PwaEntryPage() {
                 height: 22,
                 borderRadius: 999,
                 border: "2px solid rgba(28,48,88,0.18)",
-                borderTopColor: refreshing ? "var(--gold)" : "var(--navy)",
+                borderTopColor: refreshing ? "var(--brand)" : "var(--foreground)",
                 transform: refreshing
                   ? "rotate(0deg)"
                   : `rotate(${Math.round(pullProgress * 280)}deg) scale(${isArmed ? 1.06 : 1})`,
@@ -232,7 +232,7 @@ export default function PwaEntryPage() {
             <span
               className="text-xs font-semibold tracking-wide uppercase"
               style={{
-                color: isArmed ? "var(--navy)" : "var(--muted)",
+                color: isArmed ? "var(--foreground)" : "var(--muted-foreground)",
                 opacity: Math.max(0.6, pullProgress) || (refreshing ? 1 : 0),
                 transform: `translateY(${Math.max(0, 10 - pullDistance / 9)}px)`,
                 transition: "opacity 120ms ease, transform 120ms ease, color 120ms ease",
@@ -244,8 +244,8 @@ export default function PwaEntryPage() {
         </div>
 
         <Card className="p-6 sm:p-7">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Progressive Web App</p>
-          <h1 className="mt-1 text-3xl font-bold text-[var(--navy)]" style={{ fontFamily: "var(--font-display)" }}>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Progressive Web App</p>
+          <h1 className="mt-1 text-3xl font-bold text-[var(--foreground)]">
             FLC FMS Mobile
           </h1>
           <p className="mt-2 text-sm text-[var(--slate)]">
@@ -258,12 +258,12 @@ export default function PwaEntryPage() {
 
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-xl border border-[var(--border)] bg-white p-3">
-              <p className="text-xs text-[var(--muted)]">Mode</p>
-              <p className="text-sm font-semibold text-[var(--navy)]">{isStandalone ? "Installed app" : "Browser tab"}</p>
+              <p className="text-xs text-[var(--muted-foreground)]">Mode</p>
+              <p className="text-sm font-semibold text-[var(--foreground)]">{isStandalone ? "Installed app" : "Browser tab"}</p>
             </div>
             <div className="rounded-xl border border-[var(--border)] bg-white p-3">
-              <p className="text-xs text-[var(--muted)]">Install support</p>
-              <p className="text-sm font-semibold text-[var(--navy)]">{installEvent ? "Ready" : "Use browser menu"}</p>
+              <p className="text-xs text-[var(--muted-foreground)]">Install support</p>
+              <p className="text-sm font-semibold text-[var(--foreground)]">{installEvent ? "Ready" : "Use browser menu"}</p>
             </div>
           </div>
 
@@ -271,7 +271,7 @@ export default function PwaEntryPage() {
             {installEvent ? (
               <Button
                 type="button"
-                variant="gold"
+                variant="brand"
                 onClick={handleInstall}
                 disabled={installing}
                 className="w-full sm:w-auto"
@@ -286,11 +286,11 @@ export default function PwaEntryPage() {
             <Link href="/login" className={cn(buttonVariants({ variant: "default" }), "w-full sm:w-auto")}>Go to Login</Link>
           </div>
 
-          {installMessage && <p className="mt-3 text-xs text-[var(--muted)]">{installMessage}</p>}
+          {installMessage && <p className="mt-3 text-xs text-[var(--muted-foreground)]">{installMessage}</p>}
         </Card>
 
         <Card className="p-6 sm:p-7">
-          <p className="text-sm font-semibold text-[var(--navy)]">Quick actions</p>
+          <p className="text-sm font-semibold text-[var(--foreground)]">Quick actions</p>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "w-full")}>Open Public Catalog</Link>
             <Link href="/offline" className={cn(buttonVariants({ variant: "outline" }), "w-full")}>View Offline Screen</Link>

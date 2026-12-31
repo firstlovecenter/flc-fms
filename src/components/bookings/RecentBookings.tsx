@@ -28,13 +28,13 @@ export default function RecentBookings({ bookings }: { bookings: Booking[] }) {
         <tbody>
           {bookings.map((b) => (
             <tr key={b.id}>
-              <td className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">{b.title}</td>
+              <td className="font-medium text-[var(--foreground)] ">{b.title}</td>
               <td className="text-[var(--slate)]">{b.facility.name}</td>
               <td className="text-[var(--slate)]">{(b.patron ?? b.user)?.name ?? "—"}</td>
               <td className="text-[var(--slate)] text-[0.82rem]">{formatDateTime(b.startTime)}</td>
-              <td className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">{formatCurrency(Number(b.totalAmount))}</td>
+              <td className="font-medium text-[var(--foreground)] ">{formatCurrency(Number(b.totalAmount))}</td>
               <td><StatusBadge status={b.status} size="xs" /></td>
-              <td><Link href={`/bookings/${b.id}`} className="link-gold text-[0.78rem] font-medium">View →</Link></td>
+              <td><Link href={`/bookings/${b.id}`} className="link-brand text-[0.78rem] font-medium">View →</Link></td>
             </tr>
           ))}
         </tbody>

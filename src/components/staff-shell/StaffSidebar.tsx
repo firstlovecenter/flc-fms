@@ -54,26 +54,25 @@ function NavItem({ href, label, Icon, isActive, compact = false }: { href: strin
       aria-current={isActive ? "page" : undefined}
       title={compact ? label : undefined}
       className={cn(
-        "group relative flex h-10 items-center gap-3 rounded-full px-3 text-sm font-medium transition-colors",
+        "group relative flex h-9 items-center gap-3 px-5 text-sm font-medium transition-colors",
         isActive
-          ? "bg-[hsl(var(--sb-active-bg))] text-[hsl(var(--sb-active-fg))] shadow-[var(--shadow-xs)]"
-          : "text-[hsl(var(--sb-fg))] hover:bg-[hsl(var(--sb-hover-bg))] hover:text-[hsl(var(--sb-fg-strong))]",
-        compact && "mx-auto w-10 justify-center px-0"
+          ? "border-r-2 border-red-600 bg-red-50 text-red-700"
+          : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800",
+        compact && "justify-center px-0"
       )}
     >
-      <Icon className={cn("size-[18px] shrink-0 transition-opacity", !isActive && "opacity-80 group-hover:opacity-100")} />
+      <Icon className={cn("size-4 shrink-0", isActive ? "text-red-600" : "text-neutral-400")} />
       {!compact && <span className="flex-1 truncate">{label}</span>}
-      {isActive && !compact && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[hsl(var(--signal))]" />}
     </Link>
   );
 }
 
 function GroupLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1.5 px-3 text-xs font-medium text-[hsl(var(--sb-muted))]">{children}</p>;
+  return <p className="px-5 pb-1 pt-4 text-[10px] font-bold uppercase tracking-widest text-neutral-500">{children}</p>;
 }
 
 const footerButton =
-  "flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[0.8rem] font-medium text-[hsl(var(--sb-fg))] transition-colors hover:bg-[hsl(var(--sb-bg))] hover:text-[hsl(var(--sb-fg-strong))]";
+  "flex h-9 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-neutral-800";
 
 export default function StaffSidebar({ role, name, profilePicture, permissions, canUsePatronContext = false, isOpen = false, onClose, collapsed = false, onToggleCollapse, onSearch }: StaffSidebarProps) {
   const pathname = usePathname();
@@ -100,25 +99,25 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
   const renderSidebar = (compact: boolean, desktop: boolean) => (
     <aside
       className={cn(
-        "flex h-full flex-shrink-0 flex-col overflow-hidden bg-[hsl(var(--sb-bg))] transition-[width] duration-200 ease-out",
+        "flex h-full shrink-0 flex-col overflow-hidden bg-[var(--sb-bg)] transition-[width] duration-200 ease-out",
         compact ? "w-[72px]" : "w-[256px]",
         desktop
-          ? "rounded-[1.75rem] border border-[hsl(var(--sb-border))] shadow-[0_1px_2px_rgb(28_25_23/0.04),0_12px_32px_-20px_rgb(28_25_23/0.18)]"
-          : "rounded-r-[1.75rem] shadow-[var(--shadow-lg)]"
+          ? "border-r"
+          : "border-r shadow-lg"
       )}
     >
       {/* Brand */}
-      <div className={cn("flex h-16 shrink-0 items-center", compact ? "justify-center px-3" : "justify-between pl-4 pr-3")}>
+      <div className={cn("flex h-[4.5rem] shrink-0 items-center border-b", compact ? "justify-center px-3" : "justify-between pl-5 pr-3")}>
         <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--hero-from))] to-[hsl(var(--hero-to))] text-[#fff] shadow-[0_6px_16px_-6px_hsl(var(--hero-to)/0.6)]">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">
             <Home className="size-4" />
           </span>
           {!compact && (
             <span className="min-w-0">
-              <span className="block truncate text-[15px] font-semibold leading-none tracking-tight text-[hsl(var(--sb-fg-strong))]">
+              <span className="block truncate font-heading text-[15px] font-bold leading-none tracking-tight text-neutral-950">
                 First Love Center
               </span>
-              <span className="mt-1 block text-[11px] font-medium leading-none text-[hsl(var(--sb-muted))]">
+              <span className="mt-1.5 block text-xs font-bold leading-none text-red-600">
                 {role === "SUPER_ADMIN" ? "Super admin console" : `${ROLE_LABELS[role] ?? "Staff"} portal`}
               </span>
             </span>
@@ -128,7 +127,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="rounded-full p-2 text-[hsl(var(--sb-fg))] transition-colors hover:bg-[hsl(var(--sb-hover-bg))] hover:text-[hsl(var(--sb-fg-strong))]"
+            className="rounded-full p-2 text-[var(--sb-fg)] transition-colors hover:bg-[var(--sb-hover-bg)] hover:text-[var(--sb-fg-strong)]"
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
           >
@@ -139,7 +138,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-[hsl(var(--sb-fg))] transition-colors hover:bg-[hsl(var(--sb-hover-bg))] hover:text-[hsl(var(--sb-fg-strong))]"
+            className="rounded-full p-2 text-[var(--sb-fg)] transition-colors hover:bg-[var(--sb-hover-bg)] hover:text-[var(--sb-fg-strong)]"
             aria-label="Close menu"
           >
             <X className="size-4" />
@@ -148,7 +147,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
       </div>
 
       {/* Search + expand */}
-      <div className="space-y-2 px-3 pt-1">
+      <div className="space-y-2 px-4 pt-3">
         {onSearch && (
           <button
             type="button"
@@ -159,7 +158,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
             aria-label="Search pages and actions"
             title={compact ? "Search (Ctrl K)" : undefined}
             className={cn(
-              "flex min-h-10 w-full items-center gap-3 rounded-full border border-[hsl(var(--sb-border))] px-3.5 py-2 text-sm text-[hsl(var(--sb-fg))] transition-colors hover:bg-[hsl(var(--sb-hover-bg))] hover:text-[hsl(var(--sb-fg-strong))]",
+              "flex min-h-9 w-full items-center gap-3 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-500 transition-colors hover:bg-[var(--sb-hover-bg)] hover:text-[var(--sb-fg-strong)]",
               compact && "mx-auto w-10 justify-center px-0"
             )}
           >
@@ -167,7 +166,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
             {!compact && (
               <>
                 <span className="flex-1 text-left">Search</span>
-                <kbd className="rounded-md border border-[hsl(var(--sb-border))] bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                <kbd className="rounded-md border border-[var(--sb-border)] bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                   Ctrl K
                 </kbd>
               </>
@@ -178,7 +177,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="mx-auto flex size-10 items-center justify-center rounded-full text-[hsl(var(--sb-fg))] transition-colors hover:bg-[hsl(var(--sb-hover-bg))] hover:text-[hsl(var(--sb-fg-strong))]"
+            className="mx-auto flex size-10 items-center justify-center rounded-full text-[var(--sb-fg)] transition-colors hover:bg-[var(--sb-hover-bg)] hover:text-[var(--sb-fg-strong)]"
             aria-label="Expand sidebar"
             title="Expand sidebar"
           >
@@ -188,17 +187,17 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
       </div>
 
       {/* Nav */}
-      <nav aria-label="Staff" className="scrollbar-thin flex-1 overflow-y-auto px-3 py-4">
+      <nav aria-label="Staff" className="scrollbar-thin flex-1 overflow-y-auto pb-3">
         {STAFF_NAV_GROUPS.map((group, gi) => {
           const visible = group.items.filter((item) => navItemVisible(item, role, hasPerm));
           if (visible.length === 0) return null;
           return (
             <div
               key={group.label ?? "core"}
-              className={cn(gi > 0 && "mt-5", gi > 0 && compact && "mt-3 border-t border-[hsl(var(--sb-border))] pt-3")}
+              className={cn(gi > 0 && "mt-1", gi > 0 && compact && "mt-3 border-t border-[var(--sb-border)] pt-3")}
             >
               {group.label && !compact && <GroupLabel>{group.label}</GroupLabel>}
-              <div className="space-y-1">
+              <div>
                 {visible.map(({ href, label }) => (
                   <NavItem
                     key={href}
@@ -215,9 +214,9 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
         })}
 
         {role === "SUPER_ADMIN" && (
-          <div className={cn("mt-5", compact && "mt-3 border-t border-[hsl(var(--sb-border))] pt-3")}>
+          <div className={cn("mt-1", compact && "mt-3 border-t border-[var(--sb-border)] pt-3")}>
             {!compact && <GroupLabel>Administration</GroupLabel>}
-            <div className="space-y-1">
+            <div>
               {STAFF_ADMIN_NAV.map(({ href, label }) => (
                 <NavItem
                   key={href}
@@ -232,7 +231,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
           </div>
         )}
 
-        <div className={cn("mt-5 space-y-1", compact && "mt-3 border-t border-[hsl(var(--sb-border))] pt-3")}>
+        <div className={cn("mt-1", compact && "mt-3 border-t border-[var(--sb-border)] pt-3")}>
           {!compact && <GroupLabel>Account</GroupLabel>}
           {STAFF_BOTTOM_NAV.filter((item) => navItemVisible(item, role, hasPerm)).map(({ href, label }) => (
             <NavItem
@@ -248,7 +247,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
       </nav>
 
       {/* Account */}
-      <div className="m-2 mt-0 shrink-0 rounded-[1.25rem] bg-[hsl(var(--sb-hover-bg))] p-1.5">
+      <div className="shrink-0 border-t p-3">
         <div className={cn("flex items-center gap-2.5 px-1.5 py-1.5", compact && "justify-center px-0")}>
           {profilePicture ? (
             <Image
@@ -260,14 +259,14 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
               className="size-8 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--sb-bg))] text-[0.72rem] font-semibold text-[hsl(var(--sb-fg-strong))] shadow-[var(--shadow-xs)]">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-red-50 text-xs font-semibold text-red-700">
               {initials}
             </span>
           )}
           {!compact && (
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[0.82rem] font-semibold leading-tight text-[hsl(var(--sb-fg-strong))]">{name}</div>
-              <div className="mt-0.5 truncate text-[0.7rem] leading-tight text-[hsl(var(--sb-muted))]">
+              <div className="truncate text-[0.82rem] font-semibold leading-tight text-[var(--sb-fg-strong)]">{name}</div>
+              <div className="mt-0.5 truncate text-[0.7rem] leading-tight text-[var(--sb-muted)]">
                 {ROLE_LABELS[role] ?? role.replace(/_/g, " ")}
               </div>
             </div>
@@ -298,7 +297,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
 
   return (
     <>
-      <div className="hidden h-full flex-shrink-0 py-3 pl-3 lg:flex">
+      <div className="hidden h-full shrink-0 lg:flex">
         {renderSidebar(collapsed, true)}
       </div>
 
@@ -306,7 +305,7 @@ export default function StaffSidebar({ role, name, profilePicture, permissions, 
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             onClick={onClose}
-            className="absolute inset-0 bg-[rgb(28_25_23/0.4)] backdrop-blur-sm"
+            className="absolute inset-0 bg-black/50"
           />
           <div className="relative z-[51] flex h-full flex-col animate-[slideInSidebar_0.22s_ease-out]">
             {renderSidebar(false, false)}

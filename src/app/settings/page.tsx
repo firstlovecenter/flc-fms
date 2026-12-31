@@ -12,7 +12,6 @@ export default async function SettingsPage() {
       <PageHeader
         title="Site settings"
         description="The office contact details shown to visitors on the public site and in notifications."
-        className="mb-0"
       />
       <SiteSettingsClient initialSettings={settings} canEdit />
     </div>

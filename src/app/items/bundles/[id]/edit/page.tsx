@@ -43,7 +43,7 @@ export default async function EditBundlePage(props: { params: Promise<{ id: stri
     <div className="page-container">
       <div className="page-header">
         <div>
-          <Link href="/items" className="flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--navy)] mb-1">
+          <Link href="/items" className="flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-1">
             <ArrowLeft size={14} /> Back to Items & Packages
           </Link>
           <h1 className="page-title">Edit Package</h1>

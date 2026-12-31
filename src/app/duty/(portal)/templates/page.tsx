@@ -26,7 +26,7 @@ export default async function DutyTemplatesPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="space-y-2">
-        <Link href="/duty" className="text-sm text-[var(--gold)] hover:underline">
+        <Link href="/duty" className="text-sm text-[var(--brand)] hover:underline">
           ← Duty logs
         </Link>
         <PageHeader
@@ -42,40 +42,40 @@ export default async function DutyTemplatesPage() {
         />
       </div>
 
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden p-0 gap-0">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[var(--border)] bg-[var(--cream-dark)]">
-              <th className="text-left px-4 py-3 text-[var(--muted)] font-medium">Name</th>
-              <th className="text-left px-4 py-3 text-[var(--muted)] font-medium">Type</th>
-              <th className="text-left px-4 py-3 text-[var(--muted)] font-medium">Tasks</th>
-              <th className="text-left px-4 py-3 text-[var(--muted)] font-medium">Used</th>
-              <th className="text-left px-4 py-3 text-[var(--muted)] font-medium">Status</th>
+            <tr className="border-b border-[var(--border)] bg-[var(--accent)]">
+              <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Name</th>
+              <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Type</th>
+              <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Tasks</th>
+              <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Used</th>
+              <th className="text-left px-4 py-3 text-[var(--muted-foreground)] font-medium">Status</th>
               <th className="px-4 py-3 font-medium" />
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
             {templates.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-[var(--muted)]">
+                <td colSpan={6} className="px-4 py-10 text-center text-[var(--muted-foreground)]">
                   No forms yet.{" "}
-                  <Link href="/duty/templates/new" className="text-[var(--gold)] hover:underline">
+                  <Link href="/duty/templates/new" className="text-[var(--brand)] hover:underline">
                     Create one
                   </Link>
                 </td>
               </tr>
             ) : (
               templates.map((t) => (
-                <tr key={t.id} className="hover:bg-[var(--cream-dark)]/80">
-                  <td className="px-4 py-3 font-medium text-[var(--navy)]">
+                <tr key={t.id} className="hover:bg-[var(--accent)]/80">
+                  <td className="px-4 py-3 font-medium text-[var(--foreground)]">
                     <Link
                       href={`/duty/templates/${t.id}/edit`}
-                      className="hover:text-[var(--gold)]"
+                      className="hover:text-[var(--brand)]"
                     >
                       {t.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-[var(--muted)]">
+                  <td className="px-4 py-3 text-[var(--muted-foreground)]">
                     {TYPE_LABELS[t.type] ?? t.type}
                   </td>
                   <td className="px-4 py-3">{t._count.items}</td>
@@ -91,7 +91,7 @@ export default async function DutyTemplatesPage() {
                     <div className="flex items-center justify-end gap-2">
                       <Link
                         href={`/duty/templates/${t.id}/edit`}
-                        className="text-xs text-[var(--gold)] hover:underline"
+                        className="text-xs text-[var(--brand)] hover:underline"
                       >
                         Edit
                       </Link>

@@ -78,7 +78,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
 
   if (resetSent) {
     return (
-      <div role="status" className="rounded-xl border border-success/25 bg-success/10 px-3 py-2 text-xs text-success max-w-60">
+      <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-700 max-w-60">
         Temporary password sent to the staff member notification channels.
         <button onClick={() => setResetSent(false)} className="ml-2 font-semibold underline">Dismiss</button>
       </div>
@@ -87,7 +87,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
 
   if (impersonateError) {
     return (
-      <div role="alert" className="rounded-xl border border-danger/25 bg-danger/5 px-3 py-2 text-xs text-danger max-w-60">
+      <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 max-w-60">
         {impersonateError}
         <button onClick={() => setImpersonateError(null)} className="ml-2 font-semibold underline">Dismiss</button>
       </div>
@@ -103,7 +103,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
         aria-label={`Actions for ${name}`}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex size-9 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-muted hover:text-[var(--navy)]"
+        className="flex size-9 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-muted hover:text-[var(--foreground)]"
       >
         <MoreHorizontal size={18} />
       </button>
@@ -111,13 +111,13 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div role="menu" className="absolute right-0 top-10 z-20 w-52 rounded-2xl border border-border/70 bg-popover p-1.5 text-sm shadow-[0_16px_40px_-16px_rgb(28_25_23/0.3)] animate-slide-in-down">
+          <div role="menu" className="absolute right-0 top-10 z-20 w-52 rounded-2xl border border-border bg-popover p-1.5 text-sm shadow-lg animate-slide-in-down">
             {!canManage ? (
               canImpersonate && (
                 <button
                   onClick={handleImpersonate}
                   disabled={loading === "impersonate"}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-inventory hover:bg-muted disabled:opacity-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-violet-700 hover:bg-muted disabled:opacity-50"
                 >
                   <UserCog size={14} /> {loading === "impersonate" ? "Starting…" : "Impersonate"}
                 </button>
@@ -126,7 +126,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
               <button
                 onClick={handleReactivate}
                 disabled={loading === "reactivate"}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-success hover:bg-muted disabled:opacity-50"
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-emerald-700 hover:bg-muted disabled:opacity-50"
               >
                 <UserCheck size={14} /> Reactivate
               </button>
@@ -137,7 +137,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
                     <button
                       onClick={handleImpersonate}
                       disabled={loading === "impersonate"}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-inventory hover:bg-muted disabled:opacity-50"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-violet-700 hover:bg-muted disabled:opacity-50"
                     >
                       <UserCog size={14} /> {loading === "impersonate" ? "Starting…" : "Impersonate"}
                     </button>
@@ -146,7 +146,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
                 )}
                 <button
                   onClick={() => { setOpen(false); setEditOpen(true); }}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[var(--navy)] hover:bg-muted"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[var(--foreground)] hover:bg-muted"
                 >
                   <Pencil size={14} /> Edit details
                 </button>
@@ -154,7 +154,7 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
                   <Link
                     href={`/staff/${userId}/permissions`}
                     onClick={() => setOpen(false)}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[var(--navy)] hover:bg-muted"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[var(--foreground)] hover:bg-muted"
                   >
                     <Shield size={14} /> Edit permissions
                   </Link>
@@ -162,14 +162,14 @@ export default function StaffRowActions({ userId, role, name, email, phone, inac
                 <button
                   onClick={handleResetPassword}
                   disabled={!!loading}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[var(--navy)] hover:bg-muted disabled:opacity-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[var(--foreground)] hover:bg-muted disabled:opacity-50"
                 >
                   <KeyRound size={14} /> Reset password
                 </button>
                 <button
                   onClick={handleDeactivate}
                   disabled={!!loading}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-danger hover:bg-danger/5 disabled:opacity-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-red-700 hover:bg-red-50 disabled:opacity-50"
                 >
                   <UserX size={14} /> Deactivate
                 </button>

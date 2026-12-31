@@ -40,9 +40,9 @@ export default function DeleteBookingButton({
   if (confirming) {
     return (
       <div className="flex flex-col gap-1.5">
-        {error && <p className="text-xs text-danger">{error}</p>}
+        {error && <p className="text-xs text-red-700">{error}</p>}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs text-danger font-medium">Permanently delete this booking?</span>
+          <span className="text-xs text-red-700 font-medium">Permanently delete this booking?</span>
           <Button type="button" variant="destructive" onClick={handleDelete} disabled={loading}>
             {loading ? "Deleting…" : "Confirm delete"}
           </Button>

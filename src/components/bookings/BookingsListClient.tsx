@@ -59,7 +59,7 @@ function labelForCategory(slug: string, categories: CategoryOption[]) {
 }
 
 const selectClassName = cn(
-  "min-h-11 w-full min-w-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--field-bg,var(--surface))] px-3 py-2 text-body text-[var(--field-fg,var(--navy))] transition-colors outline-none focus-visible:border-[var(--navy-mid)] focus-visible:ring-[3px] focus-visible:ring-gold/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+  "min-h-11 w-full min-w-0 rounded-sm border border-[var(--border)] bg-[var(--field-bg,var(--surface))] px-3 py-2 text-body text-[var(--field-fg,var(--foreground))] transition-colors outline-none focus-visible:border-[var(--slate)] focus-visible:ring-[3px] focus-visible:ring-brand/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 export default function BookingsListClient({
@@ -252,12 +252,12 @@ export default function BookingsListClient({
       <div className="space-y-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-sm">
-            <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+            <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <Input
               type="text"
               placeholder="Search title, booker, phone, facility…"
               aria-label="Search bookings"
-              className="h-10 min-h-10 !rounded-full bg-card pl-10 pr-9 text-sm shadow-[var(--shadow-xs)]"
+              className="h-10 min-h-10 !rounded-full bg-card pl-10 pr-9 text-sm shadow-xs"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -266,7 +266,7 @@ export default function BookingsListClient({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--muted)] hover:text-[var(--navy)]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               >
                 <X size={14} />
               </button>
@@ -278,31 +278,31 @@ export default function BookingsListClient({
               variant="outline"
               aria-expanded={showFilters}
               onClick={() => setShowFilters(!showFilters)}
-              className="h-10 min-h-10 gap-1.5 bg-card shadow-[var(--shadow-xs)]"
+              className="h-10 min-h-10 gap-1.5 bg-card shadow-xs"
             >
               <SlidersHorizontal size={14} /> Filters
               {activeFilterCount > 0 && (
-                <span className="ml-0.5 inline-flex size-5 items-center justify-center rounded-full bg-[hsl(var(--btn))] text-[0.65rem] font-semibold text-[hsl(var(--btn-foreground))]">
+                <span className="ml-0.5 inline-flex size-5 items-center justify-center rounded-full bg-red-50 text-[0.65rem] font-semibold text-red-700">
                   {activeFilterCount}
                 </span>
               )}
             </Button>
             {hasActiveFilters && (
-              <Button type="button" variant="ghost" onClick={clearFilters} className="h-10 min-h-10 gap-1 text-[var(--muted)]">
+              <Button type="button" variant="ghost" onClick={clearFilters} className="h-10 min-h-10 gap-1 text-[var(--muted-foreground)]">
                 <X size={14} /> Clear
               </Button>
             )}
           </div>
-          <p className="shrink-0 text-sm text-[var(--muted)] sm:ml-auto">
-            <span className="font-medium tabular-nums text-[var(--navy)]">{filtered.length}</span>
+          <p className="shrink-0 text-sm text-[var(--muted-foreground)] sm:ml-auto">
+            <span className="font-medium tabular-nums text-[var(--foreground)]">{filtered.length}</span>
             {hasActiveFilters ? ` of ${bookings.length}` : ""} on this page
           </p>
         </div>
 
         {showFilters && (
-          <div className="grid grid-cols-1 gap-3 rounded-[1.25rem] border border-border/70 bg-card p-4 shadow-[var(--shadow-xs)] sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-card p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Facility</Label>
+              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Facility</Label>
               <select className={cn(selectClassName, "text-sm")} value={filterFacility} onChange={(e) => setFilterFacility(e.target.value)}>
                 <option value="">All facilities</option>
                 {facilities.map((f) => (
@@ -311,7 +311,7 @@ export default function BookingsListClient({
               </select>
             </div>
             <div>
-              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Category</Label>
+              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Category</Label>
               <select className={cn(selectClassName, "text-sm")} value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
                 <option value="">All categories</option>
                 {categories.map((c) => (
@@ -320,7 +320,7 @@ export default function BookingsListClient({
               </select>
             </div>
             <div>
-              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Day of week</Label>
+              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Day of week</Label>
               <select className={cn(selectClassName, "text-sm")} value={filterDay} onChange={(e) => setFilterDay(e.target.value)}>
                 <option value="">Any day</option>
                 {DAYS_OF_WEEK.map((d, i) => (
@@ -329,11 +329,11 @@ export default function BookingsListClient({
               </select>
             </div>
             <div>
-              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">From</Label>
+              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">From</Label>
               <Input type="date" className="w-full text-sm" value={filterDateFrom} onChange={(e) => setFilterDateFrom(e.target.value)} />
             </div>
             <div>
-              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">To</Label>
+              <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">To</Label>
               <Input type="date" className="w-full text-sm" value={filterDateTo} onChange={(e) => setFilterDateTo(e.target.value)} />
             </div>
           </div>
@@ -423,10 +423,10 @@ export default function BookingsListClient({
 
             {!editing ? (
               <>
-                <div className="rounded-[1.25rem] bg-muted/60 p-4">
-                  <p className="text-xs text-[var(--muted)]">Amount</p>
-                  <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--navy)]">{formatCurrency(selected.totalAmount)}</p>
-                  <p className="mt-1.5 text-xs text-[var(--muted)]">
+                <div className="rounded-xl bg-muted/60 p-4">
+                  <p className="text-xs text-[var(--muted-foreground)]">Amount</p>
+                  <p className="mt-1 text-2xl font-medium tabular-nums tracking-tight text-[var(--foreground)]">{formatCurrency(selected.totalAmount)}</p>
+                  <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
                     {selected.acRequested ? "AC requested — cash donation at the Front Office." : "No AC requested."}
                   </p>
                 </div>
@@ -473,14 +473,14 @@ export default function BookingsListClient({
 
                 {selected.lineItems.length > 0 && (
                   <SheetSection title="Booked items">
-                    <ul className="divide-y divide-border/70 rounded-2xl border border-border/70">
+                    <ul className="divide-y divide-border/70 rounded-2xl border border-border">
                       {selected.lineItems.map((li, i) => (
                         <li key={i} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
-                          <span className="min-w-0 text-[var(--navy)]">
+                          <span className="min-w-0 text-[var(--foreground)]">
                             <span className="font-medium tabular-nums">{li.quantity}×</span> {li.label}
-                            {li.unit ? <span className="text-[var(--muted)]"> ({li.unit})</span> : null}
+                            {li.unit ? <span className="text-[var(--muted-foreground)]"> ({li.unit})</span> : null}
                           </span>
-                          <span className="shrink-0 font-medium tabular-nums text-[var(--navy)]">{formatCurrency(li.subtotal)}</span>
+                          <span className="shrink-0 font-medium tabular-nums text-[var(--foreground)]">{formatCurrency(li.subtotal)}</span>
                         </li>
                       ))}
                     </ul>
@@ -489,7 +489,7 @@ export default function BookingsListClient({
 
                 <Link
                   href={`/bookings/${selected.id}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-[var(--gold)] hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-[var(--brand)] hover:underline"
                 >
                   Open full booking page <ArrowUpRight size={14} />
                 </Link>
@@ -497,7 +497,7 @@ export default function BookingsListClient({
             ) : (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Facility</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Facility</Label>
                   <select className={selectClassName} value={form.facilityId} onChange={(e) => {
                       const fid = e.target.value;
                       const fac = facilities.find((f) => f.id === fid) ?? null;
@@ -511,7 +511,7 @@ export default function BookingsListClient({
                   </select>
                 </div>
                 <div>
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Category</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Category</Label>
                   <select className={selectClassName} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>
                     <option value="">Select category...</option>
                     {formCategories.map((c) => (
@@ -520,23 +520,23 @@ export default function BookingsListClient({
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Title</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Title</Label>
                   <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
                 </div>
                 <div>
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Start</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Start</Label>
                   <Input type="datetime-local" value={form.startTime} onChange={(e) => setForm((f) => ({ ...f, startTime: e.target.value }))} />
                 </div>
                 <div>
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">End</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">End</Label>
                   <Input type="datetime-local" value={form.endTime} onChange={(e) => setForm((f) => ({ ...f, endTime: e.target.value }))} />
                 </div>
                 <div className="sm:col-span-2">
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Description</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Description</Label>
                   <Textarea rows={2} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
                 </div>
                 <div className="sm:col-span-2">
-                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted)]">Notes</Label>
+                  <Label className="mb-1.5 block text-xs font-medium text-[var(--muted-foreground)]">Notes</Label>
                   <Textarea rows={2} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} />
                 </div>
               </div>

@@ -7,7 +7,7 @@ export default async function NewStoreroomPage() {
   await requirePerm("storerooms:manage");
   return (
     <div className="space-y-5">
-      <PageHeader back={{ href: "/storerooms", label: "Storerooms" }} title="New storeroom" className="mb-0" />
+      <PageHeader back={{ href: "/storerooms", label: "Storerooms" }} title="New storeroom" />
       <Card className="max-w-[640px] p-6">
         <StoreroomForm />
       </Card>

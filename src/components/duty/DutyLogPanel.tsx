@@ -109,8 +109,8 @@ export default function DutyLogPanel({
       <header
         className="px-4 py-3"
         style={{
-          background: "var(--duty-board-panel-header-bg)",
-          color: "var(--duty-board-panel-header-fg)",
+          background: "var(--foreground)",
+          color: "var(--card)",
         }}
       >
         <h2 className={cn("font-bold", compact ? "text-base" : "text-lg")}>
@@ -121,15 +121,15 @@ export default function DutyLogPanel({
         </p>
       </header>
 
-      <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--cream-dark)]">
+      <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--accent)]">
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <p>
-            <span className="text-[var(--muted)]">{assigneeLabel}:</span>{" "}
-            <strong className="text-[var(--navy)]">{log.assignedTo.name}</strong>
+            <span className="text-[var(--muted-foreground)]">{assigneeLabel}:</span>{" "}
+            <strong className="text-[var(--foreground)]">{log.assignedTo.name}</strong>
           </p>
           <p>
-            <span className="text-[var(--muted)]">Status:</span>{" "}
-            <strong className="text-[var(--navy)]">
+            <span className="text-[var(--muted-foreground)]">Status:</span>{" "}
+            <strong className="text-[var(--foreground)]">
               {STATUS_LABELS[log.status] ?? log.status}
             </strong>
           </p>
@@ -148,8 +148,8 @@ export default function DutyLogPanel({
                   className={cn(
                     "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors",
                     item.isDone
-                      ? "border-success/60 bg-success text-[#fff]"
-                      : "border-[var(--border)] hover:border-[var(--navy)]",
+                      ? "border-emerald-200 bg-emerald-600 text-[#fff]"
+                      : "border-[var(--border)] hover:border-[var(--foreground)]",
                   )}
                   aria-label={item.isDone ? "Mark incomplete" : "Mark done"}
                 >
@@ -160,7 +160,7 @@ export default function DutyLogPanel({
                   className={cn(
                     "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2",
                     item.isDone
-                      ? "border-success/60 bg-success text-[#fff]"
+                      ? "border-emerald-200 bg-emerald-600 text-[#fff]"
                       : "border-[var(--border)]",
                   )}
                 >
@@ -170,13 +170,13 @@ export default function DutyLogPanel({
               <div className="min-w-0 flex-1">
                 <p
                   className={cn(
-                    item.isDone && "text-[var(--muted)] line-through",
+                    item.isDone && "text-[var(--muted-foreground)] line-through",
                   )}
                 >
                   {item.description}
                 </p>
                 {item.isDone && item.signedBy && (
-                  <p className="text-xs text-[var(--muted)] mt-1">
+                  <p className="text-xs text-[var(--muted-foreground)] mt-1">
                     {item.signedBy.name}
                     {item.completedAt &&
                       ` · ${format(new Date(item.completedAt), "h:mm a")}`}
@@ -190,17 +190,17 @@ export default function DutyLogPanel({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--cream-dark)]">
-                <th className="text-left px-4 py-2 text-[var(--muted)] w-28 font-medium">
+              <tr className="border-b border-[var(--border)] bg-[var(--accent)]">
+                <th className="text-left px-4 py-2 text-[var(--muted-foreground)] w-28 font-medium">
                   Time
                 </th>
-                <th className="text-left px-4 py-2 text-[var(--muted)] font-medium">
+                <th className="text-left px-4 py-2 text-[var(--muted-foreground)] font-medium">
                   Task
                 </th>
-                <th className="text-center px-2 py-2 text-[var(--muted)] w-16 font-medium">
+                <th className="text-center px-2 py-2 text-[var(--muted-foreground)] w-16 font-medium">
                   Done
                 </th>
-                <th className="text-left px-4 py-2 text-[var(--muted)] w-36 font-medium">
+                <th className="text-left px-4 py-2 text-[var(--muted-foreground)] w-36 font-medium">
                   Signature
                 </th>
               </tr>
@@ -208,10 +208,10 @@ export default function DutyLogPanel({
             <tbody className="divide-y divide-[var(--border)]">
               {log.items.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-2.5 text-[var(--muted)] whitespace-nowrap">
+                  <td className="px-4 py-2.5 text-[var(--muted-foreground)] whitespace-nowrap">
                     {formatDutyTime(item.timeType, item.scheduledTime)}
                   </td>
-                  <td className="px-4 py-2.5 text-[var(--navy)]">
+                  <td className="px-4 py-2.5 text-[var(--foreground)]">
                     {item.description}
                   </td>
                   <td className="px-2 py-2.5 text-center">
@@ -223,8 +223,8 @@ export default function DutyLogPanel({
                         className={cn(
                           "mx-auto flex h-6 w-6 items-center justify-center rounded border-2",
                           item.isDone
-                            ? "border-success/60 bg-success text-[#fff]"
-                            : "border-[var(--border)] hover:border-[var(--navy)]",
+                            ? "border-emerald-200 bg-emerald-600 text-[#fff]"
+                            : "border-[var(--border)] hover:border-[var(--foreground)]",
                         )}
                       >
                         {item.isDone && <Check className="h-3.5 w-3.5" />}
@@ -234,7 +234,7 @@ export default function DutyLogPanel({
                         className={cn(
                           "mx-auto flex h-6 w-6 items-center justify-center rounded border-2",
                           item.isDone
-                            ? "border-success/60 bg-success text-[#fff]"
+                            ? "border-emerald-200 bg-emerald-600 text-[#fff]"
                             : "border-[var(--border)]",
                         )}
                       >
@@ -242,10 +242,10 @@ export default function DutyLogPanel({
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-xs text-[var(--muted)]">
+                  <td className="px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
                     {item.isDone && item.signedBy ? (
                       <>
-                        <span className="font-medium text-[var(--navy)]">
+                        <span className="font-medium text-[var(--foreground)]">
                           {item.signedBy.name}
                         </span>
                         {item.completedAt && (
@@ -265,15 +265,15 @@ export default function DutyLogPanel({
         </div>
       )}
 
-      <footer className="px-4 py-3 border-t border-[var(--border)] bg-[var(--cream-dark)] space-y-3">
+      <footer className="px-4 py-3 border-t border-[var(--border)] bg-[var(--accent)] space-y-3">
         {isChecklist && (
           <div className="grid sm:grid-cols-2 gap-4 text-sm">
             <div>
-              <p className="text-[var(--muted)] text-xs uppercase tracking-wide mb-1">
+              <p className="text-[var(--muted-foreground)] text-xs uppercase tracking-wide mb-1">
                 Vicar&apos;s signature
               </p>
               {log.assigneeSignedAt ? (
-                <p className="font-medium text-[var(--navy)]">
+                <p className="font-medium text-[var(--foreground)]">
                   {log.assignedTo.name} ·{" "}
                   {format(new Date(log.assigneeSignedAt), "d MMM yyyy, h:mm a")}
                 </p>
@@ -282,20 +282,20 @@ export default function DutyLogPanel({
                   type="button"
                   disabled={pending}
                   onClick={handleAssigneeSign}
-                  className="text-sm text-[var(--gold)] hover:underline font-medium"
+                  className="text-sm text-[var(--brand)] hover:underline font-medium"
                 >
                   Sign as vicar
                 </button>
               ) : (
-                <p className="text-[var(--muted)]">Pending</p>
+                <p className="text-[var(--muted-foreground)]">Pending</p>
               )}
             </div>
             <div>
-              <p className="text-[var(--muted)] text-xs uppercase tracking-wide mb-1">
+              <p className="text-[var(--muted-foreground)] text-xs uppercase tracking-wide mb-1">
                 Supervisor&apos;s signature
               </p>
               {log.supervisorSignedAt && log.supervisor ? (
-                <p className="font-medium text-[var(--navy)]">
+                <p className="font-medium text-[var(--foreground)]">
                   {log.supervisor.name} ·{" "}
                   {format(new Date(log.supervisorSignedAt), "d MMM yyyy, h:mm a")}
                 </p>
@@ -311,7 +311,7 @@ export default function DutyLogPanel({
                   Supervisor sign-off
                 </Button>
               ) : (
-                <p className="text-[var(--muted)]">Pending</p>
+                <p className="text-[var(--muted-foreground)]">Pending</p>
               )}
             </div>
           </div>
@@ -319,11 +319,11 @@ export default function DutyLogPanel({
 
         {!isChecklist && (
           <div>
-            <p className="text-[var(--muted)] text-xs uppercase tracking-wide mb-1">
+            <p className="text-[var(--muted-foreground)] text-xs uppercase tracking-wide mb-1">
               Supervisor&apos;s signature
             </p>
             {log.supervisorSignedAt && log.supervisor ? (
-              <p className="font-medium text-[var(--navy)] text-sm">
+              <p className="font-medium text-[var(--foreground)] text-sm">
                 {log.supervisor.name} ·{" "}
                 {format(new Date(log.supervisorSignedAt), "d MMM yyyy, h:mm a")}
               </p>
@@ -339,7 +339,7 @@ export default function DutyLogPanel({
                 Supervisor sign-off
               </Button>
             ) : (
-              <p className="text-[var(--muted)] text-sm">Pending</p>
+              <p className="text-[var(--muted-foreground)] text-sm">Pending</p>
             )}
           </div>
         )}

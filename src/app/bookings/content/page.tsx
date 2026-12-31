@@ -9,8 +9,8 @@ export default async function BookingContentPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-medium text-[var(--navy)]">Booking Content Manager</h1>
-        <p className="text-sm text-[var(--muted)]">
+        <h1 className="text-2xl font-bold text-[var(--foreground)]">Booking Content Manager</h1>
+        <p className="text-sm text-[var(--muted-foreground)]">
           Edit Booking FAQs, venue booking terms, and item/package booking terms.
         </p>
       </div>

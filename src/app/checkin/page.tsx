@@ -10,8 +10,8 @@ export default async function CheckInPage() {
   return (
     <div className="w-full max-w-3xl space-y-6">
       <div className="flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-[hsl(var(--gold-hsl)/0.12)]">
-          <ClipboardCheck size={20} className="text-[var(--gold)]" />
+        <div className="p-2 rounded-lg bg-[color-mix(in_oklab,var(--brand)_12%,transparent)]">
+          <ClipboardCheck size={20} className="text-[var(--brand)]" />
         </div>
         <div>
           <h1 className="page-title">Check-In / Check-Out</h1>

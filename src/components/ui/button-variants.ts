@@ -1,39 +1,39 @@
 import { cva } from "class-variance-authority"
 
+/**
+ * Commons button styles. `default` (gold on charcoal text) is the everyday
+ * button; `brand` is the red used for the one action a page is about, and
+ * `alert` is reserved for payment and important warnings.
+ */
 export const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-[var(--btn-radius,var(--r-lg))] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-[var(--motion-duration)] ease-[var(--motion-ease)] outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default:
-          "bg-[hsl(var(--btn,var(--ui-primary)))] text-[hsl(var(--btn-foreground,var(--ui-primary-foreground)))] hover:bg-[hsl(var(--btn,var(--ui-primary))/0.88)]",
-        outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+        default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+        brand:
+          "bg-red-700 font-semibold text-white hover:bg-red-800 focus-visible:ring-red-500/50",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gradient-to-br from-[var(--gold)] to-[var(--gold-muted)] text-[#fff] font-semibold shadow-[0_8px_20px_-10px_hsl(var(--gold-hsl)/0.7)] hover:shadow-[0_12px_24px_-10px_hsl(var(--gold-hsl)/0.8)] hover:-translate-y-px active:translate-y-0 transition-all duration-200",
-        /** CTA on navy page-hero headers — fixed colors so dark-mode token inversion doesn't wash out */
-        hero: "bg-[var(--hero-btn-bg,#fff)] text-[var(--hero-btn-fg,#080F1A)] shadow-sm hover:opacity-90 font-semibold",
-        heroOutline:
-          "border border-[var(--hero-outline-border,rgba(255,255,255,0.3))] bg-[var(--hero-outline-bg,rgba(255,255,255,0.1))] text-[var(--page-hero-fg)] hover:opacity-90 hover:text-[var(--page-hero-fg)]",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20",
+        outline:
+          "border bg-background text-foreground hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost:
+          "hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent",
+        link: "text-foreground underline-offset-4 hover:underline",
+        alert:
+          "bg-[var(--commons-red)] text-white hover:bg-[var(--commons-red)]/90 focus-visible:ring-[var(--commons-red)]/30",
       },
       size: {
-        default:
-          "min-h-11 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-        xs: "h-6 gap-1 rounded-[var(--btn-radius,var(--r-md))] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[var(--btn-radius,var(--r-md))] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-        icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[var(--btn-radius,var(--r-md))] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[var(--btn-radius,var(--r-md))] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
+        default: "h-10 px-4 py-2 has-[>svg]:px-3",
+        xs: "h-7 gap-1 rounded-sm px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
+        lg: "h-11 rounded-lg px-6 has-[>svg]:px-4",
+        icon: "size-10 rounded-lg",
+        "icon-xs": "size-7 rounded-sm [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8 rounded-md",
+        "icon-lg": "size-11 rounded-lg",
       },
     },
     defaultVariants: {

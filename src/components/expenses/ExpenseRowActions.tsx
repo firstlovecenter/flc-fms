@@ -20,8 +20,8 @@ export default function ExpenseRowActions({
   if (isLocked) {
     return (
       <div className="flex items-center justify-end gap-2">
-        <span className="text-xs text-[var(--muted)]">Locked</span>
-        <Link href={`/transactions/expenses/${expenseId}/edit`} className="text-xs text-[var(--navy)] hover:underline">
+        <span className="text-xs text-[var(--muted-foreground)]">Locked</span>
+        <Link href={`/transactions/expenses/${expenseId}/edit`} className="text-xs text-[var(--foreground)] hover:underline">
           Receipt
         </Link>
       </div>
@@ -45,16 +45,16 @@ export default function ExpenseRowActions({
 
   return (
     <div className="flex flex-col gap-1">
-      {error && <span className="text-xs text-danger">{error}</span>}
+      {error && <span className="text-xs text-red-700">{error}</span>}
       <div className="flex items-center gap-2">
-        <Link href={`/transactions/expenses/${expenseId}/edit`} className="text-xs text-[var(--navy)] hover:underline">
+        <Link href={`/transactions/expenses/${expenseId}/edit`} className="text-xs text-[var(--foreground)] hover:underline">
           Edit
         </Link>
         <button
           type="button"
           onClick={handleDelete}
           disabled={loading}
-          className="text-xs text-danger hover:underline disabled:opacity-60"
+          className="text-xs text-red-700 hover:underline disabled:opacity-60"
         >
           Delete
         </button>

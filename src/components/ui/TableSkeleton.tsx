@@ -22,7 +22,7 @@ export function TableSkeleton({
   className,
 }: TableSkeletonProps) {
   return (
-    <div className={cn("w-full overflow-hidden rounded-[1.25rem] border border-border/70 bg-card shadow-[var(--shadow-xs)]", className)}>
+    <div className={cn("w-full overflow-hidden rounded-xl border border-border bg-card shadow-xs", className)}>
       <table className="w-full text-sm">
         {showHeader && (
           <thead>
@@ -67,7 +67,7 @@ export function CardGridSkeleton({ count = 6, className }: { count?: number; cla
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl border border-[var(--border)] bg-white dark:bg-[rgba(15,26,43,0.6)] overflow-hidden"
+          className="rounded-2xl border border-[var(--border)] bg-white overflow-hidden"
           style={{ animationDelay: `${i * 60}ms` }}
         >
           <Skeleton className="aspect-[4/3] w-full rounded-none" />
@@ -93,7 +93,7 @@ export function StatCardsSkeleton({ count = 4, className }: { count?: number; cl
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-[var(--r-md)] border border-[var(--border)] bg-white dark:bg-[rgba(22,24,28,0.6)] p-2.5 sm:p-4 lg:p-5 space-y-2 sm:space-y-3"
+          className="rounded-md border border-[var(--border)] bg-white p-2.5 sm:p-4 lg:p-5 space-y-2 sm:space-y-3"
         >
           <div className="flex items-center justify-between">
             <Skeleton className="h-2.5 w-16 rounded sm:h-3 sm:w-24" />

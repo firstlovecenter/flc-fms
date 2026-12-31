@@ -1,5 +1,28 @@
 import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// Without this, tailwind-merge reads the app's own text sizes as colours and
+// drops them whenever a text colour follows.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "display-xl",
+            "display-lg",
+            "heading-lg",
+            "heading-md",
+            "body",
+            "body-sm",
+            "caption",
+            "eyebrow",
+          ],
+        },
+      ],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

@@ -43,7 +43,7 @@ export default function CategoryCard({
 
   const body = (
     <>
-      <div className="relative flex h-44 items-center justify-center overflow-hidden bg-[var(--cream-dark)]">
+      <div className="relative flex h-44 items-center justify-center overflow-hidden bg-[var(--accent)]">
         {image ? (
           <img
             src={image}
@@ -54,10 +54,10 @@ export default function CategoryCard({
           />
         ) : (
           <div
-            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--cream-dark)] to-[var(--cream)]"
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--accent)] to-[var(--secondary)]"
             aria-hidden
           >
-            <Icon className="h-12 w-12 text-[var(--text-muted)] opacity-50" />
+            <Icon className="h-12 w-12 text-[var(--muted-foreground)] opacity-50" />
           </div>
         )}
 
@@ -77,19 +77,19 @@ export default function CategoryCard({
         <div
           className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl"
           style={{
-            backgroundColor: `hsl(var(${accentVar}) / 0.14)`,
-            color: `hsl(var(${accentVar}))`,
+            backgroundColor: `color-mix(in oklab, var(${accentVar}) 14%, transparent)`,
+            color: `color-mix(in oklab, var(${accentVar}) 70%, black)`,
           }}
         >
           <Icon className="h-5 w-5" aria-hidden />
         </div>
-        <h3 className="font-display text-lg font-bold text-[var(--navy)]">{title}</h3>
+        <h3 className="font-display text-lg font-bold text-[var(--foreground)]">{title}</h3>
         {/* min-h keeps the CTA row on one baseline across the row of cards. */}
-        <p className="mt-1.5 min-h-10 text-sm leading-relaxed text-[var(--text-muted)]">
+        <p className="mt-1.5 min-h-10 text-sm leading-relaxed text-[var(--muted-foreground)]">
           {description}
         </p>
         {href ? (
-          <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold-muted)]">
+          <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-dark)]">
             {cta}
             <ArrowRight
               className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -97,7 +97,7 @@ export default function CategoryCard({
             />
           </span>
         ) : (
-          <span className="mt-5 inline-flex text-sm font-semibold text-[var(--text-muted)]">
+          <span className="mt-5 inline-flex text-sm font-semibold text-[var(--muted-foreground)]">
             Coming soon
           </span>
         )}
@@ -106,7 +106,7 @@ export default function CategoryCard({
   );
 
   const shell =
-    "overflow-hidden rounded-[var(--r-3xl)] border border-[var(--border)] bg-[var(--surface)] text-left shadow-[var(--shadow-sm)]";
+    "overflow-hidden rounded-xl border border-[var(--border)] bg-card text-left shadow-sm";
 
   if (!href) {
     return (
@@ -123,7 +123,7 @@ export default function CategoryCard({
       className={cn(
         shell,
         "group block no-underline transition-all duration-200",
-        "hover:-translate-y-0.5 hover:border-[var(--border-dark)] hover:shadow-[var(--shadow-lg)]",
+        "hover:-translate-y-0.5 hover:border-[var(--border-dark)] hover:shadow-lg",
         "active:translate-y-0"
       )}
     >

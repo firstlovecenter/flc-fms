@@ -9,9 +9,8 @@ import { PUBLIC_NAV, type PublicNavPage } from "@/components/public/public-nav";
 
 type Variant = "split" | "top";
 
-/** Uppercase, letter-spaced entries, as on anagkazo-campus.com. */
 const LINK_BASE =
-  "whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.12em] no-underline transition-colors";
+  "whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold no-underline transition-colors";
 
 export default function PublicSiteNav({
   current,
@@ -54,16 +53,16 @@ export default function PublicSiteNav({
     cn(
       LINK_BASE,
       active
-        ? "text-[var(--gold-muted)]"
-        : "text-[var(--navy)] hover:text-[var(--gold-muted)]"
+        ? "bg-red-50 text-red-700"
+        : "text-stone-600 hover:bg-stone-100"
     );
 
   const mobileLinkClass = (active: boolean) =>
     cn(
-      "flex items-center rounded-lg px-3.5 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.12em] no-underline transition-colors",
+      "flex items-center rounded-lg px-3 py-3 text-sm font-semibold no-underline transition-colors",
       active
-        ? "bg-[var(--cream)] text-[var(--gold-muted)]"
-        : "text-[var(--navy)] hover:bg-[var(--cream)]"
+        ? "bg-red-50 text-red-700"
+        : "text-stone-600 hover:bg-stone-100"
     );
 
   return (
@@ -74,15 +73,14 @@ export default function PublicSiteNav({
           className="flex shrink-0 items-center gap-2.5 no-underline"
           aria-label="First Love Center home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--navy)]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-600">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
               <polyline points="9 22 9 12 15 12 15 22" />
             </svg>
           </span>
           <span
-            className="hidden truncate text-[1.05rem] text-[var(--navy)] sm:inline"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="hidden truncate font-heading text-[1.05rem] font-bold tracking-tight text-stone-900 sm:inline"
           >
             First Love Center
           </span>
@@ -91,7 +89,7 @@ export default function PublicSiteNav({
         {/* Desktop links */}
         <nav
           ref={groupRef}
-          className={cn("hidden min-w-0 items-center gap-7", desktopNavClass)}
+          className={cn("hidden min-w-0 items-center gap-1", desktopNavClass)}
           aria-label="Campus services"
         >
           {PUBLIC_NAV.map((node) => {
@@ -128,22 +126,21 @@ export default function PublicSiteNav({
                 </button>
 
                 {isOpen && (
-                  <div className="absolute left-1/2 top-full z-30 mt-3 w-72 -translate-x-1/2 overflow-hidden rounded-[var(--r-xl)] border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-lg)] animate-slide-in-down">
+                  <div className="absolute left-1/2 top-full z-30 mt-3 w-72 -translate-x-1/2 overflow-hidden rounded-xl border border-[var(--border)] bg-card p-1.5 shadow-lg animate-slide-in-down">
                     {node.items.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenGroup(null)}
-                        className="block rounded-[var(--r-md)] px-3.5 py-2.5 no-underline transition-colors hover:bg-[var(--cream)]"
+                        className="block rounded-md px-3.5 py-2.5 no-underline transition-colors hover:bg-[var(--secondary)]"
                       >
                         <span
-                          className="block text-[0.95rem] text-[var(--navy)]"
-                          style={{ fontFamily: "var(--font-display)" }}
+                          className="block text-sm font-semibold text-stone-900"
                         >
                           {item.label}
                         </span>
                         {item.description && (
-                          <span className="mt-0.5 block text-xs leading-snug text-[var(--text-muted)]">
+                          <span className="mt-0.5 block text-xs leading-snug text-[var(--muted-foreground)]">
                             {item.description}
                           </span>
                         )}
@@ -160,7 +157,7 @@ export default function PublicSiteNav({
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/login"
-            className={cn(LINK_BASE, "hidden items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--navy)] lg:inline-flex")}
+            className={cn(LINK_BASE, "hidden items-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] lg:inline-flex")}
           >
             <ShieldCheck size={14} aria-hidden />
             Staff
@@ -169,8 +166,8 @@ export default function PublicSiteNav({
             <Link
               href="/guest/book"
               className={cn(
-                buttonVariants({ variant: "default", size: "sm" }),
-                "h-10 px-5 text-[0.72rem] font-semibold uppercase tracking-[0.12em]"
+                buttonVariants({ variant: "brand", size: "sm" }),
+                "h-10 px-4 text-sm"
               )}
             >
               <span className="hidden sm:inline">Plan your visit</span>
@@ -181,7 +178,7 @@ export default function PublicSiteNav({
             type="button"
             className={cn(
               mobileOnlyClass,
-              "flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--navy)]"
+              "flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-card text-[var(--foreground)]"
             )}
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
@@ -218,17 +215,17 @@ export default function PublicSiteNav({
 
             return (
               <div key={node.key} className="py-1">
-                <p className="px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                <p className="px-3.5 py-2 text-xs font-semibold text-[var(--muted-foreground)]">
                   {node.label}
                 </p>
                 {node.items.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={cn(mobileLinkClass(current === item.id), "pl-6 normal-case tracking-normal")}
+                    className={cn(mobileLinkClass(current === item.id), "pl-6")}
                     onClick={() => setMenuOpen(false)}
                   >
-                    <span style={{ fontFamily: "var(--font-display)" }} className="text-[0.95rem]">
+                    <span>
                       {item.label}
                     </span>
                   </Link>

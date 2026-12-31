@@ -34,13 +34,13 @@ export default async function DutyDetailPage(
   return (
     <div className="space-y-6 animate-fade-in max-w-3xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/duty" className="text-sm text-[var(--gold)] hover:underline">
+        <Link href="/duty" className="text-sm text-[var(--brand)] hover:underline">
           ← {canManage ? "Duty logs" : "My duties"}
         </Link>
         {canManage && log.status !== "SIGNED_OFF" && (
           <Link
             href={`/duty/${log.id}/edit`}
-            className="text-sm text-[var(--muted)] hover:text-[var(--navy)]"
+            className="text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
             Edit assignment
           </Link>

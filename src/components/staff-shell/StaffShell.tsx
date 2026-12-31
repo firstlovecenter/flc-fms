@@ -70,7 +70,7 @@ export default function StaffShell({
   }, []);
 
   return (
-    <div className="surface-cool flex h-[100dvh] overflow-hidden bg-background">
+    <div className="surface-cool flex h-[100dvh] overflow-hidden bg-secondary">
       <BodyScope className="surface-cool" />
       <StaffSidebar role={role} name={name} profilePicture={profilePicture} permissions={permissions} canUsePatronContext={canUsePatronContext} collapsed={collapsed} onToggleCollapse={toggleCollapse} onSearch={openSearch} />
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">

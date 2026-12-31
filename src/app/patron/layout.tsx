@@ -15,7 +15,7 @@ export default async function PatronLayout({ children }: { children: React.React
   // The patron portal shares the staff portal's console theme (.surface-cool):
   // warm canvas, white rounded cards, ink pills, one orange accent.
   return (
-    <div className="surface-cool min-h-dvh overflow-x-hidden bg-background">
+    <div className="surface-cool min-h-dvh overflow-x-hidden bg-secondary">
       <BodyScope className="surface-cool" />
       {session.impersonatedBy && (
         <ImpersonationBanner

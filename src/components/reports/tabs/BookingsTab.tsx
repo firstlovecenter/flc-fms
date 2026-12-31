@@ -13,7 +13,7 @@ const fmt = (v: number) =>
   new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS", notation: "compact" }).format(v);
 const money = (v: number) => `GH₵${v.toLocaleString("en-GH", { minimumFractionDigits: 2 })}`;
 
-const PIE_COLORS = ["#1e3a5f", "#c8a35a", "#22c55e", "#ef4444", "#3b82f6", "#8b5cf6", "#f59e0b"];
+const PIE_COLORS = ["#dc2626", "#f8c022", "#22c55e", "#ef4444", "#3b82f6", "#8b5cf6", "#f59e0b"];
 const STATUS_COLORS: Record<string, string> = {
   APPROVED: "#22c55e", COMPLETED: "#3b82f6", PENDING: "#f59e0b",
   REJECTED: "#ef4444", CANCELLED: "#6b7280",
@@ -45,8 +45,8 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
           { label: "Paid Bookings",     value: data.totalPaid },
         ].map(({ label, value }) => (
           <Card key={label} className="p-4 border border-[var(--border)]">
-            <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
-            <p className="text-xl font-bold mt-1 text-[var(--navy)]">{value}</p>
+            <p className="text-xs font-medium text-[var(--muted-foreground)]">{label}</p>
+            <p className="text-xl font-bold mt-1 text-[var(--foreground)]">{value}</p>
           </Card>
         ))}
       </div>
@@ -55,7 +55,7 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
         {/* By Status */}
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-[var(--navy)]">Bookings by Status</h3>
+            <h3 className="font-semibold text-[var(--foreground)]">Bookings by Status</h3>
             <a href={downloadUrl} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>Download CSV</a>
           </div>
           <div className="space-y-3">
@@ -67,12 +67,12 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
                     className="h-full rounded-full"
                     style={{
                       width: `${total ? (b.count / total) * 100 : 0}%`,
-                      background: STATUS_COLORS[b.status] ?? "#9ca3af",
+                      background: STATUS_COLORS[b.status] ?? "#6b7280",
                     }}
                   />
                 </div>
                 <span className="text-sm font-semibold text-[var(--slate)] w-8 text-right">{b.count}</span>
-                <span className="text-xs text-[var(--muted)] w-24 text-right">{money(b.revenue)}</span>
+                <span className="text-xs text-[var(--muted-foreground)] w-24 text-right">{money(b.revenue)}</span>
               </div>
             ))}
           </div>
@@ -80,9 +80,9 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
 
         {/* By Category donut */}
         <Card className="p-6">
-          <h3 className="font-semibold text-[var(--navy)] mb-4">By Category</h3>
+          <h3 className="font-semibold text-[var(--foreground)] mb-4">By Category</h3>
           {data.categoryBreakdown.length === 0 ? (
-            <p className="text-sm text-[var(--muted)] text-center py-8">No data.</p>
+            <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No data.</p>
           ) : (
             <ResponsiveContainer width="100%" height={220}>
               <PieChart>
@@ -102,9 +102,9 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
 
       {/* Top Facilities bar */}
       <Card className="p-6">
-        <h3 className="font-semibold text-[var(--navy)] mb-4">Revenue by Facility</h3>
+        <h3 className="font-semibold text-[var(--foreground)] mb-4">Revenue by Facility</h3>
         {data.facilityBreakdown.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] text-center py-8">No facility bookings in this period.</p>
+          <p className="text-sm text-[var(--muted-foreground)] text-center py-8">No facility bookings in this period.</p>
         ) : (
           <ResponsiveContainer width="100%" height={240}>
             <BarChart
@@ -112,13 +112,13 @@ export default function BookingsTab({ data, downloadUrl }: Props) {
               layout="vertical"
               margin={{ left: 100, right: 16 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
-              <XAxis type="number" tickFormatter={fmt} tick={{ fontSize: 10, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
-              <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#475569" }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" horizontal={false} />
+              <XAxis type="number" tickFormatter={fmt} tick={{ fontSize: 10, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+              <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} />
               <Tooltip formatter={(v: number, name) => name === "Revenue" ? fmt(v) : v} contentStyle={{ borderRadius: 8, fontSize: 12 }} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="Revenue"  fill="#1e3a5f" radius={[0, 3, 3, 0]} />
-              <Bar dataKey="Bookings" fill="#c8a35a" radius={[0, 3, 3, 0]} />
+              <Bar dataKey="Revenue"  fill="#dc2626" radius={[0, 3, 3, 0]} />
+              <Bar dataKey="Bookings" fill="#f8c022" radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}

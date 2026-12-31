@@ -121,9 +121,9 @@ function SlotForm({ facilityId, defaultDay, initial, editingSlotId, onDone, onSa
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-[var(--cream)] border border-[var(--border)] rounded-xl p-4 space-y-3 mt-2">
+    <form onSubmit={handleSubmit} className="bg-[var(--secondary)] border border-[var(--border)] rounded-xl p-4 space-y-3 mt-2">
       {error && (
-        <p className="text-danger text-xs bg-danger/10 border border-danger/25 rounded p-2">{error}</p>
+        <p className="text-red-700 text-xs bg-red-50 border border-red-200 rounded p-2">{error}</p>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -210,7 +210,7 @@ function SlotForm({ facilityId, defaultDay, initial, editingSlotId, onDone, onSa
             onChange={(e) => set("isFlexible", e.target.checked)}
           />
           <span className="text-[var(--slate)]">Flexible time</span>
-          <span className="text-xs text-[var(--muted)]">(users can book any time within window)</span>
+          <span className="text-xs text-[var(--muted-foreground)]">(users can book any time within window)</span>
         </label>
         <label className="flex items-center gap-2 cursor-pointer text-sm">
           <input
@@ -275,34 +275,34 @@ function SlotCard({
   }
 
   return (
-    <div className="flex items-center justify-between py-3 px-4 bg-white border border-[var(--border)] rounded-xl group hover:border-[var(--navy)] transition-colors">
+    <div className="flex items-center justify-between py-3 px-4 bg-white border border-[var(--border)] rounded-xl group hover:border-[var(--foreground)] transition-colors">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex-shrink-0 bg-gold-pale text-[var(--navy)] rounded-lg p-2">
+        <div className="shrink-0 bg-brand-pale text-[var(--foreground)] rounded-lg p-2">
           <Clock size={14} />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[var(--navy)] truncate">{slot.label}</p>
+          <p className="text-sm font-semibold text-[var(--foreground)] truncate">{slot.label}</p>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs text-[var(--muted)]">
+            <span className="text-xs text-[var(--muted-foreground)]">
               {slot.startTime} – {slot.endTime}
             </span>
             {slot.isFlexible && (
-              <span className="text-xs bg-info/10 text-info border border-info/25 px-1.5 py-0.5 rounded-full">Flexible</span>
+              <span className="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-full">Flexible</span>
             )}
             {slot.isFree ? (
-              <span className="text-xs bg-success/10 text-success border border-success/25 px-1.5 py-0.5 rounded-full">Free</span>
+              <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full">Free</span>
             ) : slot.pricePerHourOverride != null ? (
-              <span className="text-xs bg-warning/10 text-warning border border-warning/25 px-1.5 py-0.5 rounded-full">
+              <span className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded-full">
                 {formatCurrency(Number(slot.pricePerHourOverride))}/hr
               </span>
             ) : null}
             {slot.category && (
-              <span className="text-xs bg-[var(--cream)] text-[var(--slate)] border border-[var(--border)] px-1.5 py-0.5 rounded-full">
+              <span className="text-xs bg-[var(--secondary)] text-[var(--slate)] border border-[var(--border)] px-1.5 py-0.5 rounded-full">
                 {bookingCategories.find((c) => c.value === slot.category)?.label ?? slot.category}
               </span>
             )}
             {slot.maxBookings > 1 && (
-              <span className="text-xs text-[var(--muted)]">×{slot.maxBookings} concurrent</span>
+              <span className="text-xs text-[var(--muted-foreground)]">×{slot.maxBookings} concurrent</span>
             )}
           </div>
         </div>
@@ -311,7 +311,7 @@ function SlotCard({
       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <button
           onClick={() => setEditing(true)}
-          className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted)] hover:text-[var(--navy)] transition-colors"
+          className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           title="Edit slot"
           aria-label="Edit slot"
         >
@@ -322,7 +322,7 @@ function SlotCard({
             <button
               onClick={handleDelete}
               disabled={isPending}
-              className="p-1.5 rounded-lg bg-danger/10 text-danger hover:bg-danger/20 transition-colors"
+              className="p-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
               title="Confirm delete"
               aria-label="Confirm delete"
             >
@@ -330,7 +330,7 @@ function SlotCard({
             </button>
             <button
               onClick={() => setConfirming(false)}
-              className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted)] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-muted/60 text-[var(--muted-foreground)] transition-colors"
               title="Cancel"
               aria-label="Cancel"
             >
@@ -340,7 +340,7 @@ function SlotCard({
         ) : (
           <button
             onClick={() => setConfirming(true)}
-            className="p-1.5 rounded-lg hover:bg-danger/10 text-[var(--muted)] hover:text-danger transition-colors"
+            className="p-1.5 rounded-lg hover:bg-red-50 text-[var(--muted-foreground)] hover:text-red-700 transition-colors"
             title="Delete slot"
             aria-label="Delete slot"
           >
@@ -377,7 +377,7 @@ function DayPanel({
   return (
     <div className="space-y-2">
       {daySlots.length === 0 && !adding && (
-        <p className="text-sm text-[var(--muted)] py-2">No time slots configured for {DAYS[day]}.</p>
+        <p className="text-sm text-[var(--muted-foreground)] py-2">No time slots configured for {DAYS[day]}.</p>
       )}
       {daySlots.map((slot) => (
         <SlotCard
@@ -402,13 +402,13 @@ function DayPanel({
           <button
             onClick={() => setAdding(true)}
             disabled={!canAddSlots}
-            className="flex items-center gap-2 text-sm text-[var(--navy)] hover:text-[var(--gold)] transition-colors py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 text-sm text-[var(--foreground)] hover:text-[var(--brand)] transition-colors py-1 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Plus size={15} />
             Add slot for {DAYS[day]}
           </button>
           {!canAddSlots && (
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-[var(--muted-foreground)]">
               No mapped categories found. Add category pairing in the facility edit page first.
             </p>
           )}
@@ -453,15 +453,15 @@ export default function TimeSlotManager({
   }
 
   return (
-    <Card className="p-6 space-y-5">
+    <Card className="p-6 gap-5">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-semibold text-[var(--navy)]">Time Slot Configuration</h2>
-          <p className="text-xs text-[var(--muted)] mt-0.5">
+          <h2 className="font-semibold text-[var(--foreground)]">Time Slot Configuration</h2>
+          <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
             Define available booking windows. Bookers will see these options when scheduling.
           </p>
         </div>
-        <span className="text-xs bg-gold-pale border border-gold text-[var(--navy)] px-2.5 py-1 rounded-full font-medium">
+        <span className="text-xs bg-brand-pale border border-brand text-[var(--foreground)] px-2.5 py-1 rounded-full font-medium">
           {slots.length} slot{slots.length !== 1 ? "s" : ""} total
         </span>
       </div>
@@ -476,14 +476,14 @@ export default function TimeSlotManager({
               onClick={() => setActiveDay(i)}
               className={`relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium whitespace-nowrap border-b-2 transition-colors -mb-px ${
                 activeDay === i
-                  ? "border-[var(--navy)] text-[var(--navy)]"
-                  : "border-transparent text-[var(--muted)] hover:text-[var(--slate)]"
+                  ? "border-[var(--foreground)] text-[var(--foreground)]"
+                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--slate)]"
               }`}
             >
               {day.slice(0, 3)}
               {count > 0 && (
                 <span className={`text-xs rounded-full px-1.5 py-0 font-semibold ${
-                  activeDay === i ? "bg-[var(--navy)] text-white" : "bg-[var(--cream)] text-[var(--slate)]"
+                  activeDay === i ? "bg-[var(--foreground)] text-white" : "bg-[var(--secondary)] text-[var(--slate)]"
                 }`}>
                   {count}
                 </span>

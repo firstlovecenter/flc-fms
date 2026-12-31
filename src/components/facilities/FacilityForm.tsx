@@ -211,16 +211,16 @@ export default function FacilityForm({ facility, categories }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} ><Card className="p-6 space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} ><Card className="p-6 gap-5">
       {error && (
-        <div className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
       )}
 
       {/* Name */}
       <div>
         <label className="block text-sm font-medium text-[var(--slate)] mb-1">Facility Name *</label>
         <Input {...register("name")} placeholder="Main Auditorium" />
-        {errors.name && <p className="text-danger text-xs mt-1">{errors.name.message}</p>}
+        {errors.name && <p className="text-red-700 text-xs mt-1">{errors.name.message}</p>}
       </div>
 
       {/* Description */}
@@ -234,13 +234,13 @@ export default function FacilityForm({ facility, categories }: Props) {
         <div>
           <label className="block text-sm font-medium text-[var(--slate)] mb-1">Capacity *</label>
           <Input {...register("capacity")} type="text" inputMode="numeric" placeholder="500" />
-          {errors.capacity && <p className="text-danger text-xs mt-1">{errors.capacity.message}</p>}
+          {errors.capacity && <p className="text-red-700 text-xs mt-1">{errors.capacity.message}</p>}
         </div>
         <div>
           <label className="block text-sm font-medium text-[var(--slate)] mb-1">AC Usage Fee (Optional Add-on)</label>
           <Input {...register("acUsageFee")} type="text" inputMode="decimal" placeholder="0" />
-          {errors.acUsageFee && <p className="text-danger text-xs mt-1">{errors.acUsageFee.message}</p>}
-          <p className="text-xs text-[var(--muted)] mt-1">Reference rate for Front Office cash donations — not billed online.</p>
+          {errors.acUsageFee && <p className="text-red-700 text-xs mt-1">{errors.acUsageFee.message}</p>}
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">Reference rate for Front Office cash donations — not billed online.</p>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export default function FacilityForm({ facility, categories }: Props) {
               onClick={() => toggleDay(value)}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
                 selectedDays.includes(value)
-                  ? "bg-[var(--navy)] text-white border-gold"
+                  ? "bg-[var(--foreground)] text-white border-brand"
                   : "bg-white text-[var(--slate)] border-border hover:bg-muted/60"
               }`}
             >
@@ -263,7 +263,7 @@ export default function FacilityForm({ facility, categories }: Props) {
             </button>
           ))}
         </div>
-        {errors.availableDays && <p className="text-danger text-xs mt-1">{errors.availableDays.message}</p>}
+        {errors.availableDays && <p className="text-red-700 text-xs mt-1">{errors.availableDays.message}</p>}
       </div>
 
       {/* Amenities */}
@@ -275,7 +275,7 @@ export default function FacilityForm({ facility, categories }: Props) {
       {/* GPS Coordinates for check-in verification */}
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-white p-4">
         <h3 className="text-sm font-semibold text-[var(--slate)] uppercase tracking-wide">GPS Location</h3>
-        <p className="text-xs text-[var(--muted)]">Used for geolocation-based check-in verification. Patrons must be within 500m of the facility to request check-in.</p>
+        <p className="text-xs text-[var(--muted-foreground)]">Used for geolocation-based check-in verification. Patrons must be within 500m of the facility to request check-in.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-[var(--slate)] mb-1">Latitude</label>
@@ -290,12 +290,12 @@ export default function FacilityForm({ facility, categories }: Props) {
 
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-white p-4">
         <h3 className="text-sm font-semibold text-[var(--slate)] uppercase tracking-wide">Terms Mapping</h3>
-        <p className="text-xs text-[var(--muted)]">Choose which agreement sections this facility requires at booking time.</p>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <p className="text-xs text-[var(--muted-foreground)]">Choose which agreement sections this facility requires at booking time.</p>
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input type="checkbox" {...register("requiresBookingTerms")} />
           Require Booking Terms and Conditions
         </label>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input type="checkbox" {...register("requiresItemBookingTerms")} />
           Require Item Booking Terms
         </label>
@@ -304,8 +304,8 @@ export default function FacilityForm({ facility, categories }: Props) {
       {/* Access Code */}
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-white p-4">
         <h3 className="text-sm font-semibold text-[var(--slate)] uppercase tracking-wide">Access Code</h3>
-        <p className="text-xs text-[var(--muted)]">If this facility requires an access code for entry, enable it here and provide the code.</p>
-        <label className="flex items-center gap-2 text-sm text-[var(--navy)]">
+        <p className="text-xs text-[var(--muted-foreground)]">If this facility requires an access code for entry, enable it here and provide the code.</p>
+        <label className="flex items-center gap-2 text-sm text-[var(--foreground)]">
           <input type="checkbox" {...register("hasAccessCode")} />
           This facility has an access code
         </label>
@@ -336,14 +336,14 @@ export default function FacilityForm({ facility, categories }: Props) {
       {/* Category mappings */}
       <div className="space-y-3 pt-1">
         <h3 className="text-sm font-semibold text-[var(--slate)] uppercase tracking-wide">Category Pairing *</h3>
-        <p className="text-xs text-[var(--muted)]">Enable one or more categories and set pricing for this facility.</p>
+        <p className="text-xs text-[var(--muted-foreground)]">Enable one or more categories and set pricing for this facility.</p>
         <div className="space-y-2">
           {categoryMappings.map((mapping) => {
             const categoryName = categories.find((c) => c.slug === mapping.category)?.name ?? mapping.category;
             return (
               <div key={mapping.category} className="rounded-xl border border-[var(--border)] p-3 bg-white">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="flex items-center gap-2 text-sm font-medium text-[var(--navy)]">
+                  <label className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
                     <input
                       type="checkbox"
                       checked={mapping.enabled}
@@ -351,7 +351,7 @@ export default function FacilityForm({ facility, categories }: Props) {
                     />
                     {categoryName}
                   </label>
-                  <span className="text-xs text-[var(--muted)]">{mapping.category}</span>
+                  <span className="text-xs text-[var(--muted-foreground)]">{mapping.category}</span>
                 </div>
                 {mapping.enabled && (
                   <div className="space-y-3 mt-3">
@@ -381,7 +381,7 @@ export default function FacilityForm({ facility, categories }: Props) {
                               }}
                               className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
                                 isSelected
-                                  ? "bg-[var(--navy)] text-white border-gold"
+                                  ? "bg-[var(--foreground)] text-white border-brand"
                                   : "bg-white text-[var(--slate)] border-border hover:bg-muted/60"
                               }`}
                             >

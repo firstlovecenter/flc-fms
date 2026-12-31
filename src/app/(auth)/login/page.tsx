@@ -20,7 +20,8 @@ function SubmitBtn() {
     <Button
       type="submit"
       disabled={pending}
-      className="w-full min-h-[44px]"
+      variant="brand"
+      className="w-full min-h-[44px] bg-red-600 hover:bg-red-700"
     >
       {pending ? "Signing in…" : <><span>Sign in</span> <ArrowRight size={15} /></>}
     </Button>
@@ -98,7 +99,7 @@ function LoginContent() {
             <p className="text-2xl font-medium tracking-tight text-[#fff] m-0">FLC FMS</p>
             <p className="text-sm text-[#fff]/80 m-0">Preparing sign-in</p>
             <div className="w-[140px] h-0.5 mt-2 bg-[rgb(255_255_255/0.2)] rounded-full overflow-hidden">
-              <div className="w-full h-full bg-[var(--gold)] origin-left animate-[splashBar_2800ms_linear_forwards]" />
+              <div className="w-full h-full bg-[var(--brand)] origin-left animate-[splashBar_2800ms_linear_forwards]" />
             </div>
           </div>
         </div>
@@ -116,7 +117,7 @@ function LoginContent() {
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(28,25,23,0.9)] via-[rgba(28,25,23,0.45)] to-[rgba(28,25,23,0.25)]" />
 
         <div className="relative flex items-center gap-2.5">
-          <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--hero-from))] to-[hsl(var(--hero-to))] text-[#fff] shadow-[0_6px_16px_-6px_hsl(var(--hero-to)/0.6)]">
+          <span className="flex size-10 items-center justify-center rounded-full bg-red-600 text-white">
             <Home size={18} aria-hidden />
           </span>
           <span className="leading-none">
@@ -126,7 +127,7 @@ function LoginContent() {
         </div>
 
         <div className="relative max-w-[460px]">
-          <h1 className="text-[2.75rem] font-medium leading-[1.1] tracking-tight text-[#fff]">
+          <h1 className="text-[2.75rem] font-bold leading-[1.1] tracking-tight text-[#fff]">
             Welcome back to Revival Campus.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[rgb(255_255_255/0.78)]">
@@ -141,17 +142,17 @@ function LoginContent() {
           <div className="w-full max-w-[380px]">
             {/* Brand (phones and tablets; the photo panel carries it on desktop) */}
             <Link href="/" className="mb-10 inline-flex items-center gap-2.5 no-underline lg:hidden">
-              <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--hero-from))] to-[hsl(var(--hero-to))] text-[#fff] shadow-[0_6px_16px_-6px_hsl(var(--hero-to)/0.6)]">
+              <span className="flex size-10 items-center justify-center rounded-full bg-red-600 text-white">
                 <Home size={18} aria-hidden />
               </span>
               <span className="leading-none">
-                <span className="block text-base font-semibold tracking-tight text-[var(--navy)]">First Love Center</span>
-                <span className="mt-1 block text-xs font-medium text-[var(--muted)]">Facility management</span>
+                <span className="block text-base font-semibold tracking-tight text-[var(--foreground)]">First Love Center</span>
+                <span className="mt-1 block text-xs font-medium text-[var(--muted-foreground)]">Facility management</span>
               </span>
             </Link>
 
-            <h2 className="text-[2rem] font-medium leading-tight tracking-tight text-[var(--navy)]">Sign in</h2>
-            <p className="mt-1.5 text-sm text-[var(--muted)]">Staff and patrons both sign in here.</p>
+            <h2 className="text-[2rem] font-semibold leading-tight tracking-tight text-[var(--foreground)]">Sign in</h2>
+            <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">Staff and patrons both sign in here.</p>
 
             <form action={action} className="mt-8 flex flex-col gap-4">
               {state?.error && (
@@ -166,7 +167,7 @@ function LoginContent() {
               <div className="form-group">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="login-password">Password</Label>
-                  <Link href="/forgot-password" className="text-xs font-medium text-[var(--gold)] hover:underline">
+                  <Link href="/forgot-password" className="text-xs font-medium text-[var(--brand)] hover:underline">
                     Forgot password?
                   </Link>
                 </div>
@@ -184,7 +185,7 @@ function LoginContent() {
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                    className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -196,9 +197,9 @@ function LoginContent() {
               </div>
             </form>
 
-            <p className="mt-6 text-center text-sm text-[var(--muted)]">
+            <p className="mt-6 text-center text-sm text-[var(--muted-foreground)]">
               New here?{" "}
-              <Link href="/patron/register" className="font-medium text-[var(--gold)] hover:underline">
+              <Link href="/patron/register" className="font-medium text-[var(--brand)] hover:underline">
                 Create a patron account
               </Link>
             </p>
@@ -206,7 +207,7 @@ function LoginContent() {
         </div>
 
         <div className="flex justify-center pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-          <Link href="/" className="inline-flex items-center gap-1 text-sm text-[var(--muted)] hover:text-[var(--navy)]">
+          <Link href="/" className="inline-flex items-center gap-1 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             <ArrowLeft size={14} /> Back to the website
           </Link>
         </div>

@@ -100,7 +100,7 @@ export default function InventoryCategoryManager({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {error && (
-        <div className="bg-danger/10 border border-danger/25 text-danger rounded-lg px-3.5 py-2.5 text-sm">
+        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-3.5 py-2.5 text-sm">
           {error}
         </div>
       )}
@@ -147,12 +147,12 @@ export default function InventoryCategoryManager({
               <>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(22,26,31,0.06)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <Package size={18} style={{ color: "var(--navy)" }} />
+                    <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(34,34,34,0.06)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Package size={18} style={{ color: "var(--foreground)" }} />
                     </div>
                     <div>
-                      <p style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.9rem" }}>{cat.name}</p>
-                      <p style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
+                      <p style={{ fontWeight: 700, color: "var(--foreground)", fontSize: "0.9rem" }}>{cat.name}</p>
+                      <p style={{ fontSize: "0.75rem", color: "var(--muted-foreground)" }}>
                         {cat._count.items} item{cat._count.items !== 1 ? "s" : ""}
                       </p>
                     </div>
@@ -166,7 +166,7 @@ export default function InventoryCategoryManager({
                         disabled={isPending}
                         title="Edit"
                         aria-label={`Edit ${cat.name}`}
-                        className="text-[var(--muted)]"
+                        className="text-[var(--muted-foreground)]"
                       >
                         <Pencil size={13} />
                       </Button>
@@ -177,7 +177,7 @@ export default function InventoryCategoryManager({
                         disabled={isPending}
                         title="Delete"
                         aria-label={`Delete ${cat.name}`}
-                        className="text-danger border-danger/25 hover:bg-danger/10 hover:text-danger"
+                        className="text-red-700 border-red-200 hover:bg-red-50 hover:text-red-700"
                       >
                         <Trash2 size={13} />
                       </Button>
@@ -193,7 +193,7 @@ export default function InventoryCategoryManager({
         ))}
 
         {categories.length === 0 && !adding && (
-          <div style={{ gridColumn: "1/-1", padding: "40px 0", textAlign: "center", color: "var(--muted)", fontSize: "0.875rem" }}>
+          <div style={{ gridColumn: "1/-1", padding: "40px 0", textAlign: "center", color: "var(--muted-foreground)", fontSize: "0.875rem" }}>
             No categories yet.
           </div>
         )}
@@ -202,8 +202,8 @@ export default function InventoryCategoryManager({
       {/* Add form */}
       {canManage && (
         adding ? (
-          <Card style={{ padding: "18px 20px", border: "1px solid var(--navy)", display: "flex", flexDirection: "column", gap: 10 }}>
-            <p style={{ fontWeight: 700, color: "var(--navy)", fontSize: "0.875rem" }}>New Category</p>
+          <Card style={{ padding: "18px 20px", border: "1px solid var(--foreground)", display: "flex", flexDirection: "column", gap: 10 }}>
+            <p style={{ fontWeight: 700, color: "var(--foreground)", fontSize: "0.875rem" }}>New Category</p>
             <Input
               className="text-[0.875rem]"
               value={form.name}
@@ -233,7 +233,7 @@ export default function InventoryCategoryManager({
         ) : (
           <button
             onClick={startAdd}
-            style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", fontWeight: 600, color: "var(--navy)", background: "none", border: "none", cursor: "pointer", padding: "4px 0" }}
+            style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", fontWeight: 600, color: "var(--foreground)", background: "none", border: "none", cursor: "pointer", padding: "4px 0" }}
           >
             <Plus size={15} /> Add Category
           </button>

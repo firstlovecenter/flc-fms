@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input, inputStyles } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Card } from "@/components/ui/card";
+
+import { Card } from "@/components/ui/card";
 
 export default function EditDutyAssignmentForm({
   dutyLogId,
@@ -46,9 +47,9 @@ export default function EditDutyAssignmentForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} ><Card className="p-6 space-y-5 max-w-lg">
-      <p className="text-sm text-[var(--muted)]">
-        Form: <strong className="text-[var(--navy)]">{formName}</strong> (cannot be changed)
+    <form onSubmit={handleSubmit} ><Card className="p-6 gap-5 max-w-lg">
+      <p className="text-sm text-[var(--muted-foreground)]">
+        Form: <strong className="text-[var(--foreground)]">{formName}</strong> (cannot be changed)
       </p>
 
       <div>

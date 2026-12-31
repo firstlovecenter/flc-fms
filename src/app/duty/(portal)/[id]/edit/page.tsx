@@ -24,11 +24,11 @@ export default async function EditDutyAssignmentPage(
   return (
     <div className="space-y-6 animate-fade-in max-w-2xl">
       <div>
-        <Link href={`/duty/${log.id}`} className="text-sm text-[var(--gold)] hover:underline">
+        <Link href={`/duty/${log.id}`} className="text-sm text-[var(--brand)] hover:underline">
           ← Back to duty log
         </Link>
-        <h1 className="text-2xl font-medium text-[var(--navy)] mt-2">Edit assignment</h1>
-        <p className="text-[var(--muted)] text-sm mt-1">
+        <h1 className="text-2xl font-bold text-[var(--foreground)] mt-2">Edit assignment</h1>
+        <p className="text-[var(--muted-foreground)] text-sm mt-1">
           Change the date or staff member for this duty.
         </p>
       </div>

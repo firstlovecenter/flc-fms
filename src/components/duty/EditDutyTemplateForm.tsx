@@ -110,16 +110,16 @@ export default function EditDutyTemplateForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} ><Card className="p-6 space-y-6 max-w-2xl">
+    <form onSubmit={handleSubmit} ><Card className="p-6 gap-6 max-w-2xl">
       {assignmentCount > 0 && (
-        <p className="text-sm text-warning bg-warning/10 border border-warning/25 rounded-lg px-3 py-2">
+        <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
           This form has {assignmentCount} assignment{assignmentCount !== 1 ? "s" : ""}.
           Editing tasks only affects future assignments; existing logs keep their copied tasks.
         </p>
       )}
 
       <div>
-        <Label htmlFor="edit-duty-template-name" className="text-[var(--navy)] mb-1">
+        <Label htmlFor="edit-duty-template-name" className="text-[var(--foreground)] mb-1">
           Form name
         </Label>
         <Input
@@ -131,7 +131,7 @@ export default function EditDutyTemplateForm({
       </div>
 
       <div>
-        <Label htmlFor="edit-duty-template-type" className="text-[var(--navy)] mb-1">
+        <Label htmlFor="edit-duty-template-type" className="text-[var(--foreground)] mb-1">
           Form type
         </Label>
         <select
@@ -151,11 +151,11 @@ export default function EditDutyTemplateForm({
 
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-[var(--navy)]">Tasks</label>
+          <label className="text-sm font-medium text-[var(--foreground)]">Tasks</label>
           <button
             type="button"
             onClick={addItem}
-            className="text-sm text-[var(--gold)] hover:underline inline-flex items-center gap-1"
+            className="text-sm text-[var(--brand)] hover:underline inline-flex items-center gap-1"
           >
             <Plus className="h-3.5 w-3.5" />
             Add task
@@ -165,17 +165,17 @@ export default function EditDutyTemplateForm({
         {items.map((item, index) => (
           <div
             key={index}
-            className="rounded-2xl border border-border/70 p-4 space-y-3 bg-[var(--cream-dark)]"
+            className="rounded-2xl border border-border p-4 space-y-3 bg-[var(--accent)]"
           >
             <div className="flex justify-between gap-2">
-              <span className="text-xs font-medium text-[var(--muted)]">
+              <span className="text-xs font-medium text-[var(--muted-foreground)]">
                 Task {index + 1}
               </span>
               {items.length > 1 && (
                 <button
                   type="button"
                   onClick={() => removeItem(index)}
-                  className="text-danger hover:text-danger/80 p-0.5"
+                  className="text-red-700 hover:text-red-700 p-0.5"
                   title="Remove task"
                   aria-label="Remove task"
                 >
@@ -195,7 +195,7 @@ export default function EditDutyTemplateForm({
             {type !== "CHECKLIST" && (
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <Label htmlFor={`edit-duty-task-${index}-when`} className="text-xs text-[var(--muted)] mb-1">When</Label>
+                  <Label htmlFor={`edit-duty-task-${index}-when`} className="text-xs text-[var(--muted-foreground)] mb-1">When</Label>
                   <select
                     id={`edit-duty-task-${index}-when`}
                     value={item.timeType}
@@ -217,7 +217,7 @@ export default function EditDutyTemplateForm({
                 </div>
                 {item.timeType === "SPECIFIC" && (
                   <div>
-                    <Label htmlFor={`edit-duty-task-${index}-time`} className="text-xs text-[var(--muted)] mb-1">Time (HH:MM)</Label>
+                    <Label htmlFor={`edit-duty-task-${index}-time`} className="text-xs text-[var(--muted-foreground)] mb-1">Time (HH:MM)</Label>
                     <Input
                       id={`edit-duty-task-${index}-time`}
                       type="time"

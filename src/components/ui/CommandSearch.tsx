@@ -275,15 +275,15 @@ export default function CommandSearch({
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-[rgb(28_25_23/0.35)] backdrop-blur-sm flex items-start justify-center px-3 pt-[12vh]"
+      className="fixed inset-0 z-[60] bg-black/50 flex items-start justify-center px-3 pt-[12vh]"
       onClick={onClose}
     >
       <div
-        className="bg-popover text-popover-foreground rounded-[1.5rem] shadow-[0_24px_64px_-24px_rgb(28_25_23/0.45)] w-full max-w-xl border border-border/70 overflow-hidden animate-scale-in"
+        className="bg-popover text-popover-foreground rounded-lg border shadow-lg w-full max-w-xl border border-border overflow-hidden animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-5 border-b border-border/70">
-          <Search size={16} className="text-[var(--muted)] flex-shrink-0" />
+        <div className="flex items-center gap-3 px-5 border-b border-border">
+          <Search size={16} className="text-[var(--muted-foreground)] shrink-0" />
           <input
             ref={inputRef}
             value={query}
@@ -291,12 +291,12 @@ export default function CommandSearch({
             onKeyDown={handleKeyDown}
             placeholder="Search pages, actions…"
             aria-label="Search pages and actions"
-            className="flex-1 h-14 !rounded-none bg-transparent border-0 outline-none text-[0.95rem] text-[var(--navy)] placeholder:text-[var(--muted)]"
+            className="flex-1 h-14 !rounded-none bg-transparent border-0 outline-none text-[0.95rem] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
           />
           <button
             onClick={onClose}
             aria-label="Close search"
-            className="w-7 h-7 flex items-center justify-center rounded-full bg-muted text-[var(--muted)] hover:text-[var(--navy)] transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-full bg-muted text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
             <X size={12} />
           </button>
@@ -304,11 +304,11 @@ export default function CommandSearch({
 
         <div ref={listRef} className="max-h-[380px] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="px-4 py-8 text-center text-sm text-[var(--muted)]">No results for &ldquo;{query}&rdquo;</div>
+            <div className="px-4 py-8 text-center text-sm text-[var(--muted-foreground)]">No results for &ldquo;{query}&rdquo;</div>
           ) : (
             Object.entries(groups).map(([group, items]) => (
               <div key={group}>
-                <div className="px-3 pt-3 pb-1.5 text-xs font-medium text-[var(--muted)]">
+                <div className="px-3 pt-3 pb-1.5 text-xs font-medium text-[var(--muted-foreground)]">
                   {group}
                 </div>
                 {items.map((item) => {
@@ -321,16 +321,16 @@ export default function CommandSearch({
                       type="button"
                       className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-left transition-colors ${
                         idx === activeIndex
-                          ? "bg-muted text-[var(--navy)]"
+                          ? "bg-muted text-[var(--foreground)]"
                           : "text-[var(--slate)] hover:bg-muted/60"
                       }`}
                       onClick={() => navigate(item.href)}
                       onMouseEnter={() => setActiveIndex(idx)}
                     >
-                      <Icon size={16} className={idx === activeIndex ? "text-[var(--gold)]" : "text-[var(--muted)]"} />
+                      <Icon size={16} className={idx === activeIndex ? "text-[var(--brand)]" : "text-[var(--muted-foreground)]"} />
                       <span className="flex-1 font-medium">{item.label}</span>
                       {idx === activeIndex && (
-                        <kbd className="text-[0.6rem] px-1.5 py-0.5 rounded-md border border-border bg-card text-[var(--muted)] font-mono">↵</kbd>
+                        <kbd className="text-[0.6rem] px-1.5 py-0.5 rounded-md border border-border bg-card text-[var(--muted-foreground)] font-mono">↵</kbd>
                       )}
                     </button>
                   );
@@ -340,7 +340,7 @@ export default function CommandSearch({
           )}
         </div>
 
-        <div className="border-t border-border/70 px-5 py-2.5 flex items-center gap-4 text-[0.7rem] text-[var(--muted)]">
+        <div className="border-t border-border px-5 py-2.5 flex items-center gap-4 text-[0.7rem] text-[var(--muted-foreground)]">
           <span><kbd className="px-1 py-0.5 rounded-md bg-muted border border-border font-mono text-[0.6rem]">↑↓</kbd> Navigate</span>
           <span><kbd className="px-1 py-0.5 rounded-md bg-muted border border-border font-mono text-[0.6rem]">↵</kbd> Open</span>
           <span><kbd className="px-1 py-0.5 rounded-md bg-muted border border-border font-mono text-[0.6rem]">Esc</kbd> Close</span>

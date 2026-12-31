@@ -100,10 +100,10 @@ export default function SubscriptionManager({ initialSubscriptions }: Props) {
           <Plus size={15} /> Add Recipient
         </Button>
       ) : (
-        <Card className="p-6 border-2 border-[var(--gold)] space-y-4">
-          <h3 className="font-semibold text-[var(--navy)]">New Report Subscription</h3>
+        <Card className="p-6 border-2 border-[var(--brand)] gap-4">
+          <h3 className="font-semibold text-[var(--foreground)]">New Report Subscription</h3>
           {error && (
-            <div className="bg-danger/10 border border-danger/30 rounded-lg p-3 text-danger text-sm">{error}</div>
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
           )}
           <form onSubmit={handleCreate} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -142,8 +142,8 @@ export default function SubscriptionManager({ initialSubscriptions }: Props) {
                     onClick={() => toggleReport(rt.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                       reports.includes(rt.id)
-                        ? "bg-[var(--navy)] text-white border-[var(--navy)]"
-                        : "bg-white text-[var(--slate)] border-[var(--border)] hover:border-[var(--navy)]"
+                        ? "bg-[var(--foreground)] text-white border-[var(--foreground)]"
+                        : "bg-white text-[var(--slate)] border-[var(--border)] hover:border-[var(--foreground)]"
                     }`}
                   >
                     {rt.label}
@@ -166,7 +166,7 @@ export default function SubscriptionManager({ initialSubscriptions }: Props) {
 
       {/* List */}
       {subs.length === 0 ? (
-        <Card className="p-10 text-center text-[var(--muted)]">
+        <Card className="p-10 text-center text-[var(--muted-foreground)]">
           <Mail size={32} className="mx-auto mb-3 opacity-40" />
           <p className="text-sm">No subscriptions yet. Add a recipient to start sending scheduled reports.</p>
         </Card>
@@ -176,21 +176,21 @@ export default function SubscriptionManager({ initialSubscriptions }: Props) {
             <Card key={sub.id} className={`p-5 flex flex-col sm:flex-row gap-4 sm:items-center ${!sub.isActive ? "opacity-60" : ""}`}>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className="font-semibold text-[var(--navy)]">{sub.name}</p>
+                  <p className="font-semibold text-[var(--foreground)]">{sub.name}</p>
                   <StatusBadge
                     status={sub.isActive ? "APPROVED" : "CANCELLED"}
                     label={sub.isActive ? "Active" : "Paused"}
                     size="xs"
                   />
                 </div>
-                <p className="text-sm text-[var(--muted)] mt-0.5 flex items-center gap-1">
+                <p className="text-sm text-[var(--muted-foreground)] mt-0.5 flex items-center gap-1">
                   <Mail size={12} /> {sub.email}
                 </p>
                 <div className="flex items-center gap-4 mt-2 flex-wrap">
                   <span className="flex items-center gap-1 text-xs text-[var(--slate)]">
                     <Clock size={11} /> {FREQUENCY_LABELS[sub.frequency as ReportFrequency] ?? sub.frequency}
                   </span>
-                  <span className="text-xs text-[var(--muted)]">
+                  <span className="text-xs text-[var(--muted-foreground)]">
                     Reports: {(sub.reports as string[]).map((r) => REPORT_TYPES.find((t) => t.id === r)?.label ?? r).join(", ")}
                   </span>
                 </div>
@@ -201,11 +201,11 @@ export default function SubscriptionManager({ initialSubscriptions }: Props) {
                   className="p-2 rounded-lg hover:bg-muted/60 text-[var(--slate)]"
                   title={sub.isActive ? "Pause" : "Resume"}
                 >
-                  {sub.isActive ? <ToggleRight size={20} className="text-success" /> : <ToggleLeft size={20} />}
+                  {sub.isActive ? <ToggleRight size={20} className="text-emerald-700" /> : <ToggleLeft size={20} />}
                 </button>
                 <button
                   onClick={() => handleDelete(sub.id, sub.name)}
-                  className="p-2 rounded-lg hover:bg-danger/10 text-danger"
+                  className="p-2 rounded-lg hover:bg-red-50 text-red-700"
                   title="Delete"
                 >
                   <Trash2 size={16} />

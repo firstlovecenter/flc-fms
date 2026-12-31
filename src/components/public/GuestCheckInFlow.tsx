@@ -91,19 +91,19 @@ export default function GuestCheckInFlow() {
     return (
       <div className="w-full max-w-md mx-auto space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-full bg-[hsl(var(--gold-hsl)/0.12)] flex items-center justify-center mx-auto">
-            <Phone size={24} className="text-[var(--gold)]" />
+          <div className="w-14 h-14 rounded-full bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] flex items-center justify-center mx-auto">
+            <Phone size={24} className="text-[var(--brand)]" />
           </div>
-          <h2 className="text-xl font-bold text-[var(--navy)]" style={{ fontFamily: "var(--font-display)" }}>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">
             Guest Check-In
           </h2>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-[var(--muted-foreground)]">
             Enter the phone number you used when booking to request check-in.
           </p>
         </div>
 
         {error && (
-          <div className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+          <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
         )}
 
         <form onSubmit={handleLookup} className="space-y-4">
@@ -137,16 +137,16 @@ export default function GuestCheckInFlow() {
   return (
     <div className="w-full max-w-lg mx-auto space-y-6">
       <div className="text-center space-y-1">
-        <h2 className="text-xl font-bold text-[var(--navy)]" style={{ fontFamily: "var(--font-display)" }}>
+        <h2 className="text-xl font-bold text-[var(--foreground)]">
           Today&apos;s Bookings
         </h2>
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-[var(--muted-foreground)]">
           Request check-in for your approved bookings. Staff will confirm your arrival.
         </p>
       </div>
 
       {error && (
-        <div className="bg-danger/10 border border-danger/25 rounded-lg p-3 text-danger text-sm">{error}</div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
       )}
 
       <div className="space-y-3">
@@ -154,8 +154,8 @@ export default function GuestCheckInFlow() {
           <Card key={b.id} className="p-4 border border-gray-100">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-semibold text-[var(--navy)] text-sm">{b.title}</p>
-                <div className="flex items-center gap-3 mt-1 text-xs text-[var(--muted)]">
+                <p className="font-semibold text-[var(--foreground)] text-sm">{b.title}</p>
+                <div className="flex items-center gap-3 mt-1 text-xs text-[var(--muted-foreground)]">
                   <span className="flex items-center gap-1">
                     <Building2 size={11} /> {b.facilityName}
                   </span>
@@ -167,11 +167,11 @@ export default function GuestCheckInFlow() {
 
               <div className="shrink-0">
                 {b.alreadyCheckedIn ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-success bg-success/15 px-2.5 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
                     <CheckCircle2 size={12} /> Checked In
                   </span>
                 ) : b.checkInRequested ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning bg-warning/15 px-2.5 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
                     <Clock size={12} /> Requested
                   </span>
                 ) : (

@@ -65,17 +65,17 @@ function AvailabilityBadge({ summary }: { summary?: AvailabilitySummary }) {
 
   if (!summary.nextAvailableDate) {
     return (
-      <p className="flex items-center gap-1 text-xs font-medium text-[var(--muted)]">
+      <p className="flex items-center gap-1 text-xs font-medium text-[var(--muted-foreground)]">
         <CalendarX size={12} /> No open dates in the next few months
       </p>
     );
   }
 
   return (
-    <p className="flex items-center gap-1 text-xs font-medium text-green-600 dark:text-green-400">
+    <p className="flex items-center gap-1 text-xs font-medium text-green-600 ">
       <CalendarCheck size={12} />
       Next available {formatCeremonyDate(summary.nextAvailableDate)}
-      <span className="text-[var(--muted)] font-normal">
+      <span className="text-[var(--muted-foreground)] font-normal">
         ({summary.availableDatesCount} of {summary.datesChecked} open)
       </span>
     </p>
@@ -95,9 +95,9 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
   return (
     <>
       {/* Payment explainer — surfaced up front */}
-      <div className="mb-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-xl bg-[var(--gold)]/10 border border-[var(--gold)]/25 px-4 py-3">
-        <Info size={16} className="text-[var(--gold)] shrink-0" aria-hidden />
-        <p className="text-sm text-[var(--slate)] dark:text-gray-300 min-w-0 flex-1">
+      <div className="mb-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand)]/25 px-4 py-3">
+        <Info size={16} className="text-[var(--brand)] shrink-0" aria-hidden />
+        <p className="text-sm text-[var(--slate)] min-w-0 flex-1">
           {ceremonyLabel} bookings are held on ceremony Saturdays and require a{" "}
           <strong>payment code</strong>. Contact our office to arrange payment and receive your code.
         </p>
@@ -105,12 +105,12 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
           officePhone={officePhone}
           officeEmail={officeEmail}
           label="Call our office"
-          className="text-xs font-semibold text-[var(--gold)] hover:underline whitespace-nowrap shrink-0"
+          className="text-xs font-semibold text-[var(--brand)] hover:underline whitespace-nowrap shrink-0"
         />
       </div>
 
       {configs.length === 0 ? (
-        <div className="text-center py-16 text-[var(--muted)]">
+        <div className="text-center py-16 text-[var(--muted-foreground)]">
           No {ceremonyLabel} venues are currently available. Please check back soon.
         </div>
       ) : (
@@ -118,11 +118,11 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
           {configs.map((config) => (
             <Card
               key={config.id}
-              className="overflow-hidden group hover:shadow-lg transition-shadow"
+              className="overflow-hidden group hover:shadow-lg transition-shadow p-0 gap-0"
             >
               {/* Image */}
               <div
-                className="relative h-48 bg-[var(--cream-dark)] dark:bg-[rgba(255,255,255,0.04)] overflow-hidden cursor-pointer"
+                className="relative h-48 bg-[var(--accent)] overflow-hidden cursor-pointer"
                 onClick={() => setSelectedConfig(config)}
               >
                 {config.images[0] ? (
@@ -132,7 +132,7 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[var(--text-muted)]">
+                  <div className="w-full h-full flex items-center justify-center text-[var(--muted-foreground)]">
                     <svg className="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path
                         strokeLinecap="round"
@@ -156,15 +156,15 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
               </div>
 
               <CardContent className="p-4 space-y-1">
-                <h3 className="font-bold text-[var(--navy)] text-base leading-snug">
+                <h3 className="font-bold text-[var(--foreground)] text-base leading-snug">
                   {config.facility.name}
                 </h3>
                 {config.description && (
-                  <p className="text-sm text-[var(--slate)] dark:text-gray-300 line-clamp-2">
+                  <p className="text-sm text-[var(--slate)] line-clamp-2">
                     {config.description}
                   </p>
                 )}
-                <div className="flex items-center gap-1 text-xs text-[var(--muted)] pt-1">
+                <div className="flex items-center gap-1 text-xs text-[var(--muted-foreground)] pt-1">
                   <Users size={12} />
                   <span>Capacity: {config.facility.capacity.toLocaleString()}</span>
                 </div>
@@ -175,15 +175,15 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
 
               <CardFooter className="px-4 pb-4 pt-0 flex items-center justify-between">
                 <div>
-                  <span className="text-xl font-bold text-[var(--navy)]">
+                  <span className="text-xl font-bold text-[var(--foreground)]">
                     {formatCurrency(Number(config.price))}
                   </span>
-                  <p className="text-[11px] text-[var(--muted)]">Payment code required</p>
+                  <p className="text-[11px] text-[var(--muted-foreground)]">Payment code required</p>
                 </div>
                 <Button
                   size="sm"
                   onClick={() => book(config)}
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                  className="bg-brand hover:bg-brand/90 text-brand-foreground"
                 >
                   Book
                 </Button>
@@ -224,16 +224,16 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
               )}
               <div className="p-6 space-y-4">
                 <DialogHeader>
-                  <DialogTitle className="text-xl text-[var(--navy)]">
+                  <DialogTitle className="text-xl text-[var(--foreground)]">
                     {selectedConfig.facility.name}
                   </DialogTitle>
                 </DialogHeader>
                 {selectedConfig.description && (
-                  <p className="text-sm text-[var(--slate)] dark:text-gray-300">
+                  <p className="text-sm text-[var(--slate)] ">
                     {selectedConfig.description}
                   </p>
                 )}
-                <div className="flex items-center gap-4 text-sm text-[var(--muted)]">
+                <div className="flex items-center gap-4 text-sm text-[var(--muted-foreground)]">
                   <span className="flex items-center gap-1">
                     <Users size={13} />
                     Capacity: {selectedConfig.facility.capacity.toLocaleString()}
@@ -242,10 +242,10 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
                 <AvailabilityBadge summary={availability?.[selectedConfig.facility.id]} />
                 <div className="flex items-center justify-between pt-2">
                   <div>
-                    <span className="text-2xl font-bold text-[var(--navy)]">
+                    <span className="text-2xl font-bold text-[var(--foreground)]">
                       {formatCurrency(Number(selectedConfig.price))}
                     </span>
-                    <p className="text-xs text-[var(--muted)]">Payment code required to book</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">Payment code required to book</p>
                   </div>
                   <Button
                     onClick={() => {
@@ -253,7 +253,7 @@ export default function CeremonyCatalogClient({ type, configs, availability, off
                       setSelectedConfig(null);
                       book(c);
                     }}
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                    className="bg-brand hover:bg-brand/90 text-brand-foreground"
                   >
                     Book
                   </Button>

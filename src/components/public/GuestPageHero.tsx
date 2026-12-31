@@ -21,17 +21,17 @@ export default function GuestPageHero({
   return (
     <section
       className={cn(
-        "rounded-[var(--r-2xl)] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-sm)] md:p-8",
+        "rounded-xl border border-[var(--border)] bg-card p-6 shadow-sm md:p-8",
         className
       )}
     >
-      <div className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--gold-hsl)/0.12)] px-3 py-1.5 text-xs font-semibold text-[var(--gold-muted)]">
+      <div className="inline-flex items-center gap-2 rounded-full bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] px-3 py-1.5 text-xs font-semibold text-[var(--brand-dark)]">
         {eyebrow}
       </div>
-      <h1 className="font-display mt-4 text-[clamp(1.6rem,3vw,2.25rem)] font-bold leading-[1.15] text-[var(--navy)]">
+      <h1 className="font-display mt-4 text-[clamp(1.6rem,3vw,2.25rem)] font-bold leading-[1.15] text-[var(--foreground)]">
         {title}
       </h1>
-      <p className="mt-2 max-w-[640px] leading-relaxed text-[var(--text-muted)]">
+      <p className="mt-2 max-w-[640px] leading-relaxed text-[var(--muted-foreground)]">
         {description}
       </p>
       {children && <div className="mt-5 flex flex-wrap items-center gap-2">{children}</div>}

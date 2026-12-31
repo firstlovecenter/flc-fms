@@ -47,14 +47,14 @@ export default function HandoverWindowForm({ bookingId, pickupOpensAt, returnDue
     return (
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" onClick={() => setOpen(true)}>Change collection / return times</Button>
-        {hasOverride && <span className="text-xs text-[var(--muted)]">Custom times set for this booking</span>}
+        {hasOverride && <span className="text-xs text-[var(--muted-foreground)]">Custom times set for this booking</span>}
       </div>
     );
   }
 
   return (
     <div className="mt-3 space-y-3 rounded-xl border border-[var(--border)] p-4">
-      <p className="text-xs text-[var(--muted)]">Leave a field empty to use the storeroom&apos;s default.</p>
+      <p className="text-xs text-[var(--muted-foreground)]">Leave a field empty to use the storeroom&apos;s default.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <Label htmlFor="hw-opens">Collection opens</Label>
@@ -65,7 +65,7 @@ export default function HandoverWindowForm({ bookingId, pickupOpensAt, returnDue
           <Input id="hw-due" type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />
         </div>
       </div>
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => save({ opens, due })} disabled={saving}>{saving ? "Saving…" : "Save"}</Button>
         {hasOverride && (

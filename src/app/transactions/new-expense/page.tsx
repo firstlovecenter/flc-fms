@@ -17,9 +17,9 @@ export default async function NewExpensePage() {
       </div>
 
       {blocking ? (
-        <div className="bg-danger/10 border border-danger/25 rounded-xl p-4 flex gap-3">
-          <AlertTriangle size={18} className="text-danger shrink-0 mt-0.5" />
-          <div className="text-sm text-danger space-y-2">
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex gap-3">
+          <AlertTriangle size={18} className="text-red-700 shrink-0 mt-0.5" />
+          <div className="text-sm text-red-700 space-y-2">
             <p className="font-semibold">You can&apos;t submit a new expense request yet.</p>
             <p>
               Your approved expense &ldquo;{blocking.title}&rdquo; ({formatCurrency(Number(blocking.amount))}, approved{" "}

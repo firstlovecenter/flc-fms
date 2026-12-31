@@ -10,7 +10,7 @@ import type { PermissionSet } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
 const ROUND_BUTTON =
-  "flex size-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-card text-[var(--muted)] shadow-[var(--shadow-xs)] transition-colors hover:text-[var(--navy)]";
+  "flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-[var(--muted-foreground)] shadow-xs transition-colors hover:text-[var(--foreground)]";
 
 /** Where you are (group › page), search, notifications. The account menu lives in the sidebar. */
 export default function Topbar({
@@ -34,7 +34,7 @@ export default function Topbar({
   const initials = name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 flex-shrink-0 bg-background/85 backdrop-blur-md lg:pt-3">
+    <header className="sticky top-0 z-30 shrink-0 border-b bg-white">
       <div className="flex h-14 w-full items-center gap-2 px-3 sm:px-6 lg:h-16 lg:px-8">
         {onMenuToggle && (
           <button type="button" onClick={onMenuToggle} className={`${ROUND_BUTTON} lg:hidden`} aria-label="Open menu">
@@ -46,7 +46,7 @@ export default function Topbar({
         <div className="hidden min-w-0 flex-1 2xl:block">
           <nav
             aria-label="Portal areas"
-            className="inline-flex items-center gap-0.5 rounded-full border border-border/70 bg-card p-1 shadow-[var(--shadow-xs)]"
+            className="inline-flex items-center gap-0.5 rounded-xl bg-secondary p-1"
           >
             {areas.map((a) => (
               <Link
@@ -54,10 +54,10 @@ export default function Topbar({
                 href={a.href}
                 aria-current={a.active ? "true" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                  "whitespace-nowrap rounded-lg px-4 py-1.5 text-sm font-medium transition-colors",
                   a.active
-                    ? "bg-[hsl(var(--btn))] text-[hsl(var(--btn-foreground))] shadow-[var(--shadow-xs)]"
-                    : "text-[var(--muted)] hover:bg-muted hover:text-[var(--navy)]"
+                    ? "bg-red-50 text-red-700"
+                    : "text-[var(--muted-foreground)] hover:bg-muted hover:text-[var(--foreground)]"
                 )}
               >
                 {a.label}
@@ -72,15 +72,15 @@ export default function Topbar({
               const last = i === crumbs.length - 1;
               return (
                 <li key={`${c.label}-${i}`} className={`flex min-w-0 items-center gap-1.5 ${!last && i === 0 && crumbs.length > 2 ? "hidden sm:flex" : ""}`}>
-                  {i > 0 && <ChevronRight size={14} className="shrink-0 text-[var(--muted)] opacity-60" />}
+                  {i > 0 && <ChevronRight size={14} className="shrink-0 text-[var(--muted-foreground)] opacity-60" />}
                   {c.href && !last ? (
-                    <Link href={c.href} className="truncate text-[var(--muted)] transition-colors hover:text-[var(--navy)]">
+                    <Link href={c.href} className="truncate text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]">
                       {c.label}
                     </Link>
                   ) : (
                     <span
                       aria-current={last ? "page" : undefined}
-                      className={last ? "truncate font-medium text-[var(--navy)]" : "truncate text-[var(--muted)]"}
+                      className={last ? "truncate font-medium text-[var(--foreground)]" : "truncate text-[var(--muted-foreground)]"}
                     >
                       {c.label}
                     </span>
@@ -96,7 +96,7 @@ export default function Topbar({
             <button
               type="button"
               onClick={onSearch}
-              className="hidden h-10 items-center gap-2 rounded-full border border-border/70 bg-card px-4 text-sm text-[var(--muted)] shadow-[var(--shadow-xs)] transition-colors hover:text-[var(--navy)] md:flex"
+              className="hidden h-10 items-center gap-2 rounded-lg border bg-white px-3 text-sm text-[var(--muted-foreground)] shadow-xs transition-colors hover:text-[var(--foreground)] md:flex"
               aria-label="Search pages and actions"
             >
               <Search size={16} />
@@ -115,12 +115,12 @@ export default function Topbar({
           href="/profile"
           title={`${name} · ${ROLE_LABELS[role] ?? role}`}
           aria-label="My profile"
-          className="shrink-0 rounded-full shadow-[var(--shadow-xs)] lg:hidden"
+          className="shrink-0 rounded-full shadow-xs lg:hidden"
         >
           {profilePicture ? (
             <Image src={profilePicture} alt={name} width={40} height={40} unoptimized className="size-10 rounded-full object-cover" />
           ) : (
-            <span className="flex size-10 items-center justify-center rounded-full border border-border/70 bg-card text-[0.75rem] font-semibold text-[var(--navy)]">
+            <span className="flex size-10 items-center justify-center rounded-full border border-border bg-card text-[0.75rem] font-semibold text-[var(--foreground)]">
               {initials}
             </span>
           )}

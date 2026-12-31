@@ -82,11 +82,11 @@ export default async function SuperAdminUsersPage(
           )}
         </form>
         {patrons.length !== total && (
-          <p className="text-xs text-[var(--muted)] mt-2">Showing {patrons.length} of {total} patrons</p>
+          <p className="text-xs text-[var(--muted-foreground)] mt-2">Showing {patrons.length} of {total} patrons</p>
         )}
       </Card>
 
-      <Card className="overflow-hidden relative z-10">
+      <Card className="overflow-hidden relative z-10 p-0 gap-0">
         {patrons.length === 0 ? (
           <DataTableEmpty><p>No patrons found</p></DataTableEmpty>
         ) : (
@@ -105,7 +105,7 @@ export default async function SuperAdminUsersPage(
             <tbody>
               {patrons.map((p) => (
                 <tr key={p.id}>
-                  <td className="font-medium text-[var(--navy)] dark:text-[rgba(232,238,248,0.9)]">{p.name}</td>
+                  <td className="font-medium text-[var(--foreground)] ">{p.name}</td>
                   <td>{p.email}</td>
                   <td>{p.phone ?? "—"}</td>
                   <td>{p._count.patronBookings}</td>
